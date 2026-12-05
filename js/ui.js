@@ -204,7 +204,22 @@
     history.replaceState(null, '', lien(r.vue, r.args, params));
   }
 
+  /* En-têtes de tableau cliquables : A→Z, puis Z→A (puis retour à l'ordre par défaut si « retour »). */
+  function enteteTri(cle, libelle, tri, attrs) {
+    var actif = tri.col === cle, desc = actif && tri.sens === 'desc';
+    return '<th class="triable' + (actif ? ' trie' : '') + '" data-tri="' + esc(cle) + '"' + (attrs || '') +
+      ' aria-sort="' + (actif ? (desc ? 'descending' : 'ascending') : 'none') + '" title="Trier par ' + esc(libelle.toLowerCase()) +
+      (actif ? (desc ? ' (Z→A, cliquer pour inverser)' : ' (A→Z, cliquer pour inverser)') : '') + '">' +
+      esc(libelle) + '<span class="fleche-tri">' + (actif ? (desc ? '▼' : '▲') : '↕') + '</span></th>';
+  }
+  function triSuivant(tri, cle, retour) {
+    if (tri.col !== cle) return { col: cle, sens: 'asc' };
+    if (tri.sens !== 'desc') return { col: cle, sens: 'desc' };
+    return retour ? { col: '', sens: 'asc' } : { col: cle, sens: 'asc' };
+  }
+
   root.GA_UI = {
+    enteteTri: enteteTri, triSuivant: triSuivant,
     esc: esc, $: $, $$: $$, on: on, debounce: debounce, urlSure: urlSure,
     pastilleStatut: pastilleStatut, selectStatut: selectStatut, personnesHTML: personnesHTML,
     libelleCentre: libelleCentre, titreGroupe: titreGroupe, categories: categories, centresRanges: centresRanges, optionsCentres: optionsCentres, dateCourte: dateCourte,

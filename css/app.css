@@ -486,3 +486,14 @@ details summary { cursor: pointer; color: var(--discret); }
 .cell-archives .en-ligne { color: #8fdca4; }
 .cell-archives .ad { opacity: .8; }
 .cell-archives small { opacity: .95; }
+
+/* En-têtes triables (Documents, Communes) */
+.table-docs th.triable { cursor: pointer; user-select: none; white-space: nowrap; }
+.table-docs th.triable:hover { color: var(--texte); }
+.table-docs th.trie { color: var(--ambre); }
+.fleche-tri { display: inline-block; margin-left: 5px; font-size: .75em; opacity: .45; }
+.table-docs th.trie .fleche-tri { opacity: 1; }
+.btn-sens { font: inherit; font-size: .85rem; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--bord); background: transparent; color: inherit; cursor: pointer; }
+/* Communes disparues */
+.table-communes tr.ancienne td:first-child strong { font-style: italic; opacity: .85; }
+.badge-ancienne { font-size: .7rem; padding: 1px 6px; border-radius: 8px; border: 1px solid currentColor; opacity: .7; margin-left: 4px; vertical-align: 1px; }

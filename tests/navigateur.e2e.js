@@ -286,6 +286,36 @@ fs.mkdirSync(OUT, { recursive: true });
   const brest = await page.$eval('.table-communes tbody tr', (r) => r.innerText);
   ok(/Brest/.test(brest) && /29019/.test(brest) && /Brest métropole/.test(brest) && /En ligne/.test(brest) && /Archives départementales \(29\)/.test(brest),
     'Communes : recherche par code postal, archives municipales et AD');
+  await page.fill('[name=q]', 'Lambézellec'); await page.waitForTimeout(400);
+  const lamb = await page.$eval('.table-communes tbody tr', (r) => r.innerText);
+  ok(/Lambézellec/.test(lamb) && /disparue en 1945/.test(lamb) && /Brest/.test(lamb) && /29096/.test(lamb) && /Brest métropole/.test(lamb),
+    'Communes : ancienne commune (INSEE depuis 1943) rattachée à la commune actuelle, avec ses archives');
+  await page.uncheck('[name=anc]'); await page.waitForTimeout(300);
+  ok(!(await page.$('.table-communes tr.ancienne')), 'Communes : case pour masquer les communes disparues');
+  await page.check('[name=anc]');
+  await page.fill('[name=q]', 'plou'); await page.selectOption('[name=dep]', '29'); await page.waitForTimeout(400);
+  await page.click('th[data-tri=nom]'); await page.waitForTimeout(200);
+  const asc = await page.$$eval('.table-communes tbody tr td:first-child strong', (l) => l.map((x) => x.textContent));
+  await page.click('th[data-tri=nom]'); await page.waitForTimeout(200);
+  const desc = await page.$$eval('.table-communes tbody tr td:first-child strong', (l) => l.map((x) => x.textContent));
+  const coll = new Intl.Collator('fr', { numeric: true, sensitivity: 'base' });
+  ok(asc.length > 5 && asc.every((v, i) => !i || coll.compare(asc[i - 1], v) <= 0) && desc[0] === asc[asc.length - 1] &&
+    (await page.getAttribute('th[data-tri=nom]', 'aria-sort')) === 'descending',
+    'Communes : clic sur l\'en-tête Commune = A→Z puis Z→A');
+  await page.click('th[data-tri=cp]'); await page.waitForTimeout(200);
+  ok((await page.getAttribute('th[data-tri=cp]', 'aria-sort')) === 'ascending', 'Communes : tri par code postal');
+  await shot('22-communes-tri');
+
+  // Documents : en-têtes cliquables (cote en ordre naturel, inversion)
+  await page.goto(APP + '#/documents'); await page.waitForSelector('.resultats');
+  if (await page.$('th[data-tri=cote]')) {
+    await page.click('th[data-tri=cote]'); await page.waitForTimeout(200);
+    const c1 = await page.$$eval('.table-docs tbody tr', (l) => l.map((r) => r.dataset.id));
+    await page.click('th[data-tri=cote]'); await page.waitForTimeout(200);
+    const c2 = await page.$$eval('.table-docs tbody tr', (l) => l.map((r) => r.dataset.id));
+    ok(c1.length > 1 && c2[0] === c1[c1.length - 1] && /sens=desc/.test(page.url()) && (await page.textContent('[data-sens]')) === 'Z→A',
+      'Documents : clic sur l\'en-tête Cote = tri, second clic = ordre inverse');
+  } else ok(false, 'Documents : en-têtes triables absents');
 
   // Statut et tags « si non précisé » : appliqués acte par acte
   await page.goto(APP + '#/saisie'); await page.waitForSelector('.zone-texte');

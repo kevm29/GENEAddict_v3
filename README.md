@@ -118,10 +118,19 @@ du Code officiel géographique : département, codes postaux, code INSEE. Pour c
 (site, courriel, fiche FranceArchives) avec ce qui est consultable en ligne. Recherche par nom,
 code postal ou INSEE, filtre par département, case « avec archives communales ».
 
+Les **communes disparues ou renommées depuis 1943** (≈ 1 700, ex. Lambézellec → Brest, Paramé → Saint-Malo)
+sont aussi trouvables, marquées « ancienne » : année de disparition, commune actuelle, et ses archives.
+Une case permet de les masquer. Un clic sur un en-tête (Commune, Département, Code postal, INSEE)
+trie A→Z, un second clic Z→A, un troisième revient à l'ordre de pertinence.
+
+Dans **Documents**, les en-têtes Date, Acte, Personnes, Notaire, Cote, Centre et Statut sont aussi
+cliquables (A→Z puis Z→A, la cote restant en ordre naturel) ; le bouton A→Z / Z→A à côté du menu de tri fait de même.
+
 Les données (`data/communes.js`, chargé à la première ouverture de l'onglet) sont produites par
 `node outils/communes.js <dossier data de @etalab/decoupage-administratif>` à partir de :
 `outils/sources-archives/francearchives-communales.txt` (annuaire FranceArchives, 05/12/2026) et
-`outils/sources-archives/geneawiki-en-ligne.txt` (liste Geneawiki des archives municipales en ligne).
+`outils/sources-archives/geneawiki-en-ligne.txt` (liste Geneawiki des archives municipales en ligne) et
+`outils/sources-archives/insee-anciennes-communes.txt` (communes disparues, INSEE COG 2026).
 
 ## Études de cas
 

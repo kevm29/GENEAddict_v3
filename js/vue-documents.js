@@ -15,6 +15,7 @@
     cote: { lib: 'Cote', f: function (d) { return S.cle(d.cote) || '\uffff'; }, naturel: true },
     type: { lib: 'Type', f: function (d) { return S.cle(d.type) || 'zzzz'; } },
     centre: { lib: 'Centre', f: function (d) { var c = D.centreParId(d.centreId); return c ? (c.categorie === 'AD' ? '1' + c.dep : '0' + U.libelleCentre(c, true)) : 'zzzz'; } },
+    statut: { lib: 'Statut', f: function (d) { var i = Object.keys(S.STATUTS).indexOf(d.statut); return i < 0 ? 99 : i; } },
     modifie: { lib: 'Modifié récemment', f: function (d) { return d.modifie; }, inverse: true }
   };
 
@@ -60,7 +61,7 @@
       var x = tri.f(a), y = tri.f(b);
       var r = tri.naturel ? NATUREL.compare(x, y) : x < y ? -1 : x > y ? 1 : 0;
       if (!r) r = D.cleTri(a).localeCompare(D.cleTri(b));
-      return tri.inverse ? -r : r;
+      return (tri.inverse ? -r : r) * (p.sens === 'desc' ? -1 : 1);
     });
     return liste;
   }
@@ -102,6 +103,7 @@
         return '<option' + (S.cle(t) === S.cle(p.type || '') ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('') + '</select>' +
       '<span class="periode"><input name="de" inputmode="numeric" placeholder="de" value="' + esc(p.de || '') + '">–<input name="a" inputmode="numeric" placeholder="à" value="' + esc(p.a || '') + '"></span>' +
       '<select name="tri">' + Object.keys(TRIS).map(function (k) { return '<option value="' + k + '"' + (k === p.tri ? ' selected' : '') + '>Tri : ' + TRIS[k].lib + '</option>'; }).join('') + '</select>' +
+      '<button type="button" class="btn-sens" data-sens title="Inverser l\'ordre du tri">' + (p.sens === 'desc' ? 'Z→A' : 'A→Z') + '</button>' +
       '<div class="puces-statut">' + Object.keys(S.STATUTS).map(function (k) {
         var actif = p.statut && p.statut.split(',').indexOf(k) >= 0;
         return '<button type="button" class="puce statut-' + k + (actif ? ' actif' : '') + '" data-st="' + k + '">' + esc(S.STATUTS[k].libelle) + '</button>';
@@ -139,7 +141,9 @@
           return '<span class="txt-' + k + '">' + stats[k] + ' ' + esc(S.STATUTS[k].libelle.toLowerCase()) + '</span>';
         }).join(' · ') + '</p>' +
         (liste.length ? '<div class="defile"><table class="table-docs"><thead><tr><th class="col-coche"><input type="checkbox" class="tout"></th>' +
-        '<th>Date</th><th>Acte</th><th>Personnes</th><th>Notaire</th><th>Cote</th><th>Centre</th><th>Statut</th><th></th></tr></thead><tbody>' +
+        [['date', 'Date'], ['type', 'Acte'], ['nom', 'Personnes'], ['notaire', 'Notaire'], ['cote', 'Cote'], ['centre', 'Centre'], ['statut', 'Statut']].map(function (c) {
+          return U.enteteTri(c[0], c[1], { col: p.tri, sens: p.sens });
+        }).join('') + '<th></th></tr></thead><tbody>' +
         liste.slice(0, max).map(function (d) { return ligne(d, selection[d.id]); }).join('') + '</tbody></table></div>' +
         (liste.length > max ? '<p class="centre"><button class="btn" data-plus>Afficher ' + Math.min(LIMITE, liste.length - max) + ' de plus</button></p>' : '')
           : '<p class="vide">Aucun document ne correspond à ces filtres.</p>');
@@ -180,6 +184,19 @@
     U.on(zone, 'click', 'tbody tr', function (e, tr) {
       if (e.target.closest('input, select, a, button')) return;
       edite(tr.dataset.id, null, dessine);
+    });
+    function majSens() {
+      U.$('[data-sens]', racine).textContent = p.sens === 'desc' ? 'Z→A' : 'A→Z';
+      U.$('.filtres [name=tri]', racine).value = p.tri;
+    }
+    U.on(zone, 'click', 'th[data-tri]', function (e, th) {
+      var s = U.triSuivant({ col: p.tri, sens: p.sens }, th.dataset.tri);
+      p.tri = s.col; p.sens = s.sens === 'desc' ? 'desc' : '';
+      majSens(); U.remplaceParams(p); dessine();
+    });
+    U.$('[data-sens]', racine).addEventListener('click', function () {
+      p.sens = p.sens === 'desc' ? '' : 'desc';
+      majSens(); U.remplaceParams(p); dessine();
     });
     U.on(zone, 'click', '[data-plus]', function () { max += LIMITE; dessine(); });
     U.$('[data-nouveau]', racine).addEventListener('click', function () { edite(null, { centreId: p.centre || '' }, dessine); });

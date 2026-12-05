@@ -61,8 +61,23 @@ const lignes = communes
   .sort((a, b) => a.nom.localeCompare(b.nom, 'fr') || a.code.localeCompare(b.code))
   .map((c) => [c.code, c.nom, c.departement, (c.codesPostaux || []).join(' '), TYPES[c.type],
     c.type === 'commune-actuelle' ? '' : (c.chefLieu || c.commune || ''), c.population || ''].join('|'));
+// ---- Communes disparues ou renommées depuis 1943 (INSEE) : type X, parent = commune actuelle, dernier champ = année ----
+const fAnc = path.join(__dirname, 'sources-archives', 'insee-anciennes-communes.txt');
+let nAnc = 0, sansParent = 0;
+if (fs.existsSync(fAnc)) {
+  fs.readFileSync(fAnc, 'utf8').split('\n').filter((l) => l.trim() && !l.startsWith('#')).forEach((l) => {
+    const [code, nom, annee, succ] = l.split('|');
+    const parent = parCode[succ || code] || parCode[code];
+    if (!parent) sansParent++;
+    const dep = parent ? parent.departement : code.slice(0, code.startsWith('97') ? 3 : 2);
+    lignes.push([code, nom, dep, '', 'X', parent ? parent.code : '', annee].join('|'));
+    nAnc++;
+  });
+  lignes.sort((a, b) => { const x = a.split('|'), y = b.split('|'); return x[1].localeCompare(y[1], 'fr') || x[0].localeCompare(y[0]); });
+  console.log(nAnc + ' anciennes communes (' + sansParent + ' sans commune actuelle retrouvée)');
+}
 const sortie = {
-  source: 'Code officiel géographique (INSEE), via @etalab/decoupage-administratif ' + version,
+  source: 'Code officiel géographique (INSEE), via @etalab/decoupage-administratif ' + version + ' ; communes disparues : INSEE COG 2026 (depuis 1943)',
   deps: Object.fromEntries(deps.map((d) => [d.code, d.nom])),
   am,
   liste: lignes.join('\n')
