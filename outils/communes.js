@@ -186,13 +186,14 @@ lignesSource('ad84-3q-enregistrement.txt').forEach(([nom, bureaux]) => {
   if (!c) { introuvables.push('84 enr ' + nom); return; }
   ajoute('84', c, ['Enregistrement (19 Q)', bureaux.replace(/ ; /g, ' / ')]);
 });
-const orange84 = new Set();
-lignesSource('ad84-4q-hypotheques.txt').forEach(([bureau, liste]) => {
-  if (liste === '*') return;
-  liste.split(', ').forEach((nom) => { const c = codeDe('84', nom); if (c) orange84.add(c); else introuvables.push('84 hyp ' + nom); });
+const hyp84 = { 'avant 1927': {}, 'après 1927': {} }, defaut84 = {};
+lignesSource('ad84-4q-hypotheques.txt').forEach(([periode, bureau, liste]) => {
+  if (liste === '*') { defaut84[periode] = bureau; return; }
+  liste.split(', ').forEach((nom) => { const c = codeDe('84', nom); if (c) hyp84[periode][c] = bureau; else introuvables.push('84 hyp ' + nom); });
 });
-Object.values(cle['84']).filter((c) => /^\d/.test(c) && !c.startsWith('n:')).forEach((c) => {
-  ajoute('84', c, ['Hypothèques (20-23 Q, après 1927)', orange84.has(c) ? 'Orange' : 'Avignon']);
+Object.values(cle['84']).filter((c) => !c.startsWith('n:')).forEach((c) => {
+  const av = hyp84['avant 1927'][c] || defaut84['avant 1927'], ap = hyp84['après 1927'][c] || defaut84['après 1927'];
+  ajoute('84', c, ['Hypothèques (20-23 Q)', av === ap ? av : av + ' (avant 1927) / ' + ap + ' (après 1927)']);
 });
 lignesSource('ad84-6l-municipalites-canton.txt').forEach(([canton, liste, cotes, lieu, rem, id]) => {
   liste.split(', ').forEach((nom) => {

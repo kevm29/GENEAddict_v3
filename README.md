@@ -131,7 +131,7 @@ celui qui servait aux bureaux d'enregistrement), dans le même bloc que les bure
 - **Finistère (29)** : enregistrement (3 Q) avant et après 1941, d'après le tableau des localités (`ad29-3q-enregistrement.txt`),
   et hypothèques (4 Q) par canton d'après la carte d'avant 1927 — Quimperlé, puis Quimper après 1927 (`ad29-4q-hypotheques.txt`) ;
 - **Vaucluse (84)** : enregistrement (19 Q), transcrit des 8 pages du tableau des communes (`ad84-3q-enregistrement.txt`),
-  hypothèques après 1927, Orange ou Avignon d'après la carte (`ad84-4q-hypotheques.txt`), et **municipalité de canton
+  hypothèques avant 1927 (Apt, Avignon, Carpentras, Orange) et après 1927 (Avignon, Orange) d'après les deux cartes (`ad84-4q-hypotheques.txt`), et **municipalité de canton
   (an IV-an VIII, série 6 L)** avec cotes, lieu de conservation et lien vers la notice (`ad84-6l-municipalites-canton.txt`).
 
 Ces fichiers sont dans `outils/sources-archives/` ; pour un autre département, il suffit d'ajouter un fichier du même

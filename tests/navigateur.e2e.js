@@ -304,8 +304,11 @@ fs.mkdirSync(OUT, { recursive: true });
   ok(/Quimperlé \(jusqu'en 1927, puis Quimper\)/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)), 'Communes : Quimperlé rattaché à Quimper après 1927');
   await page.fill('[name=q]', 'Savoillan'); await page.waitForTimeout(400);
   const savo = await page.$eval('.table-communes tbody tr', (r) => r.innerText);
-  ok(/Enregistrement \(19 Q\) : Malaucène \(an II-1942\)/.test(savo) && /Hypothèques \(20-23 Q, après 1927\) : Orange/.test(savo) &&
+  ok(/Enregistrement \(19 Q\) : Malaucène \(an II-1942\)/.test(savo) && /Hypothèques \(20-23 Q\) : Orange/.test(savo) &&
     /Municipalité de canton \(an IV-an VIII\) : Malaucène — AD84 6 L 110/.test(savo), 'Communes : enregistrement, hypothèques et municipalité de canton (84)');
+  await page.fill('[name=q]', 'Aubignan'); await page.waitForTimeout(400);
+  ok(/Hypothèques \(20-23 Q\) : Carpentras \(avant 1927\) \/ Orange \(après 1927\)/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)),
+    'Communes : hypothèques du Vaucluse avant / après 1927');
   await page.fill('[name=q]', 'Bothoa'); await page.waitForTimeout(400);
   ok(/Saint-Nicolas-du-Pélem/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)), 'Communes : commune disparue avant 1943 citée par les AD 22');
   await page.fill('[name=q]', 'Lambézellec'); await page.waitForTimeout(400);
