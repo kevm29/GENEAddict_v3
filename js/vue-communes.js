@@ -13,12 +13,22 @@
       .replace(/\bste\b/g, 'sainte').replace(/\bst\b/g, 'saint').replace(/\s+/g, ' ').trim();
   }
 
+  var VERSION_DONNEES = '2026-12-06';
+
+  /* Ancien format (data/communes.js d'avant le 05/12/2026 : Côtes-d'Armor seulement, champ ad22). */
+  function adDepuisAncien(a) {
+    var c = {};
+    Object.keys(a.enr || {}).forEach(function (k) { (c[k] = c[k] || []).push(['Enregistrement (3 Q)', a.enr[k][0], a.enr[k][1]]); });
+    Object.keys(a.hyp || {}).forEach(function (k) { (c[k] = c[k] || []).push(['Hypothèques (4 Q)', a.hyp[k]]); });
+    return { 22: { source: a.source || '', c: c } };
+  }
+
   function charge() {
     if (donnees) return Promise.resolve(donnees);
     if (chargement) return chargement;
     chargement = new Promise(function (ok, ko) {
       var s = document.createElement('script');
-      s.src = 'data/communes.js';
+      s.src = 'data/communes.js?v=' + VERSION_DONNEES; // version : le navigateur ne garde pas une ancienne copie
       s.onload = function () {
         var g = root.GA_COMMUNES, parCode = {};
         var liste = g.liste.split('\n').map(function (l) {
@@ -30,7 +40,7 @@
           if (!c.type) parCode[c.code] = c;
           return c;
         });
-        donnees = { liste: liste, parCode: parCode, deps: g.deps, am: g.am || {}, source: g.source, ad: g.ad || {} };
+        donnees = { liste: liste, parCode: parCode, deps: g.deps, am: g.am || {}, source: g.source, ad: g.ad || (g.ad22 ? adDepuisAncien(g.ad22) : {}) };
         ok(donnees);
       };
       s.onerror = function () { chargement = null; ko(new Error('data/communes.js introuvable')); };
@@ -77,8 +87,8 @@
     var k = c.code || 'n:' + c.nom, src = donnees.ad[c.dep], lignes = (src && src.c[k]) || [];
     if (!c.ct.length && !lignes.length) return '';
     var t = '<span class="bureaux-ad">';
-    if (c.ct.length) t += '<span class="canton-2014"' + (c.ct.length > 2 ? ' title="' + esc(c.ct.join(' / ')) + '"' : '') +
-      '><b>Canton (avant 2015)</b> : ' + esc(texteCanton(c)) + '</span>';
+    if (c.ct.length) t += '<span class="canton-2014" title="' + esc((c.ct.length > 2 ? c.ct.join(' / ') + ' — ' : '') +
+      'canton d’avant la réforme de 2015') + '"><b>Canton</b> : ' + esc(texteCanton(c)) + '</span>';
     lignes.forEach(function (l) {
       t += '<span title="' + esc(src.source) + '"><b>' + esc(l[0]) + '</b> : ' + esc(l[1] || 'inconnu') +
         (l[3] ? ' · ' + lienExterne(l[3], 'fiche', 'Notice des AD') : '') + '</span>' +

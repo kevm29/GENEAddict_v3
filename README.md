@@ -123,7 +123,7 @@ sont aussi trouvables, marquées « ancienne » : année de disparition, commune
 Une case permet de les masquer. Un clic sur un en-tête (Commune, Département, Code postal, INSEE)
 trie A→Z, un second clic Z→A, un troisième revient à l'ordre de pertinence.
 
-Chaque commune affiche son **canton d'avant 2015** (INSEE, COG 2014 : le découpage hérité pour l'essentiel de 1801,
+Chaque commune affiche son **canton** (celui d'avant la réforme de 2015) (INSEE, COG 2014 : le découpage hérité pour l'essentiel de 1801,
 celui qui servait aux bureaux d'enregistrement), dans le même bloc que les bureaux relevés auprès des AD :
 
 - **Côtes-d'Armor (22)** : enregistrement (3 Q, 1791-1969) avec les observations des AD, hypothèques (4 Q) —
