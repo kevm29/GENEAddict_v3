@@ -10,6 +10,7 @@
     ['documents', 'Documents', '☰'],
     ['saisie', 'Saisie rapide', '✎'],
     ['depouillements', 'Dépouillements', '▤'],
+    ['communes', 'Communes', '⌖'],
     ['liens', 'Liens', '↗'],
     ['donnees', 'Ma base', '⛁'],
     null,

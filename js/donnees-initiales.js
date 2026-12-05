@@ -222,5 +222,5 @@
     return liste;
   }
 
-  root.GA_INIT = { categories: CATEGORIES, centresParDefaut: centresParDefaut, nomComplet: nomComplet, nomSimple: nomSimple, liens: LIENS };
+  root.GA_INIT = { categories: CATEGORIES, centresParDefaut: centresParDefaut, nomComplet: nomComplet, nomSimple: nomSimple, liens: LIENS, sitesAD: SITES_AD };
 })(typeof window !== 'undefined' ? window : globalThis);
