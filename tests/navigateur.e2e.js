@@ -280,6 +280,13 @@ fs.mkdirSync(OUT, { recursive: true });
   await shot('21-fiche-champ-perso');
   await page.keyboard.press('Escape');
 
+  // Onglet Communes : liste officielle + archives communales
+  await page.goto(APP + '#/communes'); await page.waitForSelector('.table-communes', { timeout: 20000 });
+  await page.fill('[name=q]', '29200'); await page.waitForTimeout(400);
+  const brest = await page.$eval('.table-communes tbody tr', (r) => r.innerText);
+  ok(/Brest/.test(brest) && /29019/.test(brest) && /Brest métropole/.test(brest) && /En ligne/.test(brest) && /Archives départementales \(29\)/.test(brest),
+    'Communes : recherche par code postal, archives municipales et AD');
+
   // Statut et tags « si non précisé » : appliqués acte par acte
   await page.goto(APP + '#/saisie'); await page.waitForSelector('.zone-texte');
   await page.click('[data-vider]');

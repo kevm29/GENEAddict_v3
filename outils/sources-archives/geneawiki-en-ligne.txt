@@ -1,0 +1,77 @@
+# Geneawiki, page « Archives municipales », liste des archives municipales en ligne (relevée le 05/12/2026 ; page mise à jour vers 2022)
+# Colonnes : commune | département | contenu en ligne | adresse donnée par Geneawiki (utilisée seulement si FranceArchives n'a pas de site)
+Aix-en-Provence|13|état civil, registres paroissiaux, tables décennales, cadastre|aix.arkotheque.fr
+Alès|30|état civil, registres paroissiaux, cadastre, tables décennales|archives.ales.fr
+Amiens|80|état civil, registres paroissiaux, tables décennales|
+Angers|49|état civil, registres paroissiaux, recensements, listes électorales, tables décennales|archives.angers.fr/fonds-et-collections/archives-en-ligne/index.html
+Angoulême|16|état civil, registres paroissiaux, tables décennales|
+Antibes|06|registres paroissiaux, état civil, tables décennales, recensements|archives.ville-antibes.fr
+Arles|13|registres paroissiaux, état civil|actes.arles.fr
+Aubervilliers|93|état civil, registres paroissiaux, tables décennales|archives.aubervilliers.fr
+Avignon|84|état civil, registres paroissiaux, tables décennales, recensements, listes électorales, recrutement militaire|archives.avignon.fr
+Bastia|2B|état civil, registres paroissiaux, tables décennales|
+Bazas|33|état civil, registres paroissiaux, tables décennales, recensements, cadastre|archives-numeriques.ville-bazas.fr
+Belfort|90|état civil, recensements, listes électorales|archives.belfort.fr
+Besançon|25|état civil, registres paroissiaux, recensements, listes électorales|memoirevive.besancon.fr
+Béthune|62|registres paroissiaux, état civil, tables décennales, recensements|archives.ville-bethune.fr
+Blois|41|état civil, registres paroissiaux, tables décennales|archives.blois.fr
+Bonifacio|2A|état civil, registres paroissiaux, recensement|www.bonifacio-mairie.fr
+Bordeaux|33|état civil, registres paroissiaux, tables décennales, cadastre, presse, recensements (aussi Bruges, Pessac, Le Bouscat, Blanquefort, Ambarès-et-Lagrave)|archives.bordeaux-metropole.fr
+Bourg-en-Bresse|01|état civil, registres paroissiaux, tables décennales, recensements|archives.bourgenbresse.fr
+Brest|29|état civil, registres paroissiaux, tables décennales, recensements, listes électorales, recrutement militaire|archives.brest.fr/rechercher/archives-en-ligne-3391.html
+Brive-la-Gaillarde|19|état civil, registres paroissiaux|archives.brive.fr
+Cagnes-sur-Mer|06|état civil, registres paroissiaux, tables décennales|archives.cagnes.fr
+Cannes|06|état civil, registres paroissiaux, tables décennales, naturalisations, recrutement militaire, listes électorales|www.cannes.com/fr/culture/archives-municipales.html
+Châtenay-Malabry|92|registres paroissiaux, état civil, recensements, recrutement militaire, tables décennales, listes électorales, cadastre|archives.chatenay-malabry.fr
+Cholet|49|registres paroissiaux, état civil|archives.cholet.fr
+Compiègne|60|état civil, registres paroissiaux, tables décennales, recensements, listes électorales, presse ancienne|archives.agglo-compiegne.fr
+Dabo|57|registres paroissiaux, tables décennales|dabo.fr/fr/rb/825658/genealogie-2
+Douai|59|registres paroissiaux, état civil, tables décennales|
+Gennevilliers|92|registres paroissiaux, état civil|www.ville-gennevilliers.fr/642/sortir-et-bouger/histoire-et-patrimoine/les-archives-municipales.htm
+Grenoble|38|registres paroissiaux, tables décennales, état civil, recensements, listes électorales, recrutement militaire|archives.grenoblealpesmetropole.fr
+Haguenau|67|registres paroissiaux, état civil, recensements|expoactes.ville-haguenau.fr
+La Rochelle|17|recensements de population|www.larochelle.fr/action-municipale/ville-culturelle/les-archives-municipales
+La Roche-sur-Yon|85|état civil, cadastre, listes électorales, presse ancienne|
+Lille|59|état civil (1900-1922), tables décennales, recensements, listes électorales|archives.lille.fr
+Lorient|56|registres paroissiaux, état civil, tables décennales, recensements, listes électorales|archives.lorient.bzh
+Lyon|69|registres paroissiaux, état civil, tables décennales, plans cadastraux, enfants abandonnés, recensements|recherches.archives-lyon.fr
+Le Malesherbois|45|état civil|
+Marseille|13|état civil (actes indexés 1904-1947), listes électorales|archives.marseille.fr
+Metz|57|état civil, registres paroissiaux, tables décennales, recensements|archives.metz.fr
+Meudon|92|état civil, tables décennales, recensements|www.meudon.fr/archives-municipales
+Montbéliard|25|état civil, registres paroissiaux|archives.montbeliard.com
+Montpellier|34|registres paroissiaux, état civil (décès 1903-1988), tables décennales|archives.montpellier.fr
+Montrouge|92|registres paroissiaux, état civil|
+Nancy|54|état civil, registres paroissiaux, archives numérisées|archives.nancy.fr
+Nantes|44|registres paroissiaux, état civil, recensements, listes électorales, cadastre, tables décennales, passeports|www.archives.nantes.fr
+Nîmes|30|état civil, recensement|www.nimes.fr/mairie/archives-municipales.html
+Orléans|45|état civil, tables décennales, registres paroissiaux, recensements, cadastre|archives.orleans-metropole.fr
+Pau|64|état civil, tables décennales, registres paroissiaux, registres protestants, recensements|archives.agglo-pau.fr
+Pontarlier|25|recensements, presse ancienne|
+Pontivy|56|état civil, tables décennales, presse ancienne, recensements, listes électorales, recrutement militaire|archives.pontivy.fr
+Pontoise|95|registres paroissiaux, état civil, tables décennales, listes électorales, cadastre, recensements, presse ancienne|www.ville-pontoise.fr/archives-en-ligne
+Quimper|29|état civil, tables décennales, listes électorales, recensements, recrutement militaire|archives.quimper.bzh
+Reims|51|registres paroissiaux, état civil, tables décennales, recensements|fonds-archives.reims.fr
+Rennes|35|registres paroissiaux, état civil, capitations, recensements, tables décennales, cadastre|www.archives.rennes.fr
+Romans-sur-Isère|26|registres paroissiaux, état civil, tables décennales, cadastre, presse ancienne, recensements, enfants trouvés|archives.valenceromansagglo.fr
+Rouen|76|état civil|archives.rouen.fr/etat-civil/recherche
+Rueil-Malmaison|92|registres paroissiaux, état civil, recensements, tables décennales, listes électorales|archives.mairie-rueilmalmaison.fr
+Saint-Brieuc|22|recensements, presse ancienne|archives.saint-brieuc.fr
+Saint-Denis|93|registres paroissiaux, état civil, tables décennales, cadastre, presse ancienne, recensements, listes électorales, recrutement militaire|archives.ville-saint-denis.fr
+Saint-Étienne|42|registres paroissiaux, état civil, cadastre, listes électorales, tables décennales, recensements, presse ancienne|archives.saint-etienne.fr
+Saumur|49|cadastre, presse ancienne|archives.ville-saumur.fr
+Sceaux|92|registres paroissiaux, état civil, tables décennales, cadastre, presse ancienne|archives.sceaux.fr
+Tarbes|65|registres paroissiaux, état civil, cadastre, recensements|
+Toulouse|31|registres paroissiaux, état civil, tables décennales, recensements, listes électorales|www.archives.toulouse.fr
+Valenciennes|59|presse ancienne, cadastre, recensements|archives.valenciennes.fr
+Vitry-sur-Seine|94|état civil, tables décennales, recensements, registres matricules, listes électorales|archivesdoc.vitry94.fr
+# Compléments vérifiés par recherche web le 05/12/2026
+Paris|75|état civil depuis 1860, état civil reconstitué (avant 1860), recensements, registres matricules, cadastre|archives.paris.fr
+Strasbourg|67|état civil de Strasbourg (naissances jusqu'en 1916, mariages 1922, décès 1939), plans, délibérations|archives.strasbourg.eu
+Chambéry|73|état civil 1861-1946, recensements 1931 et 1936|archives.chambery.fr
+# Communes dont les archives sont tenues par Archives Bordeaux Métropole (rfgenealogie.com, Geneawiki)
+Pessac|33|état civil et registres paroissiaux (1688-1915), recensements 1836-1936 — Archives Bordeaux Métropole|archives.bordeaux-metropole.fr
+Bruges|33|état civil et registres paroissiaux — Archives Bordeaux Métropole|archives.bordeaux-metropole.fr
+Le Bouscat|33|état civil et registres paroissiaux — Archives Bordeaux Métropole|archives.bordeaux-metropole.fr
+Blanquefort|33|état civil et registres paroissiaux — Archives Bordeaux Métropole|archives.bordeaux-metropole.fr
+Ambarès-et-Lagrave|33|état civil et registres paroissiaux — Archives Bordeaux Métropole|archives.bordeaux-metropole.fr

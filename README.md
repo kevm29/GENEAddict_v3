@@ -110,6 +110,19 @@ quand la fenêtre reprend le focus.
 Tests : `npm test` (parseur), `npm run test:navigateur` (parcours complet dans Chrome,
 nécessite `npm install`).
 
+## Communes
+
+L'onglet **Communes** liste les ~37 000 communes (et communes déléguées, associées, arrondissements)
+du Code officiel géographique : département, codes postaux, code INSEE. Pour chacune : les
+**Archives départementales** et, quand il existe, le **service d'archives communal ou intercommunal**
+(site, courriel, fiche FranceArchives) avec ce qui est consultable en ligne. Recherche par nom,
+code postal ou INSEE, filtre par département, case « avec archives communales ».
+
+Les données (`data/communes.js`, chargé à la première ouverture de l'onglet) sont produites par
+`node outils/communes.js <dossier data de @etalab/decoupage-administratif>` à partir de :
+`outils/sources-archives/francearchives-communales.txt` (annuaire FranceArchives, 05/12/2026) et
+`outils/sources-archives/geneawiki-en-ligne.txt` (liste Geneawiki des archives municipales en ligne).
+
 ## Études de cas
 
 Le contenu est **chiffré** dans `etudes/etudes.js` : le mot de passe sert de clé, il n'est écrit

@@ -1,0 +1,724 @@
+# Annuaire FranceArchives (services d'archives communaux et intercommunaux, catégorie C)
+# Extrait le 05/12/2026 de https://francearchives.gouv.fr/fr/services-map.json?dpt=XX
+# Colonnes : code INSEE | nom du service | site (vide si absent ou injoignable le 05/12/2026) | courriel | identifiant FranceArchives (fiche : https://francearchives.gouv.fr/fr/service/<id>)
+02228|Communauté d'agglomération de la région de Château-Thierry||contact@carct.fr|707523481
+02691|Saint-Quentin|www.saint-quentin.fr/71-archives-municipales.htm|archives@casq.fr|33370
+02722|Soissons||archives@ville-soissons.fr|33371
+02810|Villers-Cotterêts||archives@villerscotterets.fr|707523480
+02245|GrandSoissons Agglomération||ccaron@agglo-soissonnais.com|33368
+02408|Laon||cangelillo@ville-laon.fr|707523479
+05046|Embrun||archives@ville-embrun.fr|33392
+05023|Briançon||archives@mairie-briancon.fr|33393
+09225|Pamiers|ville-pamiers.fr/27-culture-patrimoine-conservatoire-mediatheque-et-archives-municipales.html|archives@ville-pamiers.fr|33434
+07010|Annonay|www.mairie-annonay.fr/-Les-archives-municipales-.html|s-archives@annonay.fr|33422
+07019|Aubenas|www.ville-aubenas.fr/decouvrir-aubenas-tourisme-et-patrimoine/archives|a.richer@seba-eau.fr|676472347
+07042|Bourg-Saint-Andéol|www.bsa-ville.fr/rubrique58.html|archives@bsa-ville.fr|33424
+01004|Ambérieu-en-Bugey||lauriane.canova@ville-amberieu.fr|33361
+01283|Oyonnax||archives@oyonnax.fr|33363
+01053|Bourg-en-Bresse|archives.bourgenbresse.fr|archives@bourgenbresse.fr|33362
+04070|Digne-les-Bains|www.dignelesbains.fr/coordonnees-et-horaires-de-la-mairie/archives-communales|remi.garcin@dignelesbains.fr|33384
+04088|Forcalquier|www.ville-forcalquier.fr/archives-detail.html|service.culturel@ville-forcalquier.fr|33385
+04112|Manosque||archives@dlva.fr|33386
+10081|La Chapelle-Saint-Luc||a.deblaize@la-chapelle-st-luc.eu|33440
+10323|Romilly-sur-Seine||vgagniere@mairie-romilly-sur-seine.fr|97147807
+08105|Charleville-Mézières|www.charleville-mezieres.fr/les-archives-municipales|archives.municipales@mairie-charlevillemezieres.fr|33430
+03310|Archives intercommunales de Vichy Communauté|www.ville-vichy.fr/ma-ville/patrimoine/archives|archives@vichy-communaute.fr|33378
+03095|Cusset||vbv@ville-cusset.fr|33375
+03185|Montluçon||k.saavedra-gil@mairie-montlucon.fr|33376
+03190|Moulins|www.ville-moulins.fr/ma-ville/sport-et-culture/installations-culturelles/archives-municipales.html|archives.moulins@wanadoo.fr|33377
+06004|Antibes Juan-les-Pins|archives.ville-antibes.fr|archives@ville-antibes.fr|33400
+06012|Beausoleil||archives@villedebeausoleil.fr|33401
+06027|Cagnes-sur-Mer||archives.municipales@cagnes.fr|33402
+06029|Cannes|www.cannes.com/fr/culture/archives-municipales.html|archives@ville-cannes.fr|33404
+06033|Carros||archives@ville-carros.fr|33407
+06069|Grasse|www.ville-grasse.fr/archives_communales.html|archives@ville-grasse.fr|33408
+06079|Mandelieu-La-Napoule|www.mandelieu.fr/loisirs-mandelieu/archives-municipales/service-archives.php|archive@mairie-mandelieu.fr|33410
+06083|Menton||archives@ville-menton.fr|33411
+06085|Mougins||archives@villedemougins.com|33412
+06123|Saint-Laurent-du-Var|saintlaurentduvar.fr/votre-mairie/les-archives-communales|archives.documentation@saintlaurentduvar.fr|33414
+06155|Vallauris||mdahlem@vallauris.fr|33415
+06161|Villeneuve-Loubet||service-archives@villeneuveloubet.fr|33416
+06030|Le Cannet||archives@mairie-le-cannet.fr|129844286
+06088|Nice et Métropole Nice Côte d'Azur|archives.nicecotedazur.org|archives@ville-nice.fr|33413
+11069|Carcassonne Agglomération||patrice.olivan-jarque@carcassonne-agglo.fr|82632218
+11262|Communauté d'agglomération du Grand Narbonne||b.eyles@legrandnarbonne.com|30568610
+11076|Castelnaudary|ville-castelnaudary.fr/fr/culture-et-sorties/archives|francoise.bousquet@ville-castelnaudary.fr|33446
+11262|Narbonne||archives@mairie-narbonne.fr|33447
+16015|Communauté d'Agglomération du Grand Angoulême||c.phlippoteau@grandangouleme.fr|33515
+16102|Communauté d'agglomération du Grand Cognac||archives@grand-cognac.fr|33514
+16384|Communauté de communes des 4B Sud-Charente||archives@cdc4b.com|1066451893
+16015|Angoulême|maam.angouleme.fr/archives-municipales|archives_municipales@mairie-angouleme.fr|33513
+16102|Cognac|www.ville-cognac.fr/Archives.html|archives@ville-cognac.fr|634796570
+18033|Bourges|archives.bourgesplus.fr|archives.municipales@agglo-bourgesplus.fr|33529
+15014|Aurillac|archives.aurillac.fr|archives@aurillac.fr|33507
+15187|Saint-Flour||archives@saint-flour.fr|33508
+14220|Communauté de communes Cœur Côte Fleurie||agnes.meurin@coeurcotefleurie.org|244762275
+14118|Caen et Caen la mer|caen.fr/annuaire-equipement/archives-de-la-ville-de-caen-et-de-caen-la-mer|dc.archives@caenlamer.fr|33497
+14327|Hérouville-Saint-Clair||eneveux@herouville.net|33500
+14220|Deauville|www.mairie-deauville.fr/ville/les-archives-municipales|archives@deauville.fr|24437364
+14333|Honfleur||monsieur-jean2@wanadoo.fr|33501
+13001|Aix-en-Provence|www.citedulivre-aix.com/spip.php?rubrique3|archiv@mairie-aixenprovence.fr|33462
+13002|Allauch||courrier@allauch.com|33463
+13004|Arles|www.ville-arles.fr/culture-tourisme/archives-communales|servicedesarchives@ville-arles.fr|33465
+13005|Aubagne||archives@aubagne.fr|33466
+13047|Istres||archives@istres.fr|33474
+13014|Berre-l'Étang||archives@berre-l-etang.fr|33467
+13026|Châteauneuf-les-Martigues||archives.municipales@chateauneuf-les-martigues.fr|33469
+13039|Fos-sur-Mer||archives.municipales@mairie-fos-sur-mer.fr|33473
+13028|La Ciotat||archives@mairie-laciotat.fr|33470
+13037|La Fare-les-Oliviers||mlapena@lafarelesoliviers.fr|33472
+13054|Marignane||estelle.delecluse@ville-marignane.fr|33475
+13055|Marseille|archives.marseille.fr|dgac-archives@marseille.fr|33476
+13056|Martigues|www.ville-martigues.fr/loisirs/culture/archives-communales|archives-communales@ville-martigues.fr|33477
+13063|Miramas||documentation-archives@mairie-miramas.fr|33479
+13092|Saint-Chamas||philippe.massoni@saint-chamas.com|33481
+13097|Saint-Martin-de-Crau||archives@stmartindecrau.fr|33482
+13100|Saint-Rémy-de-Provence||a.roche-tramier@mairie-saintremydeprovence.fr|33484
+13103|Salon-de-Provence|www.salondeprovence.fr/index.php/les-inventaires|archives1@salon-de-provence.org|33485
+13108|Tarascon|www.tarascon.fr/archives-municipales.html|archives@mairie-tarascon13.fr|33486
+13112|Velaux||archives.municipales@mairie-de-velaux.fr|33488
+13117|Vitrolles||dgaesc.dcp.archives@ville-vitrolles13.fr|33490
+13109|Le Tholonet||agnes.lemoine@letholonet.fr|33487
+13055|Métropole Aix-Marseille-Provence||catherine.aimar@ampmetropole.fr|75561646
+13047|Métropole Aix-Marseille-Provence - Territoire Istres-Ouest Provence||philippe.scholz-prudhomme@ampmetropole.fr|33491
+13001|Métropole Aix-Marseille-Provence - Territoire du Pays d'Aix||archives.paysdaix@ampmetropole.fr|33460
+17300|La Rochelle (Archives Olga de Saint-Affrique)|www.larochelle.fr/action-municipale/ville-culturelle/les-archives-municipales|archives@ville-larochelle.fr|33524
+17299|Rochefort et Rochefort Océan|www.ville-rochefort.fr/archives-municipales-rochefort|archives@ville-rochefort.fr|33523
+17415|Saintes||archives@ville-saintes.fr|33525
+19010|Argentat-sur-Dordogne||frederic.pesteil@argentat-sur-dordogne.fr|33534
+19272|Tulle||archives.municipales@ville-tulle.fr|33537
+19031|Brive-la-Gaillarde et agglomération du Bassin de Brive|archives.brive.fr|archives.brive@agglodebrive.fr|33536
+12145|Millau|www.millau-patrimoine.fr/Archives-municipales|archives@millau.fr|33452
+12202|Rodez||archives@mairie-rodez.fr|81623817
+12300|Villefranche-de-Rouergue|villefranche-de-rouergue.fr/archives-municipales|archives@villefranchederouergue.fr|33453
+21054|Beaune|archivesbeaune.wordpress.com|archives@mairie-beaune.fr|33548
+21231|Dijon|archives.dijon.fr|archives-municipales@ville-dijon.fr|33551
+21425|Montbard||archives.municipales@ville-montbard.com|33552
+29019|Brest métropole|archives.brest.fr/archives-accueil-3385.html|archives@brest-metropole.fr|33622
+29039|Concarneau||archives@concarneau.fr|33623
+29103|Landerneau||culture@mairie-landerneau.fr|33624
+29151|Morlaix||archives@villedemorlaix.org|33625
+29232|Quimper|archives.quimper.bzh|archives@quimper.bzh|33626
+29039|Concarneau Cornouaille Agglomération||archives@cca.bzh|129844287
+31107|Communauté de communes du Volvestre|volvestre.fr|archives@cc-volvestre.fr|265756951
+31254|Communauté d'agglomération du Sicoval||archives@sicoval.fr|794416751
+31069|Blagnac||s.roussel@mairie-blagnac.fr|33642
+31149|Colomiers||archives@mairie-colomiers.fr|33643
+31150|Cornebarrieu||archives@cornebarrieu.fr|33644
+31395|Muret||archives@mairie-muret.fr|33646
+31555|Toulouse|www.archives.toulouse.fr|archives@mairie-toulouse.fr|33651
+31557|Tournefeuille||archives.municipales@mairie-tournefeuille.fr|33652
+31395|Le Muretain Agglo||Archives@agglo-muretain.fr|937138290
+23096|Guéret||archives@ville-gueret.fr|33561
+30028|Communauté d'agglomération du Gard rhodanien||l.auge@gardrhodanien.fr|734024137
+30007|Alès|archives.ales.fr|archives@ville-ales.fr|33630
+30334|Uzès||archives@uzes.fr|33634
+30028|Bagnols-sur-Cèze||archives@bagnolssurceze.fr|33631
+30032|Beaucaire||cyrille.vivarelli@beaucaire.fr|33632
+30189|Nîmes||archives@ville-nimes.fr|33633
+30202|Pont-Saint-Esprit||archives@pontsaintesprit.fr|293786311
+22050|Dinan|www.dinan.fr/185/archives-municipales|archives@dinan.fr|714910808
+22278|Saint-Brieuc|archives.saint-brieuc.fr/article.php?laref=1|yolaine.coutentin@saint-brieuc.fr|33557
+27375|Communauté d'agglomération Seine-Eure|www.agglo-seine-eure.fr/pole-archives%e2%80%af|archives@seine-eure.com|33595
+27203|Communauté d'agglomération Seine-Normandie||arenot@sna27.fr|343106930
+27229|Évreux||archives@epn-agglo.fr|33598
+27284|Gisors||isabelle.djerad@mairie-gisors.fr|33599
+27562|Saint-Marcel||archives@marcel27.fr|30568994
+27681|Vernon||archives@vernon27.fr|33601
+28134|Agglomération du Pays de Dreux||archivesagglo@dreux-agglomeration.fr|33610
+28051|Bonneval||sebastien.helier@ville-bonneval.fr|1178683232
+28085|Chartres|www.chartres.fr/archives|archives@agglo-ville.chartres.fr|33607
+28088|Châteaudun||archivesmunicipales@mairie-chateaudun.fr|33608
+28218|Lucé||f.touazi@ville-luce.fr|33611
+28229|Mainvilliers||mairie@ville-mainvilliers.fr|33612
+28280|Nogent-le-Rotrou||archives@ville-nogent-le-rotrou.fr|33613
+26362|Valence Romans Agglo (Valence)|archives.valenceromansagglo.fr|archives@valenceromansagglo.fr|595134483
+26281|Valence Romans Agglo (Romans-sur-Isère)|archives.valenceromansagglo.fr|archives-romans@valenceromansagglo.fr|33587
+26198|Montélimar Agglomération||service.archives@montelimar-agglo.fr|33582
+26114|Communauté de communes du Pays de Dieulefit-Bourdeaux||chazaud.ccdb@orange.fr|131939835
+26058|Bourg-lès-Valence||idelette.drogue@bourg-les-valence.fr|33583
+26063|Buis-les-Baronnies||archives@mairie.buislesbaronnies.fr|33584
+26235|Pierrelatte||archives@ville-pierrelatte.fr|33586
+26324|Saint-Paul-Trois-Châteaux|www.ville-saintpaultroischateaux.fr/-Archives-.html|archives@mairie-sp3c.fr|33588
+25388|Pays de Montbéliard Agglomération||laurence.lasserre@agglo-montbeliard.fr|33572
+25056|Besançon|memoirevive.besancon.fr|archives@grandbesancon.fr|33574
+25388|Montbéliard||archives.municipales@montbeliard.com|33575
+25462|Pontarlier|www.ville-pontarlier.fr/vie_culturelle/archives/infos_pratiques.php|archives@ville-pontarlier.com|33576
+24520|Sarlat-la-Canéda||magnol.delphine@sarlat.fr|656434343
+24037|Bergerac|www.bergerac.fr/archives-municipales|mfulbert@bergerac.fr|131979947
+24322|Périgueux||archives@perigueux.fr|33566
+33063|Archives Bordeaux Métropole|archives.bordeaux-metropole.fr||33665
+33005|Communauté d'agglomération du Bassin d'Arcachon Nord (COBAN)||fredericdurand@coban-atlantique.fr|90486829
+33009|Arcachon||archives@ville-arcachon.fr|33662
+33036|Bazas|archives-numeriques.ville-bazas.fr|r.espagnet@ville-bazas.fr|75586416
+33119|Cenon||documentation-archives@ville-cenon.fr|33667
+33167|Floirac||c.vaz@ville-floirac33.fr|33668
+33199|Gujan-Mestras||didier.pierre@ville-gujanmestras.fr|33669
+33529|La Teste-de-Buch||archive@latestedebuch.fr|33675
+33243|Libourne|www.libourne.fr/accueil/culturelle/archives|archives@mairie-libourne.fr|33670
+33249|Lormont||archives@lormont.fr|33671
+33236|Lège-Cap-Ferret||archives@legecapferret.fr|75586417
+33281|Mérignac||archives.communales@merignac.com|33672
+33522|Talence||m.trognon@talence.fr|33674
+33550|Villenave-d'Ornon||service.archives-municipales@mairie-villenavedornon.fr|33676
+34003|Agde|www.ville-agde.fr/la-mairie/archives-municipales/archives-municipales|archives@ville-agde.fr|33682
+34028|Bédarieux||archives-municipales@bedarieux.fr|90851583
+34032|Béziers|archives.ville-beziers.fr|archives@beziers.fr|33684
+34123|Juvignac||sophie.lamauve@juvignac.fr|794416732
+34145|Lunel||archives@ville-lunel.fr|794416743
+34154|Mauguio||mairie@mauguio-carnon.com|1100666948
+34172|Montpellier|archives.montpellier.fr|archives@montpellier.fr|33686
+34157|Mèze||l.saumade@ville-meze.fr|794416739
+34301|Sète||archives@ville-sete.fr|33687
+32107|Condom||a.chatillon@condom.org|33657
+32208|Lectoure||archives@mairie-lectoure.fr|33658
+41194|Romorantin-Lanthenay||archives@romorantin.fr|75586422
+41269|Vendôme et Territoires Vendômois|www.vendome.eu/archives-municipales|archives@catv41.fr|33762
+41018|Blois et Agglopolys|archives.blois.fr|archives@blois.fr|33763
+35238|Archives de Rennes|www.archives.rennes.fr|archives@ville-rennes.fr|33698
+35093|Dinard|www.ville-dinard.fr/listes/archives-municipales|archives@ville-dinard.fr|33696
+35115|Fougères|fougeres.fr/municipalite/archives-municipales|archives@fougeres.fr|33697
+35288|Saint-Malo|www.ville-saint-malo.fr/les-archives-municipales-2|archives@saint-malo.fr|33700
+35360|Vitré|www.vitrecommunaute.org/les-archives|archives@vitrecommunaute.org|33701
+38193|Communauté d'agglomération Porte de l'Isère|capi-agglo.fr|archives@capi38.fr|33729
+38563|Communauté d'agglomération du Pays Voironnais||archivistes@paysvoironnais.com|33728
+38425|Communauté de communes Entre Bièvre et Rhône||amelie.guillet@entre-bievreetrhone.fr|937290575
+38140|Communauté de communes Le Grésivaudan||archives@le-gresivaudan.fr|76325273
+38548|Communauté de communes du massif du Vercors||alexandre.maurice@vercors.org|937250463
+38317|Le Pont-de-Claix||archives@ville-pontdeclaix.fr|33737
+38151|Échirolles|www.echirolles.fr/archives-et-documentation|archives@echirolles.fr|937131909
+38140|Crolles||allee.am@ville-crolles.fr|33730
+38169|Fontaine||bertille.hamm@ville-fontaine.fr|85643065
+38185|Grenoble|archives.grenoblealpesmetropole.fr|archives@grenoblealpesmetropole.fr|33734
+38229|Meylan||archives-municipales@meylan.fr|33735
+38239|Moirans||archives@ville-moirans.fr|33736
+38249|Montbonnot-Saint-Martin||m.guerillot@montbonnot.fr|937192624
+38337|Rives||michel.fernandez@ville-de-rives.fr|33738
+38421|Saint-Martin-d'Hères||noelle.eymery@saintmartindheres.fr|33740
+38382|Saint-Égrève||nicolas.morel@mairie-st-egreve.fr|33739
+38544|Vienne||archives@mairie-vienne.fr|33742
+38545|Vif||archiviste@ville-vif.fr|937447483
+38563|Voiron||archives@ville-voiron.fr|33743
+38130|La Côte-Saint-André||guichet.unique@lacotesaintandre.fr|937467636
+38544|Vienne Condrieu Agglomération||archives@vienne-condrieu-agglomeration.fr|942941859
+37003|Amboise|archives.ville-amboise.fr|archives@ville-amboise.fr|33714
+37072|Chinon||archives-chinon@wanadoo.fr|33715
+37122|Joué-lès-Tours||archives.documentation@jouelestours.fr|33717
+37156|Montlouis-sur-Loire||mlemaitre@ville-montlouis-loire.fr|33718
+37214|Saint-Cyr-sur-Loire||archives@saint-cyr-sur-loire.com|33719
+37233|Saint-Pierre-des-Corps||c.faure@mairiespdc.fr|33721
+37261|Tours|www.tours.fr/page-portail-ma-mairie/services-pratiques/offre-culturelle/patrimoine-histoire-archives/archives-municipales|dadp@ville-tours.fr|33723
+36088|Issoudun||archives@issoudun.fr|33707
+36044|Châteauroux||archives@chateauroux-metropole.fr|248996395
+39198|Dole||archives.municipales@dole.org|33748
+39478|Saint-Claude|www.saint-claude.fr/mairie/services-municipaux/archives-municipales|archives@mairie-saint-claude.fr|33749
+40001|Aire-sur-l'Adour||patrimoine@aire-sur-adour.fr|33754
+40088|Dax|www.dax.fr/la-mairie/les-archives-municipales|archives@dax.fr|33755
+40310|Soustons||archives@mairie-soustons.fr|33756
+40312|Tarnos||archives@ville-tarnos.fr|33757
+48095|Mende||archives@mende.fr|33829
+44055|Cap Atlantique (presqu'île de Guérande)||mailys.leyoudec@cap-atlantique.fr|33787
+44114|Orvault||gdi@mairie-orvault.fr|33792
+44047|Couëron||archives@mairie-coueron.fr|33788
+44069|Guérande||archives@ville-guerande.fr|75250311
+44055|La Baule-Escoublac||archives@mairie-labaule.fr|33789
+44103|Montoir-de-Bretagne||cchevrel@montoirdebretagne.fr|33790
+44143|Rezé|patrimoine-archives.reze.fr|archives@mairie-reze.fr|33794
+44162|Saint-Herblain||archives@saint-herblain.fr|33795
+44184|Saint-Nazaire et CARENE|archives.saintnazaire.fr|archivesdoc@saintnazaire.fr|33796
+44215|Vertou||archives@mairie-vertou.fr|33797
+44135|Le Pouliguen||archives@mairie-lepouliguen.fr|33793
+44109|Nantes et Nantes Métropole|www.archives.nantes.fr|archives@nantesmetropole.fr|33791
+50129|Cherbourg-en-Cotentin|www.cherbourg.fr/infos-services/culture-et-loisirs/les-archives-municipales-2633.html|archives@cherbourg.fr|33846
+50147|Coutances|www.coutances.fr/decouvrir-coutances/histoire-patrimoine/archives-municipales|v.goulle@ville-coutances.fr|33847
+43157|Le Puy-en-Velay et agglomération||archives@lepuyenvelay.fr|33780
+42095|Firminy||gvaujour@ville-firminy.fr|249497392
+42147|Montbrison et Loire Forez agglomération||archives@loireforez.fr|1066391661
+42186|Rive-de-Gier|www.rivedegier.fr/archives|archives@ville-rivedegier.fr|33772
+42187|Roanne||amcr@roannais-agglomeration.fr|33773
+42207|Saint-Chamond|www.saint-chamond.fr/culture/archives-municipales|archives@saint-chamond.fr|33774
+42044|Le Chambon-Feugerolles|lechambon.fr/ma-mairie/documents-archives/archives|archives@lechambon.fr|33770
+42218|Saint-Étienne et Saint-Étienne Métropole|archives.saint-etienne.fr|archives@saint-etienne.fr|33775
+45155|Gien||archives@gien.fr|33805
+45187|Communauté de communes Canaux et Forêts en Gâtinais||service.archivage@comcomcfg.fr|816610863
+45232|Olivet||lineda.hafid@olivet.fr|33808
+45089|Chécy||archives@checy.fr|33804
+45147|Fleury-les-Aubrais||archivesmunicipales@ville-fleurylesaubrais.fr|848658700
+45075|La Chapelle-Saint-Mesmin||cwisniewski@ville-lachapellesaintmesmin.fr|33803
+45203|Meung-sur-Loire||c.facon@meung-sur-loire.com|33806
+45208|Montargis||archives@montargis.fr|33807
+45252|Pithiviers||veronique.martel@pithiviers.fr|33811
+45191|Le Malesherbois||responsable.archives@ville-lemalesherbois.fr|1125483857
+45234|Orléans et Orléans Métropole|archives.orleans-metropole.fr|archives@orleans-metropole.fr|33810
+45169|Ingré||fouquet.k@ingre.fr|614692542
+47001|Agen||archives@agen.fr|33822
+47157|Marmande||archives@mairie-marmande.fr|33823
+47323|Villeneuve-sur-Lot||archives@mairie-villeneuvesurlot.fr|33824
+46102|Figeac||christophe.galinon@ville-figeac.fr|33817
+46042|Cahors et Grand Cahors||archives@mairie-cahors.fr|33816
+49328|Saumur Val de Loire (archives communautaires)||archives@saumurvaldeloire.fr|33834
+49007|Angers Loire Métropole||archives@angersloiremetropole.fr|33833
+49007|Angers|archives.angers.fr|archives.patrimoniales@ville.angers.fr|33835
+49099|Cholet et Agglomération du Choletais|archives.cholet.fr|archives@choletagglomeration.fr|33836
+49328|Saumur|archives.ville-saumur.fr|archives@saumur.fr|33837
+51230|Épernay|www.epernay.fr|archives@ville-epernay.fr|33853
+51108|Châlons-en-Champagne|www.chalonsenchampagne.fr/culture-et-tourisme/a-votre-service/221-archives-municipales|archives.mairie@chalonsenchampagne.fr|33852
+51454|Reims|fonds-archives.reims.fr|archives@reims.fr|33854
+57227|Communauté d'agglomération de Forbach Porte de France||l.cellard@agglo-forbach.fr|327498519
+57227|Forbach||anais.lethielleux@mairie-forbach.fr|33903
+57240|Freyming-Merlebach||marcel.mazet@freyming-merlebach.fr|33904
+57463|Metz||archives@mairie-metz.fr|33908
+57606|Saint-Avold||p.flaus@mairie-saint-avold.fr|33909
+57630|Sarrebourg||sarrebourg.archives@orange.fr|33910
+57631|Sarreguemines||archives.municipales@mairie-sarreguemines.fr|33911
+57672|Thionville|archives.thionville.fr|archives@mairie-thionville.fr|33912
+56007|Auray||archives@ville-auray.fr|33888
+56083|Hennebont||servicearchives@mairie-hennebont.fr|33889
+56098|Lanester||archives@ville-lanester.fr|33890
+56121|Lorient|archives.lorient.bzh/4DCGI/Web_Custompage/index.shtm/ILUMP15840|archives@mairie-lorient.fr|33893
+56162|Ploemeur||archives@ploemeur.net|173666130
+56178|Pontivy|archives.pontivy.fr|archives@ville-pontivy.fr|33895
+56260|Vannes||archives@mairie-vannes.fr|33896
+56121|Lorient Agglomération||service.archives@agglo-lorient.fr|33897
+60057|Beauvais||archives@beauvais.fr|33953
+60175|Creil|www.creil.fr/archives-municipales|archives@mairie-creil.fr|33955
+60176|Crépy-en-Valois||archives@crepyenvalois.fr|33956
+60414|Montataire||servicearchives@mairie-montataire.fr|33957
+60612|Senlis||archives-patrimoine@ville-senlis.fr|350943813
+60159|Compiègne et Agglomération de la région de Compiègne|archives.agglo-compiegne.fr|archives@agglo-compiegne.fr|33954
+59295|Communauté d'agglomération Cœur de Flandre||laura.schrive@ca-coeurdeflandre.fr|455474661
+59017|Armentières||archives@ville-armentieres.fr|33925
+59122|Cambrai||archives@mairie-cambrai.fr|33926
+59172|Denain||thomas.forlen@ville-denain.fr|736014957
+59178|Douai||archives@ville-douai.fr|33927
+59183|Dunkerque|www.archives-dunkerque.fr|archives@cud.fr|33928
+59273|Gravelines||archives@ville-gravelines.fr|33929
+59279|Halluin||archivesmunicipales@ville-halluin.fr|33931
+59291|Hautmont||archivesmunicipales@mairie-hautmont.fr|33932
+59295|Hazebrouck||contact@ville-hazebrouck.fr|33933
+59368|La Madeleine||service-archives@ville-lamadeleine.fr|749117187
+59350|Lille|archives.lille.fr|archives@mairie-lille.fr|33934
+59355|Lomme||sboulier@mairie-lomme.fr|33935
+59378|Marcq-en-Barœul||sephora.maazi@marcq-en-baroeul.fr|33936
+59392|Maubeuge||archives@ville-maubeuge.fr|33937
+59410|Mons-en-Barœul||archives@ville-mons-en-baroeul.fr|735015041
+59508|Roncq|www.roncq.fr/votre-mairie-roncq/memoire/archives-municipales|archives@roncq.fr|33939
+59512|Roubaix|www.ville-roubaix.fr|archives@ville-roubaix.fr|33940
+59560|Seclin||archives@ville-seclin.fr|33941
+59599|Tourcoing||archives@ville-tourcoing.fr|33942
+59606|Valenciennes|archives.valenciennes.fr|archives@valenciennes-metropole.fr|33943
+59009|Villeneuve-d'Ascq||archives@villeneuvedascq.fr|33944
+59650|Wattrelos||archives@ville-wattrelos.fr|33945
+59350|Métropole européenne de Lille|archives.lillemetropole.fr|archives@lillemetropole.fr|33923
+58194|Communauté d'agglomération de Nevers||archives@agglo-nevers.fr|33917
+58086|Cosne-Cours-sur-Loire||archives@mairiecosnesurloire.fr|33916
+52448|Saint-Dizier et Grand Saint-Dizier, Der et Vallées||archives@mairie-saintdizier.fr|33859
+52250|Communauté de communes du Bassin de Joinville en Champagne||archives-docs@ccbjc.fr|75169412
+52121|Chaumont||smichel@ville-chaumont.fr|33858
+54323|Longwy||archives@mairie-longwy.fr|33869
+54329|Lunéville|archives.luneville.fr|archives@mairie-luneville.fr|33870
+54395|Nancy|archives.nancy.fr|archives@mairie-nancy.fr|33872
+54528|Toul||archives@mairie-toul.fr|33873
+53147|Mayenne et Mayenne Communauté||adrien.revers@mayennecommunaute.fr|886673186
+53097|Évron et Communauté de communes des Coëvrons|||174497107
+53130|Laval|archives.laval.fr|archives@laval.fr|33864
+53062|Château-Gontier et Pays de Château-Gontier|||33865
+61006|Argentan||archives.municipales@argentan.fr|33964
+61214|L'Aigle||patrimoine@ville-laigle.fr|33962
+61001|Alençon et Communauté urbaine d'Alençon|archives.ville-alencon.fr|archives.municipales@ville-alencon.fr|33963
+61169|Flers Agglo||archives@flers-agglo.fr|33965
+55545|Communauté d'agglomération du Grand Verdun||bbodet@grandverdun.fr|33882
+55122|Commercy||archives@commercy.fr|33879
+55502|Stenay||archives.municipales@stenay.fr|33880
+66136|Perpignan|archives.mairie-perpignan.com|archives@mairie-perpignan.com|34006
+65440|Tarbes et Tarbes-Lourdes-Pyrénées||archives.secretariat@mairie-tarbes.fr|34002
+62119|Communauté d'agglomération de Béthune-Bruay Artois Lys Romane||service.archives@bethunebruay.fr|76315197
+62765|Communauté d'agglomération du Pays de Saint-Omer|www.bibliotheque-agglo-stomer.fr|m.becuwe@ca-pso.fr|33981
+62498|Communauté d'agglomération de Lens-Liévin||archives@agglo-lenslievin.fr|1125362448
+62014|Aire-sur-la-Lys||v.goblet@ville-airesurlalys.fr|33973
+62041|Arras||m-morlet@ville-arras.fr|736014956
+62160|Boulogne-sur-Mer|www.ville-boulogne-sur-mer.fr/annuaire/archives-municipales|archives@ville-boulogne-sur-mer.fr|33977
+62178|Bruay-la-Buissière||archives@bruaylabuissiere.fr|33978
+62119|Béthune|archives.ville-bethune.fr|archives.municipales@ville-bethune.fr|33975
+62193|Calais|www.archives.calais.fr/fr|archives@mairie-calais.fr|33972
+62427|Hénin-Beaumont||jf.thourin-vial@mairie-heninbeaumont.fr|33979
+62498|Lens||adavid@mairie-lens.fr|33980
+63300|Riom Limagne et Volcans||archives@rlv.eu|756143489
+63178|Issoire et Agglo Pays d'Issoire||archives@capissoire.fr|33987
+63113|Clermont-Ferrand||naguilar@ville-clermont-ferrand.fr|74278958
+63300|Riom||archives@ville-riom.fr|33988
+63430|Thiers||archives@thiers.fr|33989
+67218|Illkirch-Graffenstaden||documentation@illkirch.eu|34016
+67348|Obernai|www.obernai.fr/fr/Annuaire/Services-municipaux/Mairie/Archives-Historiques-0275.html|archives@obernai.fr|974674059
+67130|Erstein||archives.municipales@ville-erstein.fr|34014
+67180|Haguenau|www.ville-haguenau.fr/archives-municipales|archives@agglo-haguenau.fr|34015
+67447|Schiltigheim||archives@ville-schiltigheim.fr|74737040
+67462|Sélestat|archives.ville-selestat.fr/4DCGI/WEB_Custompage/index.shtm/ILUMP27530|archives.documentation@ville-selestat.fr|34019
+67544|Wissembourg||archives@wissembourg.fr|213094329
+67482|Archives de la Ville et de l'Eurométropole de Strasbourg|archives.strasbourg.eu|archives@strasbourg.eu|34021
+70285|Héricourt||archives@hericourt.com|34080
+70310|Lure||archives@mairie-lure.fr|34081
+70550|Vesoul||service.archives@vesoul.fr|34082
+68152|Communauté de communes Sundgau||a.trommenschlager@cc-sundgau.fr|34026
+68226|Communauté de communes de la vallée de Munster||archives@cc-vallee-munster.fr|34027
+68269|Communauté de communes du Pays de Ribeauvillé||benoit.moreau@paysderibeauville.fr|676533521
+68294|Communauté de communes du Val d'Argent||ccva-archives@valdargent.com|34030
+68004|Altkirch||secretariat.general@mairie-altkirch.fr|996220288
+68154|Illzach||archives@mairie-illzach.fr|34033
+68063|Cernay||elodie.francois@ville-cernay.fr|91439180
+68066|Colmar||archives@colmar.fr|34031
+68112|Guebwiller||archives@ville-guebwiller.fr|34032
+68224|Mulhouse||eliane.michelon@mulhouse-alsace.fr|34034
+68271|Riedisheim||service.archives@riedisheim.fr|34037
+68278|Rixheim||benoit.meyer@rixheim.fr|34038
+68287|Rouffach||t.blonde@ville-rouffach.fr|34039
+68297|Saint-Louis||archives.municipales@ville-saint-louis.fr|34040
+68298|Sainte-Marie-aux-Mines||ccva-archives@valdargent.com|34041
+68318|Soultzmatt||c.frank@ville-soultzmatt.fr|34043
+68334|Thann||contact@ville-thann.fr|1092903939
+68297|Saint-Louis Agglomération||bourgeois.david@agglo-saint-louis.fr|34028
+71263|Louhans||a.buguet@louhans-chateaurenaud.fr|789142234
+71076|Chalon-sur-Saône|archives.chalon.fr|service.archives@chalonsursaone.fr|34087
+71270|Mâcon|archives.macon.fr|archives@ville-macon.fr|34088
+69019|Communauté de communes Saône-Beaujolais||s.larzilliere@ccsb-saonebeaujolais.fr|688013412
+69100|Irigny||archives@irigny.fr|34061
+69149|Oullins-Pierre-Bénite||archives.municipales@oullinspierrebenite.fr|34068
+69027|Brignais||gourd@mairie-brignais.fr|87886307
+69029|Bron||documentation@ville-bron.fr|34055
+69034|Caluire-et-Cuire||archives@ville-caluire.fr|94529538
+69271|Chassieu|www.chassieu.fr/les_archives_municipales_culture.html|archives@chassieu.fr|34057
+69275|Décines-Charpieu||archives@mairie-decines.fr|34058
+69277|Genas||service.archives@ville-genas.fr|131979986
+69091|Givors||archives.municipales@ville-givors.fr|34059
+69096|Grigny||dgs@mairie-grigny69.fr|34060
+69123|Lyon|www.archives-lyon.fr|aml@mairie-lyon.fr|34066
+69282|Meyzieu||archives@meyzieu.fr|34067
+69136|Montagny||biblio@montagny.fr|434272083
+69286|Rillieux-la-Pape||archives@rillieuxlapape.fr|34070
+69199|Saint-Fons||documentation-archives@saint-fons.fr|34071
+69204|Saint-Genis-Laval||archives.municipales@saintgenislaval.fr|905714110
+69290|Saint-Priest||aleboudec@mairie-saint-priest.fr|34072
+69202|Sainte-Foy-lès-Lyon||archives@ville-saintefoyleslyon.fr|34073
+69243|Tarare||cimbert@ville-tarare.fr|34053
+69256|Vaulx-en-Velin||sbrunhes@mairie-vaulxenvelin.fr|34074
+69264|Villefranche-sur-Saône||archives@villefranche.net|34054
+69266|Villeurbanne|lerize.villeurbanne.fr/le-rize/archives-municipales|archives@mairie-villeurbanne.fr|34076
+69259|Vénissieux||szaccardelli@ville-venissieux.fr|34075
+64445|Communauté d'agglomération Pau Béarn Pyrénées|archives.agglo-pau.fr|archives@agglo-pau.fr|33995
+64284|Jurançon||archives@mairie-jurancon.fr|33996
+64024|Anglet||archives@anglet.fr|213975157
+64102|Bayonne||archives@bayonne.fr|132040146
+81004|Albi||archives.municipales@mairie-albi.fr|34236
+81060|Carmaux|archives.carmaux.fr|archives@carmaux.fr|34237
+81065|Castres||archives@ville-castres.fr|34238
+76384|Caux Seine Agglo||v.guilbert@cauxseine.fr|898322466
+76159|Communauté de communes de la Côte d'Albâtre||Elise.CHANTRAIT@cote-albatre.com|707523661
+76758|Yvetot||christine.renelle@yvetot.fr|34151
+76114|Bolbec||archives.documentation@bolbec.fr|34140
+76217|Dieppe|patrimoine.dieppe.fr|archives@mairie-dieppe.fr|34141
+76259|Fécamp||archives@ville-fecamp.fr|34143
+76540|Rouen||benedicte.gavand@rouen.fr|34150
+76351|Le Havre|archives.lehavre.fr||34148
+76498|Le Petit-Quevilly||archives@petit-quevilly.fr|34149
+76540|Métropole Rouen Normandie||archives@metropole-rouen-normandie.fr|34152
+78481|Communauté d'agglomération Saint-Germain Boucles de Seine||page.pierre@casgbs.fr|30568973
+78423|Saint-Quentin-en-Yvelines (agglomération)||archives@sqy.fr|34192
+78354|Communauté urbaine Grand Paris Seine & Oise||france.bourbon@gpseo.fr|88208235
+78208|Élancourt||angelique.ceconi@ville-elancourt.fr|163731410
+78062|Beynes||mauvinet@beynes.fr|34193
+78117|Buc||archives@mairie-buc.fr|34194
+78146|Chatou||archives@mairie-chatou.fr|34196
+78165|Les Clayes-sous-Bois||archives@lesclayessousbois.fr|75250310
+78168|Coignières||archives@coignieres.fr|312988334
+78172|Conflans-Sainte-Honorine||archives@mairie-conflans.fr|34198
+78190|Croissy-sur-Seine||pierre.page@croissy.com|34200
+78297|Guyancourt|www.ville-guyancourt.fr/vivre-a-guyancourt/histoire-et-patrimoine/les-archives-municipales|service.archives@ville-guyancourt.fr|34201
+78311|Houilles||archdoc@ville-houilles.fr|34202
+78126|La Celle-Saint-Cloud|www.lacellesaintcloud.fr/ville/histoire||34203
+78335|Limay|www.ville-limay.fr/archives-et-memoires|archives@ville-limay.fr|34204
+78358|Maisons-Laffitte||archivesdoc@maisonslaffitte.fr|34205
+78361|Mantes-la-Jolie|www.manteslajolie.fr/ARCHIVES%20MUNICIPALES|mgrange@manteslajolie.fr|34206
+78372|Marly-le-Roi||archives@marlyleroi.fr|34207
+78383|Maurepas||archiviste@maurepas.fr|405775221
+78490|Plaisir||archives@ville-plaisir.fr|34210
+78498|Poissy||archives@ville-poissy.fr|34211
+78517|Rambouillet||service.archives@rambouillet.fr|223934254
+78551|Saint-Germain-en-Laye||marielle.rigault@saintgermainenlaye.fr|34212
+78586|Sartrouville||ardo2@ville-sartrouville.fr|34213
+78621|Trappes||Resp.archives-doc@mairie-trappes.fr|34214
+78646|Versailles|archives.versailles.fr|archives.communales@versailles.fr|34216
+78688|Voisins-le-Bretonneux||etat-civil@voisins78.fr|34218
+78640|Vélizy-Villacoublay||archives@velizy-villacoublay.fr|34215
+78440|Les Mureaux||aberthe@mairie-lesmureaux.fr|34208
+78158|Le Chesnay-Rocquencourt||audrey.pleidel@lechesnay.fr|82509188
+78481|Le Pecq||documentation1@ville-lepecq.org|34209
+78650|Le Vésinet||archives@levesinet.fr|82509189
+73054|Bourg-Saint-Maurice-Les Arcs||p.vidonne@bourgsaintmaurice.fr|34103
+73065|Chambéry|archives.chambery.fr|archives.municipales@mairie-chambery.fr|163478933
+73065|Grand Chambéry (agglomération)||archives@grandchambery.fr|163478934
+73008|Aix-les-Bains et Grand Lac||archives@aixlesbains.fr|34101
+73011|Albertville||archives@albertville.fr|163148461
+73150|La Plagne Tarentaise||archivelpt@laplagnetarentaise.fr|1125483918
+73296|Tignes||abergeot@tignes.net|34105
+73304|Val-d'Isère||el-aasri@valdisere.fr|1138837489
+80622|Archives intercommunales Nièvre et Somme|www.nievresomme.fr/pages/archives|archives@nievresomme.fr|96739895
+80001|Abbeville||archives@abbeville.fr|34230
+80021|Amiens|www.amiens.fr/archives|service.archives@amiens-metropole.com|34231
+74012|Annemasse Agglo|www.annemasse-agglo.fr/services-et-demarches/archives|archives@annemasse-agglo.fr|34111
+74010|Annecy||archives@annecy.fr|34113
+74012|Annemasse|www.annemasse.fr/au-quotidien/culture-/-memoire/memoire-et-patrimoine/archives-municipales|service.archives@annemasse.fr|34114
+74056|Chamonix-Mont-Blanc||archives@chamonix.fr|34115
+74081|Cluses||archives@cluses.fr|34118
+74224|La Roche-sur-Foron||archives@larochesurforon.fr|34119
+74281|Thonon-les-Bains||archives@ville-thonon.fr|34120
+79049|Agglo2B (Bocage bressuirais)||camille.frederic@agglo2b.fr|26288093
+79191|Niort Agglo||christele.chevalier@agglo-niort.fr|26288095
+79174|Communauté de communes Mellois en Poitou||archives@melloisenpoitou.fr|943213406
+79049|Bressuire||marylise.hirtz@ville-bressuire.fr|34222
+79191|Niort|www.vivre-a-niort.com/services-publics/archives-municipales/index.html|archives-niort@mairie-niort.fr|34223
+79202|Parthenay et Parthenay-Gâtine||archives@cc-parthenay-gatine.fr|34224
+79329|Thouars||archives@thouars.fr|34225
+77288|Melun Val de Seine (agglomération)||archives@astrolabe-melun.fr|129844288
+77468|Paris-Vallée de la Marne (agglomération)||archives@agglo-pvm.fr|34159
+77350|Ozoir-la-Ferrière||archives@mairie-ozoir-la-ferriere.fr|34180
+77083|Champs-sur-Marne||documentation@ville-champssurmarne.fr|34165
+77108|Chelles||archivesmunicipales@chelles.fr|34166
+77111|Chessy||archives-doc@chessy77.fr|34167
+77152|Dammarie-lès-Lys||documentation-archives@mairie-dammarie-les-lys.fr|34170
+77186|Fontainebleau||archivesmunicipales@fontainebleau.fr|34171
+77284|Meaux||archives@meaux.fr|34173
+77288|Melun||archives@astrolabe-melun.fr|34174
+77305|Montereau-Fault-Yonne||archives@ville-montereau77.fr|34176
+77307|Montévrain||evalenzisi@mairie-montevrain.fr|34177
+77333|Nemours||archives@ville-nemours.fr|34178
+77337|Noisiel|www.ville-noisiel.fr/-Archives-Documentation-|archives.documentation@mairie-noisiel.fr|34179
+77379|Provins||archives@mairie-provins.fr|34181
+77445|Savigny-le-Temple||documentation@savigny-le-temple.fr|34182
+77479|Vaires-sur-Marne||c.boulicaut@vairessurmarne.fr|34184
+77111|Val d'Europe Agglomération||emilie.lebaccon@vdeagglo.fr|34185
+72181|Le Mans||archives@lemans.fr|34093
+86066|Grand Châtellerault (agglomération)||archives@grand-chatellerault.fr|34299
+86194|Poitiers et Grand Poitiers|www.poitiers.fr/archives-municipales-et-communautaires|sabrine.ghys@grandpoitiers.fr|34297
+88160|Épinal||archives.municipales@epinal.fr|34311
+88321|Neufchâteau||valerie.thiery@mairie-neufchateau.fr|34312
+88383|Remiremont|www.remiremont.fr/culture/archives-municipales|archives.municipales@remiremont.fr|34314
+88413|Saint-Dié-des-Vosges||cmangeolle@ville-saintdie.fr|34315
+89387|Grand Sénonais (agglomération)||archives@grand-senonais.fr|34321
+89024|Auxerre et Communauté de l'Auxerrois|archives.auxerre.fr|archives@auxerre.com|34320
+89025|Avallon||archives@ville-avallon.fr|223693763
+89086|Charny-Orée-de-Puisaye||archives@ccop.fr|1269809008
+89206|Joigny||archives@ville-joigny.fr|223693820
+85042|Communauté de communes Sud Vendée Littoral||s.perraudeau@sudvendeelittoral.fr|634545779
+85288|Communauté de communes Vendée Grand Littoral||bdurand@vendeegrandlittoral.fr|1190132164
+85109|Communauté de communes du Pays des Herbiers||archives@paysdesherbiers.fr|34286
+85092|Fontenay-le-Comte||a.jamin@ville-fontenaylecomte.fr|783155301
+85113|L'Île-d'Yeu||archives.municipales@ile-yeu.fr|1066502445
+85191|La Roche-sur-Yon||archivesmunicipales@ville-larochesuryon.fr|34287
+85194|Les Sables-d'Olonne|archives.lessablesdolonne.fr|archives@lessablesdolonne.fr|34289
+82121|Montauban||archives@ville-montauban.fr|34242
+87085|Limoges|archives.limoges.fr|archives@limoges.fr|34304
+87154|Saint-Junien|www.saint-junien.fr/decouvrir/service-archives-municipales|archives@saint-junien.fr|358698901
+83042|Communauté de communes du Golfe de Saint-Tropez||plegal@golfe-sainttropez.fr|917968107
+83023|Brignoles|www.brignoles.fr/patrimoine-historique/archives-municipales-364.html|archives@brignoles.fr|34248
+83049|Cuers||nrebena@cuers.fr|809708129
+83050|Draguignan||documentation-archives@ville-draguignan.fr|34250
+83061|Fréjus||archives.municipales@ville-frejus.fr|34251
+83069|Hyères|archives.mairie-hyeres.com|service.archives@mairie-hyeres.com|34253
+83062|La Garde||archives@ville-lagarde.fr|689545665
+83126|La Seyne-sur-Mer|archives.la-seyne.fr|archives@la-seyne.fr|34259
+83107|Roquebrune-sur-Argens||nplault@mairie-roquebrune-argens.fr|34254
+83118|Saint-Raphaël||archives@ville-saintraphael.fr|34255
+83119|Saint-Tropez||archives@ville-sainttropez.fr|34256
+83115|Sainte-Maxime||archives-documentation@ste-maxime.fr|34257
+83123|Sanary-sur-Mer||archives@sanarysurmer.com|34258
+83129|Six-Fours-les-Plages||archives@mairie-six-fours.fr|34260
+83137|Toulon|archives.toulon.fr|archivesmunicipales@mairie-toulon.fr|34261
+83118|Estérel Côte d'Azur Agglomération||i.pintus@esterelcotedazur-agglo.fr|33585
+83137|Métropole Toulon Provence Méditerranée||archives@metropoletpm.fr|34247
+84031|Ventoux-Comtat Venaissin (agglomération)||archives@lacove.fr|34268
+84007|Grand Avignon (agglomération)||archives@grandavignon.fr|34267
+84054|Communauté de communes Pays de Sorgues et Monts de Vaucluse||archives@ccpsmv.fr|34274
+84087|Communauté de communes du Pays Réuni d'Orange||d.roux@ccpro.fr|81663858
+84003|Apt||jean-paul.jouval@apt.fr|34269
+84007|Avignon|archives.avignon.fr|archives.municipales@mairie-avignon.com|34270
+84087|Orange||archives@ville-orange.fr|34275
+84019|Bollène||archives@ville-bollene.fr|34271
+84031|Carpentras||yann.brossier@carpentras.fr|817513176
+84035|Cavaillon||archives@ville-cavaillon.fr|34273
+84089|Pertuis||archives@mairie-pertuis.fr|34276
+84129|Sorgues||demandesarchives@sorgues.fr|34277
+84137|Vaison-la-Romaine||patrimoine@vaison-la-romaine.fr|34278
+84092|Le Pontet||archives@mairie-lepontet.fr|28204472
+91228|Grand Paris Sud (agglomération)||archives@grandparissud.fr|34330
+91471|Orsay||archives@mairie-orsay.fr|34342
+91691|Yerres||sthillotlanglois@yerres.fr|34350
+91215|Épinay-sous-Sénart||doc@ville-epinay-senart.fr|34337
+91223|Étampes||archives.municipales@mairie-etampes.fr|34338
+91228|Évry-Courcouronnes||archives@evrycourcouronnes.fr|312978183
+91114|Brunoy||archives@mairie-brunoy.fr|34332
+91161|Chilly-Mazarin||stephane.lerat@ville-chilly-mazarin.fr|34333
+91174|Corbeil-Essonnes||archives@mairie-corbeil-essonnes.fr|34334
+91200|Dourdan||archives@dourdan.fr|34335
+91201|Draveil||pherbert@mairiedraveil.fr|34336
+91272|Gif-sur-Yvette||beatrice.woznica@mairie-gif.fr|34339
+91286|Grigny||cecile.hussonnois@grigny91.fr|34340
+91363|Marcoussis||archiviste@marcoussis.fr|405775226
+91377|Massy||romane.leguevel@mairie-massy.fr|34341
+91477|Palaiseau||catherine.pecastaings@mairie-palaiseau.fr|34343
+91521|Ris-Orangis||servicearchives@ville-ris-orangis.fr|794417135
+91570|Saint-Michel-sur-Orge||archives@saintmichel91.fr|705250588
+91589|Savigny-sur-Orge||documentation-archives@savigny.org|34345
+91657|Vigneux-sur-Seine||archives@vigneux91.fr|34347
+91661|Villebon-sur-Yvette||archives@villebon-sur-yvette.fr|34348
+91687|Viry-Châtillon||archives@viry-chatillon.fr|34349
+91692|Les Ulis||service-documentation@lesulis.fr|34346
+91027|Grand-Orly Seine Bièvre (Ablon, Athis-Mons, Juvisy, Paray-Vieille-Poste)|www.grandorlyseinebievre.fr/interco/service-archives|archives@grandorlyseinebievre.fr|34431
+90010|Belfort|archives.belfort.fr|archives@mairie-belfort.fr|34326
+95127|Cergy-Pontoise (agglomération)||guillemette.besson@cergypontoise.fr|34472
+95277|Roissy Pays de France (agglomération)||vstevenard@roissypaysdefrance.fr|802208211
+95018|Argenteuil||archives@ville-argenteuil.fr|34473
+95203|Eaubonne||archives@eaubonne.fr|34476
+95306|Herblay-sur-Seine||archives@herblay.fr|97147801
+95127|Cergy||archives-municipales@cergy.fr|34474
+95176|Cormeilles-en-Parisis||service-archives@ville-cormeilles95.fr|34475
+95268|Garges-lès-Gonesse||archivesmail@villedegarges.com|34477
+95277|Gonesse||mtavernier@mairie-gonesse.fr|34478
+95500|Pontoise|www.ville-pontoise.fr/archives-en-ligne|archives@ville-pontoise.fr|34481
+95555|Saint-Gratien||s.coste@mairie-saintgratien.fr|34482
+95572|Saint-Ouen-l'Aumône||archives@soa.fr|34483
+95582|Sannois||documentation@sannois.fr|34484
+95598|Soisy-sous-Montmorency||archives@soisy-sous-montmorency.fr|34485
+97209|Fort-de-France||nicole.zami@fortdefrance.fr|34497
+97230|La Trinité||karine.courjol@mairie-latrinite.fr|34498
+94002|Alfortville||archives@mairie-alfortville.fr|34434
+94003|Arcueil||archives@mairie-arcueil.fr|34435
+94041|Ivry-sur-Seine|cabinetdecuriosites.ivry94.fr/faire-une-recherche-aux-archives|contact.archives@ivry94.fr|34448
+94054|Orly||service.documentation@mairie-orly.fr|34453
+94011|Bonneuil-sur-Marne||beatrice.dib@bonneuil94.fr|34436
+94015|Bry-sur-Marne||mairie@bry94.fr|33947
+94016|Cachan||sylvain.gervereau@ville-cachan.fr|34437
+94017|Champigny-sur-Marne||serv.archives@mairie-champigny94.fr|34438
+94018|Charenton-le-Pont||archives@charenton.fr|34439
+94021|Chevilly-Larue||mgrange@ville-chevilly-larue.fr|34440
+94022|Choisy-le-Roi||archives@choisyleroi.fr|34441
+94028|Créteil||archives@ville-creteil.fr|34442
+94033|Fontenay-sous-Bois|archives.fontenay-sous-bois.fr|archives@fontenay-sous-bois.fr|34445
+94034|Fresnes||archives@fresnes94.fr|34446
+94037|Gentilly||documentation@ville-gentilly.fr|34447
+94038|L'Haÿ-les-Roses||vanessa.despot@ville-lhay94.fr|339674814
+94044|Limeil-Brévannes||ilona.bonheur@limeil.fr|34450
+94046|Maisons-Alfort||archivesdoc.ville@maisons-alfort.fr|34451
+94052|Nogent-sur-Marne||archives@ville-nogentsurmarne.fr|34452
+94067|Saint-Mandé||archives@mairie-saint-mande.fr|34455
+94068|Saint-Maur-des-Fossés||redha.zaouche@mairie-saint-maur.com|34456
+94069|Saint-Maurice|www.ville-saint-maurice.com/page_accueil_archives_doc.html|virginie.bailleul@ville-saint-maurice.fr|34457
+94073|Thiais||aurelie.henry@ville-thiais.fr|34459
+94074|Valenton||archives@ville-valenton.fr|34460
+94076|Villejuif||archives@villejuif.fr|34461
+94078|Villeneuve-Saint-Georges||archives@villeneuve-saint-georges.fr|34463
+94077|Villeneuve-le-Roi||archives@ville-villeneuve-le-roi.fr|34462
+94079|Villiers-sur-Marne||service.archives@mairie-villiers94.com|34464
+94080|Vincennes||archive@vincennes.fr|34465
+94081|Vitry-sur-Seine||archives@mairie-vitry94.fr|34466
+94043|Le Kremlin-Bicêtre||docarchives@ville-kremlin-bicetre.fr|34449
+94058|Le Perreux-sur-Marne||documentation-archives@leperreux94.fr|34454
+94052|Paris Est Marne & Bois (territoire)||vincent.villette@pemb.fr|330958907
+94028|Grand Paris Sud Est Avenir (territoire)||cmathieu-fauchart@gpsea.fr|34432
+97416|Communauté intercommunale des Villes solidaires (CIVIS)||documentation@civis.re|91439279
+97422|Communauté d'agglomération du Sud (CASUD)||service.archives@casud.re|91439272
+97407|Territoire de la Côte Ouest (TCO)||documentation@tco.re|91439280
+97410|Communauté intercommunale Réunion Est (CIREST)||ag.bernard@cirest.fr|612026252
+97402|Bras-Panon||archives@braspanon.re|92220649
+97405|Petite-Île||corre.nadege@petite-ile.re|91439263
+97409|Saint-André||communication@saint-andre.re|34505
+97410|Saint-Benoît||communication@ville-saintbenoit.re|91439266
+97411|Saint-Denis (La Réunion)||rm.var@saintdenis.re|34506
+97412|Saint-Joseph||archives@saintjoseph.re|34507
+97413|Saint-Leu||secretariat@mairie-saintleu.fr|91439268
+97414|Saint-Louis||archives@mairie-saint-louis.re|91439269
+97415|Saint-Paul (La Réunion)||doc@mairie-saintpaul.fr|34508
+97416|Saint-Pierre||archives@saintpierre.re|34509
+97418|Sainte-Marie||infomairie@ville-saintemarie.re|91439270
+97419|Sainte-Rose||secretariat.mairiesterose@wanadoo.fr|612026253
+97420|Sainte-Suzanne||archives@ville-saintesuzanne.re|34510
+97421|Salazie||infos@ville-salazie.fr|91439271
+97404|L'Étang-Salé||archives@letangsale.fr|34503
+97406|La Plaine-des-Palmistes||mairie@plaine-des-palmistes.fr|91439264
+97408|La Possession||sbenard@lapossession.re|34504
+97401|Les Avirons||contact@mairie-avirons.fr|91439262
+97407|Le Port||archives@ville-port.re|91439265
+97422|Le Tampon||courrier@mairie-tampon.fr|92220657
+92002|Antony|www.ville-antony.fr/archives-communales|archives_documentation@ville-antony.fr|34358
+92004|Asnières-sur-Seine||archives@mairieasnieres.fr|34359
+92007|Bagneux||archives@mairie-bagneux.fr|34360
+92009|Bois-Colombes||archivesdoc@bois-colombes.com|34361
+92012|Boulogne-Billancourt|archives.boulognebillancourt.com|archives-sdl@mairie-boulogne-billancourt.fr|34362
+92022|Chaville||archives@ville-chaville.fr|34365
+92019|Châtenay-Malabry|archives.chatenay-malabry.fr|archives@chatenay-malabry.fr|34363
+92020|Châtillon||archives@chatillon92.fr|34364
+92023|Clamart|www.clamart.fr/fr/archives-municipales|archives@clamart.fr|34366
+92024|Clichy|www.ville-clichy.fr/373-les-archives-municipales.htm|pole.archivesmunicipales@ville-clichy.fr|34367
+92025|Colombes||archives@mairie-colombes.fr|34368
+92026|Courbevoie||c.chesnel@ville-courbevoie.fr|34369
+92032|Fontenay-aux-Roses|www.fontenay-aux-roses.fr/35/histoire-et-patrimoine.htm|david.descatoire@fontenay-aux-roses.fr|34370
+92033|Garches||valentine.dumas@garches.fr|34371
+92036|Gennevilliers||archives@ville-gennevilliers.fr|34373
+92035|La Garenne-Colombes||archives@lagarennecolombes.fr|34372
+92044|Levallois-Perret||doc@ville-levallois.fr|34375
+92046|Malakoff||flhomme@ville-malakoff.fr|34376
+92048|Meudon|www.meudon.fr/archives-municipales|archives@mairie-meudon.fr|34377
+92049|Montrouge||j.wimart@ville-montrouge.fr|34378
+92050|Nanterre||doc.archives@mairie-nanterre.fr|34379
+92051|Neuilly-sur-Seine||archivdoc@ville-neuillysurseine.fr|34380
+92062|Puteaux|www.archives.puteaux.fr|fpeuvot@mairie-puteaux.fr|34382
+92063|Rueil-Malmaison||service.archives@mairie-rueilmalmaison.fr|34383
+92064|Saint-Cloud||archives@saintcloud.fr|34384
+92071|Sceaux|archives.sceaux.fr|archives@sceaux.fr|34385
+92073|Suresnes||hdechalendar@ville-suresnes.fr|34387
+92072|Sèvres|www.sevres.fr/services/archives-municipales|archives@ville-sevres.fr|34386
+92075|Vanves||archives-doc@ville-vanves.fr|34388
+92078|Villeneuve-la-Garenne|www.villeneuve92.com/decouvrir/patrimoine/archives-municipales|service-archivesdoc@villeneuve92.com|34390
+92060|Le Plessis-Robinson|www.plessis-robinson.com/vie-municipale/mairie-pratique/archives-municipales.html|lucie.derre@plessis-robinson.com|34381
+93001|Aubervilliers|archives.aubervilliers.fr|archives@mairie-aubervilliers.fr|34395
+93005|Aulnay-sous-Bois|aulnaysousbois.fr/mes-loisirs/histoire-et-patrimoine/archives-municipales|archives@aulnay-sous-bois.com|34396
+93031|Épinay-sur-Seine|www.epinay-sur-seine.fr/decouvrir/portrait-de-la-ville/les-archives|archives.patrimoine@epinay-sur-seine.fr|34406
+93006|Bagnolet||cyril.bourdon@ville-bagnolet.fr|34397
+93008|Bobigny||archives@ville-bobigny.fr|34399
+93010|Bondy||archives@ville-bondy.fr|34400
+93014|Clichy-sous-Bois||archives@clichysousbois.fr|34402
+93029|Drancy||archives@drancy.fr|34404
+93030|Dugny||jeanpierre.lacan@mairie-dugny.fr|34405
+93032|Gagny||service.archives@mairie-gagny.fr|34407
+93027|La Courneuve||laurent.magre@lacourneuve.fr|34403
+93046|Livry-Gargan||archivesmunicipales@livry-gargan.fr|1251688541
+93047|Montfermeil||celine.rouquette@ville-montfermeil.fr|34409
+93048|Montreuil|www.montreuil.fr/culture/archives-municipales|archives@montreuil.fr|34410
+93050|Neuilly-sur-Marne||service.archives@neuillysurmarne.fr|34411
+93051|Noisy-le-Grand||service.archives.patrimoine@ville-noisylegrand.fr|34412
+93053|Noisy-le-Sec||doc.archives@noisylesec.fr|34413
+93055|Pantin|archives-patrimoine.pantin.fr|archivespatrimoine@ville-pantin.fr|34414
+93063|Romainville|www.ville-romainville.fr/2557-archives-municipales.htm|archives@ville-romainville.fr|34418
+93064|Rosny-sous-Bois||archives@rosnysousbois.fr|34419
+93066|Saint-Denis (et Pierrefitte-sur-Seine)|archives.ville-saint-denis.fr|service.archives@saintdenis.fr|34420
+93070|Saint-Ouen-sur-Seine|www.saint-ouen.fr/services-infos-pratiques/culture-et-patrimoine/histoire-et-patrimoine/248-archives-municipales.html|archives-documentation@mairie-saint-ouen.fr|34421
+93071|Sevran||grp_archives@ville-sevran.fr|34423
+93072|Stains||archives@stains.fr|34424
+93073|Tremblay-en-France||archivesdoc@tremblayenfrance.fr|34425
+93078|Villepinte||archives-doc@ville-villepinte.fr|34426
+93045|Les Lilas||julievavon@leslilas.fr|34416
+93007|Le Blanc-Mesnil||archives@blancmesnil.fr|34398
+93013|Le Bourget||martine.morlec@ville-lebourget.fr|34401
+93061|Le Pré-Saint-Gervais||marie-claire.quin@villedupre.fr|762547639
+93048|Est Ensemble (territoire)||sandrine.saule@est-ensemble.fr|213995266
+93066|Plaine Commune (territoire)||mehdi.mahmoudi@plainecommune.com.fr|34394
+97103|Baie-Mahault||archives@baiemahault.fr|34489
+97104|Baillif||d.varin@ville-baillif.fr|34490
+97105|Basse-Terre||v.dollin@ville-basseterre.fr|34491
+97120|Pointe-à-Pitre||roberte.colombo@ville-pointeapitre.fr|34492
+97302|Cayenne||archivesmunicipales@ville-cayenne.fr|34516
+97309|Remire-Montjoly||archives@remiremontjoly.fr|850820602
+97311|Saint-Laurent-du-Maroni||archives.patrimoine@saintlaurentdumaroni.fr|328498526
+98818|Nouméa|www.noumea.nc/ma-mairie/les-archives-municipales|archives@ville-noumea.nc|34525
+98821|Païta|||34526
+97610|Koungou||bibi.ass@koungou.fr|612026176
+98735|Papeete||vaihere.tehei@villedepapeete.pf|34523

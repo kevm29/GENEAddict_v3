@@ -70,17 +70,23 @@
     return '<a target="_blank" rel="noopener" href="' + esc(U.urlSure(url)) + '"' + (titre ? ' title="' + esc(titre) + '"' : '') + '>' + texte + '</a>';
   }
 
-  function celluleArchives(c) {
+  /* Services d'archives communaux / intercommunaux (annuaire FranceArchives + Geneawiki), puis AD. */
+  function servicesAM(c) {
     var parent = c.type && donnees.parCode[c.parent];
-    var am = donnees.am[c.code] || (parent && donnees.am[parent.code]);
-    var morceaux = [];
-    if (am) {
-      morceaux.push('<span class="am">' + lienExterne(am.url, 'Archives municipales', am.nom || '') +
-        (am.enLigne ? ' · ' + lienExterne(am.enLigne, 'en ligne ↗', am.contenu || 'documents consultables en ligne') : '') +
-        (am.contenu ? '<small>' + esc(am.contenu) + '</small>' : '') + '</span>');
-    }
+    return donnees.am[c.code] || (parent && donnees.am[parent.code]) || [];
+  }
+
+  function celluleArchives(c) {
+    var morceaux = servicesAM(c).map(function (s) {
+      var titre = s.url ? lienExterne(s.url, esc(s.nom), 'Site des archives') : esc(s.nom);
+      var plus = [];
+      if (s.email) plus.push('<a href="mailto:' + esc(s.email) + '" title="' + esc(s.email) + '">✉</a>');
+      if (s.fa) plus.push(lienExterne('https://francearchives.gouv.fr/fr/service/' + encodeURIComponent(s.fa), 'fiche', 'Fiche FranceArchives : adresse, horaires, contact'));
+      return '<span class="am">' + titre + (plus.length ? ' · ' + plus.join(' · ') : '') +
+        (s.contenu ? '<small class="en-ligne">En ligne : ' + esc(s.contenu) + '</small>' : '') + '</span>';
+    });
     var ad = centreAD(c.dep), site = (ad && ad.url) || (root.GA_INIT.sitesAD || {})[c.dep];
-    morceaux.push('<span class="ad">' + (site ? lienExterne(site, 'AD ' + esc(c.dep)) : 'AD ' + esc(c.dep)) +
+    morceaux.push('<span class="ad">' + (site ? lienExterne(site, 'Archives départementales (' + esc(c.dep) + ')') : 'AD ' + esc(c.dep)) +
       (ad ? ' · <a href="' + U.lien('archives', [ad.id]) + '" title="Ouvrir le centre dans GENEAddict">fiche</a>' : '') + '</span>');
     return morceaux.join('');
   }
@@ -103,7 +109,7 @@
     racine.innerHTML = '<div class="titre-vue"><h1>Communes</h1></div>' +
       '<div class="carte barre-communes"><input type="search" name="q" placeholder="Nom de commune, code postal ou code INSEE…" autocomplete="off" value="' + esc(route.params.q || '') + '">' +
       '<select name="dep"><option value="">Tous les départements</option></select>' +
-      '<label class="case-am"><input type="checkbox" name="am"' + (route.params.am ? ' checked' : '') + '> archives municipales repérées</label></div>' +
+      '<label class="case-am"><input type="checkbox" name="am"' + (route.params.am ? ' checked' : '') + '> avec archives communales</label></div>' +
       '<div class="resultats-communes"><div class="carte vide">Chargement de la liste des communes…</div></div>';
     var champ = U.$('[name=q]', racine), sel = U.$('[name=dep]', racine), caseAM = U.$('[name=am]', racine);
     var zone = U.$('.resultats-communes', racine);
@@ -112,7 +118,7 @@
       var q = champ.value, dep = sel.value;
       U.remplaceParams({ q: q, dep: dep, am: caseAM.checked ? '1' : '' });
       var res = cherche(q, dep);
-      if (caseAM.checked) res = res.filter(function (c) { return donnees.am[c.code]; });
+      if (caseAM.checked) res = res.filter(function (c) { return servicesAM(c).length; });
       var n = res.length;
       zone.innerHTML = n ? '<p class="discret compte-communes">' + n.toLocaleString('fr') + ' résultat' + (n > 1 ? 's' : '') +
         (n > MAX ? ' — les ' + MAX + ' premiers' : '') + ' · ' + esc(donnees.source) + '</p>' +

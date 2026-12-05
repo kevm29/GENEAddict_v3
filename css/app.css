@@ -481,5 +481,8 @@ details summary { cursor: pointer; color: var(--discret); }
 .table-communes td small { display: block; font-size: .78rem; }
 .num-dep { display: inline-block; min-width: 2.4em; font-weight: 700; color: var(--accent, #1f77a8); }
 .cell-archives > span { display: block; }
-.cell-archives .am a:first-child { font-weight: 600; }
-.cell-archives small { color: #555; }
+.cell-archives .am { margin-bottom: 3px; }
+.cell-archives .am > a:first-child { font-weight: 600; }
+.cell-archives .en-ligne { color: #8fdca4; }
+.cell-archives .ad { opacity: .8; }
+.cell-archives small { opacity: .95; }
