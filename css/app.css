@@ -497,3 +497,10 @@ details summary { cursor: pointer; color: var(--discret); }
 /* Communes disparues */
 .table-communes tr.ancienne td:first-child strong { font-style: italic; opacity: .85; }
 .badge-ancienne { font-size: .7rem; padding: 1px 6px; border-radius: 8px; border: 1px solid currentColor; opacity: .7; margin-left: 4px; vertical-align: 1px; }
+/* Communes : canton d'avant 2015, bureaux 3 Q / 4 Q des Côtes-d'Armor */
+.table-communes .canton-2014 { font-size: .88rem; }
+.cell-archives .bureaux-ad { display: block; margin: 2px 0 4px; font-size: .85rem; color: var(--discret); }
+.cell-archives .bureaux-ad > span { display: block; }
+.cell-archives .bureaux-ad b { color: var(--texte); font-weight: 600; }
+.cell-archives .bureaux-ad details { margin: 1px 0 3px 10px; font-size: .8rem; }
+.cell-archives .bureaux-ad summary { cursor: pointer; color: var(--bleu); }

@@ -76,10 +76,70 @@ if (fs.existsSync(fAnc)) {
   lignes.sort((a, b) => { const x = a.split('|'), y = b.split('|'); return x[1].localeCompare(y[1], 'fr') || x[0].localeCompare(y[0]); });
   console.log(nAnc + ' anciennes communes (' + sansParent + ' sans commune actuelle retrouvée)');
 }
+// Communes des Côtes-d'Armor disparues avant 1943 (absentes du COG) mais citées par les AD 22 : sans code INSEE
+[['Bothoa', '1836', '22321'], ['Perros-Hamon', '1824', '22210'], ['Trégenestre', '1823', '22093'], ['Loguivy-lès-Lannion', '1961', '22113']]
+  .forEach(([nom, an, parent]) => lignes.push(['', nom, '22', '', 'X', parent, an].join('|')));
+lignes.sort((a, b) => { const x = a.split('|'), y = b.split('|'); return x[1].localeCompare(y[1], 'fr') || x[0].localeCompare(y[0]); });
+
+// ---- Cantons de 2014 (avant la réforme de 2015) : table des noms + index dans chaque ligne (8e champ) ----
+const ct14 = {};
+lignesSource('insee-cantons-2014.txt').forEach(([code, cts]) => { if (cts) ct14[code] = cts.split(' / '); });
+const cantons = [], idxCanton = {};
+const indexDe = (nom) => (nom in idxCanton ? idxCanton[nom] : (idxCanton[nom] = cantons.push(nom) - 1));
+let sansCanton = 0;
+for (let i = 0; i < lignes.length; i++) {
+  const t = lignes[i].split('|');
+  const cts = ct14[t[0]] || (t[5] && ct14[t[5]]);
+  if (!cts) sansCanton++;
+  lignes[i] += '|' + (cts ? cts.map(indexDe).join('+') : '');
+}
+console.log(cantons.length + ' cantons 2014 ; ' + sansCanton + ' lignes sans canton');
+
+// ---- Côtes-d'Armor : bureaux d'enregistrement (3 Q) et des hypothèques (4 Q), d'après les annexes des AD 22 ----
+const cle22 = {};
+const actuelle22 = {};
+lignes.forEach((l) => { const t = l.split('|'); if (t[2] === '22') { const k = sansArticle(t[1]); if (!cle22[k] || !t[4]) cle22[k] = t[0] || 'n:' + t[1]; if (!t[4]) actuelle22[k] = 1; } });
+const nomAD = (s) => { // « Bouillie (La) » → « La Bouillie », « Bréhat (Ile-de) » → « Île-de-Bréhat », « St-… » → « Saint-… »
+  s = s.split(' ¶ ')[0].trim().replace(/^St-/, 'Saint-');
+  const m = s.match(/^(.*) \((Le|La|Les|L'|Ile-de)\)$/i);
+  return m ? (/^ile/i.test(m[2]) ? 'Île-de-' + m[1] : m[2] + (/'$/.test(m[2]) ? '' : ' ') + m[1]) : s;
+};
+const ALIAS22 = { 'chams geraux': 'champs geraux', 'gommene': 'gomene', 'saint ygeaux': 'saint igeaux', 'loscoet sur meu': 'loscouet sur meu', 'pestivien': 'bulat pestivien' };
+const noms22 = Object.keys(cle22);
+const code22 = (nom) => {
+  let k = sansArticle(nomAD(nom)); k = ALIAS22[k] || k;
+  if (cle22[k]) return cle22[k];
+  // ancien nom devenu une partie du nom actuel : Jugon → Jugon-les-Lacs, Trigavou → Pleslin-Trigavou
+  for (const test of [(n) => n.startsWith(k + ' ') && actuelle22[n], (n) => n.startsWith(k + ' '), (n) => n.endsWith(' ' + k)]) {
+    const prop = noms22.filter(test);
+    if (prop.length === 1) return cle22[prop[0]];
+    if (prop.length) return undefined;
+  }
+};
+const enr = {}, hyp = {}, introuvables = [];
+lignesSource('ad22-3q-enregistrement.txt').forEach(([nom, arr, canton, bureaux, obs]) => {
+  const c = code22(nom);
+  if (!c) { introuvables.push('3Q ' + nom); return; }
+  enr[c] = [bureaux.split(' ¶ ').join(' / ').replace(/,? ?\/ (\d{4})/g, ' $1').replace(/ +/g, ' ').replace(/, \//g, ' /'),
+    (nom.includes(' ¶ ') ? nom.split(' ¶ ').slice(1).join(' ') + '. ' : '') + (obs || ''), arr, canton];
+});
+lignesSource('ad22-4q-hypotheques.txt').forEach(([bureau, liste]) => {
+  liste.split(', ').forEach((nom) => {
+    const c = code22(nom.replace(/^Pludino$/, 'Pluduno').replace(/^Lanvally$/, 'Lanvallay').replace(/^Yffignac$/, 'Yffiniac')
+      .replace(/^Ploubalzannec$/, 'Ploubazlanec').replace(/^Trébivan$/, 'Trébrivan').replace(/^Rouilla,c$/, 'Rouillac'));
+    if (!c) { introuvables.push('4Q ' + nom); return; }
+    hyp[c] = hyp[c] && hyp[c] !== bureau ? hyp[c] + ' / ' + bureau : bureau;
+  });
+});
+console.log('AD 22 : ' + Object.keys(enr).length + ' communes (3 Q), ' + Object.keys(hyp).length + ' (4 Q)' +
+  (introuvables.length ? ' ; introuvables : ' + introuvables.join(', ') : ''));
+
 const sortie = {
-  source: 'Code officiel géographique (INSEE), via @etalab/decoupage-administratif ' + version + ' ; communes disparues : INSEE COG 2026 (depuis 1943)',
+  source: 'Code officiel géographique (INSEE), via @etalab/decoupage-administratif ' + version + ' ; communes disparues : INSEE COG 2026 (depuis 1943) ; cantons : INSEE COG 2014',
   deps: Object.fromEntries(deps.map((d) => [d.code, d.nom])),
   am,
+  cantons,
+  ad22: { enr, hyp, source: 'AD des Côtes-d\'Armor, annexes des inventaires 3 Q (enregistrement, 1791-1969) et 4 Q (hypothèques)' },
   liste: lignes.join('\n')
 };
 const cible = path.join(__dirname, '..', 'data', 'communes.js');

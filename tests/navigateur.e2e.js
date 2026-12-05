@@ -290,6 +290,14 @@ fs.mkdirSync(OUT, { recursive: true });
   const lamb = await page.$eval('.table-communes tbody tr', (r) => r.innerText);
   ok(/Lambézellec/.test(lamb) && /disparue en 1945/.test(lamb) && /Brest/.test(lamb) && /29096/.test(lamb) && /Brest métropole/.test(lamb),
     'Communes : ancienne commune (INSEE depuis 1943) rattachée à la commune actuelle, avec ses archives');
+  // Côtes-d'Armor : canton d'avant 2015 et bureaux 3 Q / 4 Q (annexes des AD 22)
+  await page.fill('[name=q]', 'Allineuc'); await page.waitForTimeout(400);
+  const alli = await page.$eval('.table-communes tbody tr', (r) => r.innerText);
+  ok(/Uzel/.test(alli) && /Enregistrement \(3 Q\) : Uzel \/ Loudéac/.test(alli) && /Hypothèques \(4 Q\) : Loudéac/.test(alli),
+    'Communes : canton de 2014 et bureaux d\'enregistrement / hypothèques (22)');
+  await page.fill('[name=q]', 'Bothoa'); await page.waitForTimeout(400);
+  ok(/Saint-Nicolas-du-Pélem/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)), 'Communes : commune disparue avant 1943 citée par les AD 22');
+  await page.fill('[name=q]', 'Lambézellec'); await page.waitForTimeout(400);
   await page.uncheck('[name=anc]'); await page.waitForTimeout(300);
   ok(!(await page.$('.table-communes tr.ancienne')), 'Communes : case pour masquer les communes disparues');
   await page.check('[name=anc]');

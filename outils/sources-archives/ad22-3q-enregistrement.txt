@@ -1,0 +1,402 @@
+# Archives départementales des Côtes-d'Armor — sous-série 3 Q (enregistrement), annexe 2 :
+# « Tableau de concordance communes / bureaux de ressort 1791-1969 »
+# https://recherche.archives.cotesdarmor.fr/file/misc/FRAD022_IR_3Q_Annexe2.pdf (relevé le 05/12/2026)
+# Avertissement des AD : liste établie surtout d'après les tables de décès des bureaux (1791-1824, fiable) ;
+# après 1825, simple indication à considérer avec réserve.
+# Colonnes : commune (nom de la liste, article rejeté ; « ¶ » = ligne suivante de la cellule) | arrondissement | canton |
+#            bureau(x) d'enregistrement, dans l'ordre chronologique (« ¶ » entre deux bureaux) | observations
+Allineuc|Saint-Brieuc|Uzel|Uzel ¶ Loudéac|Le bureau d'Uzel ouvert en 1791, est supprimé en 1954 et rattaché à cette date au bureau de Loudéac jusqu'en 1969 en principe
+Andel|Saint-Brieuc|Lamballe|Lamballe|Le bureau de Lamballe est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Aucaleuc|Dinan|Dinan-Ouest|Dinan|Le bureau de Dinan est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Bégard|Guingamp|Bégard|Pontrieux, à partir de 1817 ¶ Bégard ¶ Guingamp/rural|Le bureau de Pontrieux est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau de Bégard est créé en 1875, supprimé en 1944, rattaché à cette date au bureau de Guingamp/rural, lui-même supprimé en 1953
+Belle-Isle-en-Terre|Guingamp|Belle-Isle-en-Terre|Belle-Isle-en-Terre|Le bureau de Belle-Isle-en-Terre est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Berhet|Lannion|La Roche-Derrien|Tréguier ¶ La Roche-Derrien|Le bureau de Tréguier est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le Bureau de La Roche-Derrien est créé en 1878 et s'est maintenu en principe jusqu'en 1969
+Binic|Saint-Brieuc|Étables-sur-Mer|Saint-Brieuc ¶ Lanvollon ¶ Binic|Binic a été érigée en commune en 1821 ; cette commune n'est pas chef-lieu de canton Avant 1821, voir Étables-sur-Mer Les bureaux de Saint-Brieuc et de Lanvollon ont été ouverts en 1791 et se sont maintenus en principe jusqu'en 1969 Après 1842, voir aussi Le bureau de Binic, créé en 1842 et maintenu en principe jusqu'en 1969
+Bobital|Dinan|Dinan-Ouest|Dinan, à partir de 1810|Le bureau de Dinan est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Bureau inconnu avant 1810 Bureau de Dinan à partir de 1810
+Bodéo (Le)|Saint-Brieuc|Ploeuc-sur-Lié|Quintin ¶ Ploeuc-sur-Lié|Le bureau de Quintin est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau de Ploeuc-sur-Lié est créé en 1881 et s'est maintenu en principe jusqu'en 1969
+Bonen|Guingamp|Rostrenen|Rostrenen|La commune de Bonen créée en 1892 par détachement de celle de Plouguernével, a été rattachée à celle de Rostrenen en 1970 Le bureau de Rostrenen est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Boqueho|Saint-Brieuc|Châtelaudren|Châtelaudren ¶ Saint-Brieuc|Le bureau de Châtelaudren ouvert en 1791, est supprimé en 1954 et rattaché à celui de Saint-Brieuc jusqu'en 1969 en principe
+Bothoa ¶ Voir Saint-Nicolas-du-Pélem||||Cette commune fut l'ancien-chef-lieu de canton, commune de 1790 à 1836, puis rattachée à Saint-Nicolas en 1836 pour former Saint-Nicolas-du-Pélem
+Bouillie (La)|Dinan|Matignon|Matignon|Le bureau de Matignon est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Bourbriac|Guingamp|Bourbriac|Bourbriac|Le bureau de Bourbriac est ouvert en 1791. Il s'est maintenu au moins jusqu'en 1941 selon les dates extrêmes des documents produits par ce bureau
+Bourseul|Dinan|Plancoët|Plancoët|Le bureau de Plancoët est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Bréhand|Saint-Brieuc|Moncontour|Moncontour|Le bureau de Moncontour est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Bréhat (Ile-de)|Saint-Brieuc|Paimpol|Paimpol|Le bureau de Paimpol est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Brélévenez|Lannion|Lannion|Lannion|Le bureau de Lannion est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Brélidy|Guingamp|Pontrieux|Pontrieux|Le bureau de Pontrieux est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Bringolo|Guingamp|Plouagat|Lanvollon|Le bureau de Lanvollon est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Broons|Dinan|Broons|Broons|Le bureau de Broons est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau de Caulnes créé en principe en 1881 lui est rattaché en 1934
+Brusvily|Dinan|Dinan-Ouest|Dinan, à partir de 1810|Le bureau de Dinan est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Bureau inconnu avant 1810 Bureau de Dinan à partir de 1810
+Buhulien|Lannion|Lannion|Lannion|Le bureau de Lannion est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Bulat-Pestivien|Guingamp|Callac|Callac|Il s'agit de l'ancienne commune de Pestivien devenue Bulat-Pestivien en 1876 Le bureau de Callac est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Calanhel|Guingamp|Callac|Callac|Le bureau de Callac est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Callac|Guingamp|Callac|Callac|Le bureau de Callac est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Calorguen|Dinan|Dinan-Ouest|Dinan|Le bureau de Dinan est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Cambout (Le)|Saint-Brieuc|La Chèze|Loudéac|Voir Plumieux Auparavant en Plumieux, le bourg du Cambout est devenu commune en 1866 Le bureau de Loudéac est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Camlez|Lannion|Tréguier|Tréguier|Le bureau de Tréguier est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Canihuel|Guingamp|Saint-Nicolas-du-Pélem|Saint-Nicolas-du-Pélem ¶ Corlay|Le bureau de Saint-Nicolas-du-Pélem ouvert en 1791, est supprimé en 1925-1926 et rattaché au bureau de Corlay Le bureau de Corlay est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Caouënnec|Lannion|Lannion|Lannion|Le bureau de Lannion est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Carnoët|Guingamp|Callac|Callac|Le bureau de Callac est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Caulnes|Dinan|Caulnes|Broons ¶ Caulnes ¶ Broons|Le bureau de Broons est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau de Caulnes créé en 1881, est supprimé en 1934 et rattaché au bureau de Broons jusqu'en 1969
+Caurel|Guingamp|Mûr-de-Bretagne|Corlay|Le bureau de Corlay est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Cavan|Lannion|La Roche-Derrien|Lannion ¶ Tréguier ¶ La Roche-Derrien|Les bureaux de Lannion et de Tréguier sont ouverts en 1791 et se sont maintenus en principe jusqu'en 1969 Le bureau de La Roche-Dérrien est créé en 1878 et s'est maintenu en principe jusqu'en 1969
+Chams-Géraux (Les)|Dinan|Évran|Évran|Cette commune est ouverte en 1934 aux dépens du territoire de la commune d'Évran Le bureau d'Évran est créé en 1841-1842 et s'est maintenu en principe jusqu'en 1969
+Chapelle-Blanche (La)|Dinan|Caulnes|Broons ¶ Caulnes ¶ Broons|Le bureau de Broons est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau de Caulnes créé en principe en 1881 lui est rattaché en 1934
+Chapelle-Neuve (La)|Guingamp|Belle-Isle-en-Terre|Inconnu|Cette commune est ouverte en 1873 aux dépens du territoire de la commune de Plougonver Voir bureau de Belle-Isle-en-Terre, chef-lieu de canton
+Châtelaudren|Saint-Brieuc|Châtelaudren|Châtelaudren ¶ Saint-Brieuc|Le bureau de Châtelaudren ouvert en 1791, est supprimé en 1954 et rattaché à celui de Saint-Brieuc jusqu'en 1969 en principe
+Chèze (La)|Saint-Brieuc|Chèze (La)|Loudéac|La Chèze, chef-lieu de canton, n'est pas siège d'un bureau d'enregistrement Le bureau de Loudéac est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Coadout|Guingamp|Guingamp|Inconnu|Depuis l'an X, la commune de Coadout appartient au canton de Guingamp. Mais cette commune n'apparaît pas dans la table des décès du bureau de Guingamp Voir bureaux de Guingamp ou de Bourbriac ?
+Coatascorn|Lannion|La Roche-Derrien|Tréguier ¶ La Roche-Derrein|Le bureau de Tréguier est ouvert en 1791 et s'est maintenu jusqu'en 1969 Le Bureau de La Roche-Derrien est créé en 1878 et s'est maintenu en principe jusqu'en 1969
+Coatréven|Lannion|Tréguier|Tréguier|Le bureau de Tréguier est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Coëtlogon|Saint-Brieuc|La Chèze|Loudéac|Voir commune de Plumieux : Coëtlogon a été formé en 1870 par distraction de la partie nord-est de la commune de Plumieux Le bureau de Loudéac est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Coëtmieux|Saint-Brieuc|Lamballe|Lamballe|Le bureau de Lamballe est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Cohiniac|Saint-Brieuc|Châtelaudren|Quintin ¶ Châtelaudren ¶ Saint-Brieuc|Le bureau de Quintin est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau de Châtelaudren ouvert en 1791, est supprimé en 1954 et rattaché à celui de Saint-Brieuc jusqu'en 1969 en principe
+Collinée|Dinan|Collinée|Merdrignac ¶ Collinée|Le bureau de Merdrignac est ouvert en 1791 et fermé en 1925 Selon notre documentation, le bureau de Collinée est créé en 1881 et fermé en 1925, puis rattaché au bureau de Moncontour (ou de Merdrignac)
+Corlay|Saint-Brieuc|Corlay|Corlay|Le bureau de Corlay est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Corseul|Dinan|Plancoët|Plancoët|Le bureau de Plancoët est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Créhen|Dinan|Plancoët|Plancoët|Le bureau de Plancoët est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Dinan|Dinan|Dinan-Est|Dinan|Le bureau de Dinan est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Dolo|Dinan|Jugon-les-Lacs|Broons ¶ Jugon-les-Lacs|Les bureaux de Broons et de Jugon-les-Lacs ont été ouverts en 1791 et se sont maintenus en principe jusqu'en 1969
+Duault|Guingamp|Callac|Callac|Le bureau de Callac est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Eréac|Dinan|Broons|Broons ¶ Merdrignac|Les bureaux de Broons et de Merdrignac ont été ouverts en 1791 est ouvert en 1791 et se sont maintenus en principe jusqu'en 1969
+Erquy|Saint-Brieuc|Pléneuf-Val-André|Matignon, avant 1810 ¶ Lamballe, à partir de 1810|Les bureaux de Matignon et de Lamballe ont été ouverts en 1791 et se sont maintenus en principe jusqu'en 1969
+Étables-sur-Mer|Saint-Brieuc|Étables-sur-Mer|Saint-Brieuc ¶ Lanvollon ¶ Binic|Commune nommée Étables-sur-Mer depuis 1949 Les bureaux de Saint-Brieuc et de Lanvollon ont été ouverts en 1791 et se sont maintenus en principe jusqu'en 1969 Après 1842, voir aussi Le bureau de Binic, créé en 1842 et maintenu en principe jusqu'en 1969
+Évran|Dinan|Évran|Dinan ¶ Évran|Le bureau de Dinan est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau d'Évran est créé en 1842 et s'est maintenu en principe jusqu 'en 1969
+Faouët (Le)|Saint-Brieuc|Lanvollon|Lanvollon|Le bureau de Lanvollon est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Ferrière (La)|Saint-Brieuc|La Chèze|Loudéac|Le bureau de Loudéac est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Foeil (Le)|Saint-Brieuc|Quintin|Quintin|Le bureau de Quintin est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Gausson|Saint-Brieuc|Plouguenast|Uzel ¶ Loudéac ¶ Plouguenast|Le bureau d'Uzel créé en 1791, est supprimé en 1954 et rattaché à celui de Loudéac jusqu'en 1969 en principe Le bureau de Plouguenast est créé en 1881 et s'est maintenu en principe jusqu'en 1969
+Glomel|Guingamp|Rostrenen|Rostrenen|Le bureau de Rostrenen est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Gommené|Dinan|Merdrignac|Merdrignac|Le bureau de Merdrignac est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Gommenec'h|Saint-Brieuc|Lanvollon|Lanvollon|Le bureau de Lanvollon est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Gouarec|Guingamp|Gouarec|Corlay ¶ Rostrenen ¶ Gouarec ¶ Rostrenen|Les bureaux de Corlay et de Rostrenen sont ouverts en 1791 et se sont maintenus en principe jusqu'en 1969 Le bureau de Gouarec est créé en 1863, supprimé et rattaché au bureau de Rostrenen en 1927 jusqu'en 1969 en principe
+Goudelin|Guingamp|Plouagat|Inconnu|voir bureaux de Lanvollon ou de Guingamp ?
+Gouray (Le)|Dinan|Collinée|Merdrignac ¶ Collinée|Le bureau de Merdrignac est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Selon notre documentation, le bureau de Collinée est créé en 1881 et fermé en 1925, puis rattaché au bureau de Moncontour (ou de Merdrignac)
+Grâces|Guingamp|Guingamp|Guingamp|Le bureau de Guingamp est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Grâce-Uzel|Saint-Brieuc|Uzel|Uzel ¶ Loudéac|Le bureau d'Uzel créé en 1791, est supprimé en 1954 et rattaché à cette date au bureau de Loudéac jusqu'en 1969 en principe
+Guenroc|Dinan|Caulnes|Caulnes ¶ Broons|Bureau inconnu de 1791 à 1881, voir les bureaux de Dinan, Évran ou Plumaudan Bureau de Caulnes après 1881 Le bureau de Caulnes est ouvert en 1881, supprimé en 1934 et rattaché au bureau de Broons jusqu'en 1969 en principe
+Guingamp|Guingamp|Guingamp|Guingamp|Le bureau de Guingamp est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Guitté|Dinan|Caulnes|Caulnes ¶ Broons|Bureau inconnu de 1791 à 1881, voir les bureaux de Dinan, Évran ou Plumaudan Bureau de Caulnes après 1881 Le bureau de Caulnes est ouvert en 1881, supprimé en 1934 et rattaché au bureau de Broons jusqu'en 1969 en principe
+Gurunhuel|Guingamp|Belle-Isle-en-Terre|Belle-Isle-en-Terre|Le bureau de Belle-Isle-en-Terre est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Harmoye (La)|Saint-Brieuc|Ploeuc-sur-Lié|Quintin ¶ Ploeuc-sur-Lié|Le bureau de Quintin est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau de Ploeuc-sur-Lié est créé en 1881 et s'est maintenu en principe jusqu'en 1969
+Haut-Corlay (Le)|Saint-Brieuc|Corlay|Corlay|Le bureau de Corlay est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Hémonstoir|Saint-Brieuc|Loudéac|Loudéac|Le bureau de Loudéac est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Hénanbihen|Dinan|Matignon|Matignon|Le bureau de Matignon est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Hénansal|Dinan|Matignon|Lamballe ¶ Matignon|Les bureaux de Matignon et de Lamballe ont été ouverts en 1791 et se sont maintenus en principe jusqu'en 1969
+Hengoat|Lannion|La Roche-Derrien|Tréguier, ¶ La Roche-Derrien|Le bureau de Tréguier est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau de La Roche-Derrien est créé en 1878 et s'est maintenu en principe jusqu'en 1969
+Hénon|Saint-Brieuc|Moncontour|Saint-Brieuc ¶ Moncontour|Les bureaux de Saint-Brieuc et de Moncontour ont été ouverts en 1791 et se sont maintenus en principe jusqu'en 1969
+Hermitage-Lorge (L')|Saint-Brieuc|Ploeuc-sur-Lié|Quintin ¶ Ploeuc-sur-Lié|Le bureau de Quintin est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau de Ploeuc-sur-Lié est créé en 1881 et s'est maintenu en principe jusqu'en 1969
+Hillion|Saint-Brieuc|Saint-Brieuc-Sud Langueux depuis 1982|Saint-Brieuc|Le bureau de Saint-Brieuc est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Hinglé (Le)|Dinan|Dinan-Ouest|Dinan|Le bureau de Dinan est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Illifaut|Dinan|Merdrignac|Merdrignac|Le bureau de Merdrignac est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Jugon|Dinan|Jugon-les-Lacs|Jugon-les-Lacs|Le bureau de Jugon-les- Lacs est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Kerbors|Lannion|Lézardrieux|Inconnu|La commune de Kerbors est ouverte en 1856 par séparation de celle de Pleubian Voir bureau de Lézardrieux, chef-lieu de canton ?
+Kerfot|Saint-Brieuc|Paimpol|Inconnu|Kerfot fut érigé en commune en 1859 par détachement de son territoire de celui de la commune d'Yvias Voir bureau de Paimpol, chef-lieu de canton ?
+Kergrist-Moëlou|Guingamp|Rostrenen|Rostrenen|Le bureau de Rostrenen est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Kérien|Guingamp|Bourbriac|Bourbriac|Le bureau de Bourbriac est ouvert en 1791. Il s'est maintenu au moins jusqu'en 1941 selon les dates extrêmes des documents produits par ce bureau
+Kérity|Saint-Brieuc|Paimpol|Paimpol|Le bureau de Paimpol est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Kermaria-Sulard|Lannion|Perros-Guirec|Lannion ¶ Perros-Guirec|Le bureau de Lannion est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau de Perros-Guirec est créé en 1881 et s'est maintenu en principe jusqu'en 1969
+Kermoroc'h|Guingamp|Bégard|Pontrieux ¶ Bégard ¶ Guingamp/rural|Le bureau de Pontrieux est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau de Bégard est créé en 1875, supprimé en 1944, rattaché à cette date au bureau de Guingamp/rural, lui-même supprimé en 1953
+Kerpert|Guingamp|Saint-Nicolas-du-Pélem|Bourbriac ¶ Saint-Nicolas-du-Pélem, à partir de ¶ 1811 ¶ Corlay|Le bureau de Bourbriac est ouvert en 1791. Il s'est maintenu au moins jusqu'en 1941 selon les dates extrêmes des documents produits par ce bureau Le bureau de Saint-Nicolas-du-Pélem créé en 1791, est supprimé en 1925-1926 et rattaché au bureau de Corlay Le bureau de Corlay est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Lamballe|Saint-Brieuc|Lamballe|Lamballe|Le bureau de Lamballe est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Lancieux|Dinan|Ploubalay|Plancoët ¶ Ploubalay|Le bureau de Plancoët est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Selon les dates extrêmes des documents conservés dans le fonds de ce bureau, le bureau de Ploubalay est créé vers 1877 et a fonctionné au moins jusqu'en 1915
+Landébaëron|Guingamp|Bégard|Pontrieux ¶ Bégard ¶ Guingamp/rural|Le bureau de Pontrieux est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau de Bégard est créé en 1875, supprimé en 1944, rattaché à cette date au bureau de Guingamp/rural, lui-même supprimé en 1953
+Landébia|Dinan|Plancoët|Matignon ¶ Plancoët, après 1810|Les bureaux de Matignon et de Plancoët ont été ouverts en 1791 et se sont maintenus en principe jusqu'en 1969
+Landec (La)|Dinan|Plélan-le-Petit|Dinan ¶ Jugon-les-Lacs|Les bureaux de Dinan et de Jugon-les-lacs sont ouverts en 1791 et se sont maintenus en principe jusqu'en 1969
+Landéhen|Saint-Brieuc|Lamballe|Lamballe|Le bureau de Lamballe est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Lanfains|Saint-Brieuc|Ploeuc-sur-Lié|Quintin ¶ Ploeuc-sur-Lié|Le bureau de Quintin est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau de Ploeuc-sur-Lié est créé en 1881 et s'est maintenu en principe jusqu'en 1969
+Langast|Saint-Brieuc|Plouguenast|Uzel ¶ Loudéac ¶ Plouguenast|Bureau inconnu avant 1810, bureau d'Uzel à partir de 1810 Le bureau d'Uzel créé en 1791, est supprimé en 1954 et rattaché à celui de Loudéac jusqu'en 1969 en principe Le bureau de Plouguenast est créé en 1881 et s'est maintenu en principe jusqu'en 1969
+Langoat|Lannion|Tréguier|Tréguier|Le bureau de Tréguier est ouvert en1791 et s'est maintenu en principe jusqu'en 1969
+Langourla|Dinan|Collinée|Merdrignac ¶ Collinée|Le bureau de Merdrignac est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Selon notre documentation, le bureau de Collinée est créé en 1881 et fermé en 1925, puis rattaché au bureau de Moncontour (ou de Merdrignac)
+Langrolay|Dinan|Ploubalay|Dinan, ¶ Plancoët, à partir de 1810 ¶ Ploubalay|Le bureau de Dinan est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 La commune de Langrolay est rattachée au bureau de Plancoët en 1810 Le bureau de Plancoët est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Selon les dates extrêmes des documents conservés dans le fonds de ce bureau, le bureau de Ploubalay est ouvert vers 1877 et a fonctionné au moins jusqu'en 1915
+Languédias|Dinan|Plélan-le-Petit|Dinan ¶ Jugon-les-Lacs|Les bureaux de Dinan et de Jugon-les-lacs sont ouverts en 1791 et se sont maintenus en principe jusqu'en 1969
+Languenan|Dinan|Plancoët|Dinan ¶ Plancoët, à partir de 1810|Le bureau de Dinan est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 La commune de Languenan est rattachée au bureau de Plancoët en 1810 Le bureau de Plancoët est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Langueux|Saint-Brieuc|Saint-Brieuc-Sud Langueux, à partir de 1982|Saint-Brieuc|Le bureau de Saint-Brieuc est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Laniscat|Guingamp|Gouarec|Corlay ¶ Gouarec ¶ Rostrenen|Le bureau de Corlay est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau de Gouarec est ouvert en 1863, supprimé et rattaché au bureau de Rostrenen en 1927, jusqu'en 1969 en principe
+Lanleff|Saint-Brieuc|Plouha|Paimpol ¶ Lanvollon ¶ Plouha|Les bureaux de Paimpol et de Lanvollon sont ouverts en 1791 et se sont maintenus en principe jusqu'en 1969 Le bureau de Plouha est créé en 1887 et s'est maintenu en principe jusqu'en 1969
+Lanloup|Saint-Brieuc|Plouha|Paimpol ¶ Lanvollon ¶ Plouha|Les bureaux de Paimpol et de Lanvollon sont ouverts en 1791 et se sont maintenus en principe jusqu'en 1969 Le bureau de Plouha est créé en 1887 et s'est maintenu en principe jusqu'en 1969
+Lanmérin|Lannion|Tréguier|Tréguier|Le bureau de Tréguier est ouvert en1791 et s'est maintenu en principe jusqu'en 1969
+Lanmodez|Lannion|Lézardrieux|Paimpol ¶ Lézardrieux|Le bureau de Paimpol est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau de Léardrieux est créé en 1810, rattaché à celui de Paimpol au XXe siècle
+Lannebert|Saint-Brieuc|Lanvollon|Paimpol ¶ Lanvollon|Les bureaux de Paimpol et de Lanvollon sont ouverts en 1791 et se sont maintenus en principe jusqu'en 1969
+Lannion|Lannion|Lannion|Lannion|Le bureau de Lannion est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Lanrelas|Dinan|Broons|Broons|Le bureau de Broons est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Lanrivain|Guingamp|Saint-Nicolas-du-Pélem|Bourbriac ¶ Saint-Nicolas-du-Pélem, à partir de ¶ 1811 ¶ Corlay|Le bureau de Bourbriac est ouvert en 1791. Il s'est maintenu au moins jusqu'en 1941 selon les dates extrêmes des documents produits par ce bureau Le bureau de Saint-Nicolas-du-Pélem ouvert en 1791, est supprimé en 1925-1926 et rattaché au bureau de Corlay jusqu'en 1969
+Lanrodec|Guingamp|Plouagat|Guingamp|Le bureau de Guingamp est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Lantic|Saint-Brieuc|Étables-sur-Mer|Châtelaudren ¶ Saint-Brieuc ¶ Binic|Le bureau de Châtelaudren ouvert en 1791, est supprimé en 1954 et rattaché à celui de Saint-Brieuc jusqu'en 1969 en principe Après 1842, voir aussi Le bureau de Binic, créé en 1842 et maintenu en principe jusqu'en 1969
+Lanvallay|Dinan|Dinan-Est|Dinan|Le bureau de Dinan est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Lanvellec|Lannion|Plestin-les-Grèves|Vieux-Marché (Le) ¶ Plestin-les-Grèves|Le bureau du Vieux-Marché est ouvert en 1791, puis supprimé après 1886 lors de la création du bureau de Plouaret Le bureau de Plestin-les-Grèves est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Lanvézéac|Lannion|La Roche-Derrien|Lannion ¶ Tréguier|En 1974, cette commune est réunie à celle de Caouënnec du canton de Lannion pour former Caouënnec-Lanvézéac Les bureaux de Lannion et de Tréguier ont été ouverts en 1791 et se sont maintenus en principe jusqu'en 1969
+Lanvollon|Saint-Brieuc|Lanvollon|Lanvollon|Le bureau de Lanvollon est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Laurenan|Dinan|Merdrignac|Loudéac ¶ Merdrignac|Les bureaux de Loudéac et de Merdrignac ont été ouverts en 1791 et se sont maintenus en principe jusqu'en 1969
+Léhon|Dinan|Dinan-Est|Dinan|Le bureau de Dinan est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Lescouët-Gouarec|Guingamp|Gouarec|Corlay ¶ Rostrenen ¶ Gouarec ¶ Rostrenen|Les bureaux de Corlay et de Rostrenen sont ouverts en 1791 et se sont maintenus en principe jusqu'en 1969 Le bureau de Gouarec est créé en 1863, supprimé et rattaché au bureau de Rostrenen en 1927 jusqu'en 1969 en principe
+Lescouët-Jugon|Dinan|Jugon-les-Lacs|Jugon-les-lacs ¶ Plancoët|Commune réunie à Jugon en 1973 pour former Jugon-les-Lacs Les bureaux de Jugon-les- Lacs et de Plancoët ont été ouverts en 1791 et se sont maintenus en principe jusqu'en 1969
+Leslay (Le)|Saint-Brieuc|Quintin|Quintin|Le bureau de Quintin est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Lézardrieux|Lannion|Lézardrieux|Paimpol ¶ Lézardrieux|Le bureau de Paimpol est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau de Léardrieux est créé en 1810, rattaché à celui de Paimpol au XXe siècle
+Locarn|Guingamp|Maël-Carhaix|Rostrenen|Le bureau de Rostrenen est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Loc-Envel|Guingamp|Belle-Isle-en-Terre|Belle-Isle-en-Terre|Le bureau de Belle-Isle-en-Terre est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Loguivy-lès-Lannion|Lannion|Lannion|Lannion|Le bureau de Lannion est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Loguivy-Plougras|Lannion|Plouaret|Vieux-Marché (Le) ¶ Plouaret|Le bureau du Vieux-Marché ouvert en 1791, est supprimé en 1886 lors de la création du bureau de Plouaret Selon les dates extrêmes des documents produits par le bureau de Plouaret, ce bureau s'est maintenu en principe jusqu'en 1969
+Lohuec|Guingamp|Callac|Belle-Isle-en-Terre ¶ Callac|Les bureaux de Belle-Isle-en-Terrre et de Callac ont été ouverts en 1791 et se sont maintenus en principe jusqu'en 1969
+Loscouët-sur-Meu (Le)|Dinan|Merdrignac|Merdrignac|Cette commune est dénommée Loscouët-sur-Meu à partir de 1880 Le bureau de Merdrignac est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Louannec|Lannion|Perros-Guirec|Lannion ¶ Perros-Guirec|Le bureau de Lannion est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau de Perros-Guirec est créé en 1881 et s'est maintenu en principe jusqu'en 1969
+Louargat|Guingamp|Belle-Isle-en-Terre|Belle-Isle-en-Terre|Le bureau de Belle-Isle-en-Terre est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Loudéac|Saint-Brieuc|Loudéac|Loudéac|Le bureau de Loudéac est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Maël-Carhaix|Guingamp|Maël-Carhaix|Rostrenen|Le bureau de Rostrenen est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Maël-Pestivien|Guingamp|Callac|Callac|Le bureau de Callac est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Magoar|Guingamp|Bourbriac|Bourbriac|Le bureau de Bourbriac est ouvert en 1791. Il s'est maintenu au moins jusqu'en 1941 selon les dates extrêmes des documents produits par ce bureau
+Malhoure (La)|Saint-Brieuc|Lamballe|Moncontour|La commune de La Malhoure est rattachée au canton de Lamballe en 1833 Le bureau de Moncontour est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Voir aussi le bureau de Lamballe ?
+Mantallot|Lannion|La Roche-Derrien|Tréguier ¶ Roche-Derrien (La)|Le bureau de Tréguier est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau de La Roche-Dérrien est créé en 1878 et s'est maintenu en principe jusqu'en 1969
+Maroué|Saint-Brieuc|Lamballe|Lamballe|Cette commune fusionne avec Lamballe en 1972 Le bureau de Lamballe est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Matignon|Dinan|Matignon|Matignon|Le bureau de Matignon est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Méaugon (La)|Saint-Brieuc|Saint-Brieuc-Nord Ploufragan à partir de 1982|Châtelaudren ¶ Saint-Brieuc|Le bureau de Châtelaudren ouvert en 1791, est supprimé en 1954 et rattaché à celui de Saint-Brieuc jusqu'en 1969 en principe
+Mégrit|Dinan|Broons|Broons|Le bureau de Broons est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Mellionnec|Guingamp|Gouarec|Corlay ¶ Rostrenen ¶ Gouarec ¶ Rostrenen|Le bureau de Corlay est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau de Rostrenen est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau de Gouarec est créé en 1863, supprimé et rattaché au bureau de Rostrenen en 1927 jusqu'en 1969 en principe
+Merdrignac|Dinan|Merdrignac|Merdrignac|Le bureau de Merdrignac est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Mérillac|Dinan|Merdrignac|Merdrignac|Le bureau de Merdrignac est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Merléac|Saint-Brieuc|Uzel|Uzel ¶ Loudéac|Le bureau d'Uzel ouvert en 1791, est supprimé en 1954 et rattaché à cette date au bureau de Loudéac jusqu'en 1969 en principe
+Merzer (Le)|Saint-Brieuc|Lanvollon|Lanvollon|Le bureau de Lanvollon est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Meslin|Saint-Brieuc|Lamballe|Lamballe|Dont la commune de Trégenestre supprimée en 1823, rattachée à Meslin à cette date Le bureau de Lamballe est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Minihy-Tréguier|Lannion|Tréguier|Tréguier|Le bureau de Tréguier est ouvert en1791 et s'est maintenu en principe jusqu'en 1969
+Moncontour|Saint-Brieuc|Moncontour|Moncontour|Le bureau de Moncontour est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Morieux|Saint-Brieuc|Lamballe|Lamballe|Le bureau de Lamballe est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Motte (La)|Saint-Brieuc|Loudéac|Loudéac|Le bureau de Loudéac est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Moustéru|Guingamp|Guingamp|Guingamp|Le bureau de Guingamp est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Moustoir (Le)|Guingamp|Maël-Carhaix|Rostrenen|Le bureau de Rostrenen est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Mûr-de-Bretagne|Guingamp|Mûr-de-Bretagne|Corlay|Cette commune est officiellement nommée Mûr-de-Bretagne depuis 1957 Le bureau de Corlay est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Notre-Dame-du-Guildo|Dinan|Matignon|Voir bureau de Matignon ?|Cette commune a été réunie en 1971 à celle de Saint-Cast pour former la commune de Saint-Cast-le-Guildo Cette commune n'est pas mentionnée dans les tables des décès du bureau de Matignon, ni dans celles des bureaux voisins
+Noyal|Saint-Brieuc|Lamballe|Lamballe|Le bureau de Lamballe est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Pabu|Guingamp|Guingamp|Guingamp|Le bureau de Guingamp est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Paimpol|Saint-Brieuc|Paimpol|Paimpol|Le bureau de Paimpol est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Paule|Guingamp|Maël-Carhaix|Rostrenen|Le bureau de Rostrenen est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Pédernec|Guingamp|Bégard|Pontrieux ¶ Bégard ¶ Guingamp/rural|Le bureau de Pontrieux est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau de Bégard est créé en 1875, supprimé en 1944, rattaché à cette date au bureau de Guingamp/rural, lui-même supprimé en 1953
+Penguily|Saint-Brieuc|Moncontour|Moncontour|Cette commune était nommée L'Aile des Hayes ou L'Aile-des-Hayes-Pinguily avant l'an X En 1973, cette commune fut réunie à celle de Glen, puis finalement séparée de cette dernière en 1984 Le bureau de Moncontour est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Penvénan|Lannion|Tréguier|Tréguier|Le bureau de Tréguier est ouvert en1791 et s'est maintenu en principe jusqu'en 1969
+Perret|Guingamp|Gouarec|Corlay ¶ Rostrenen ¶ Gouarec ¶ Rostrenen|Les bureaux de Corlay et de Rostrenen sont ouverts en 1791 et se sont maintenus en principe jusqu'en 1969 Le bureau de Gouarec est créé en 1863, supprimé et rattaché au bureau de Rostrenen en 1927 jusqu'en 1969 en principe
+Perros-Guirec|Lannion|Perros-Guirec|Lannion ¶ Perros-Guirec|Le bureau de Lannion est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau de Perros-Guirec est créét en 1881 et s'est maintenu en principe jusqu'en 1969
+Perros-Hamon|Saint-Brieuc|Paimpol|Paimpol|Cette commune a été supprimée en 1824, réunie à celle de Ploubazlanec Le bureau de Paimpol est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Pestivien|Guingamp|Callac|Voir Bulat-Pestivien|
+Peumerit-Quintin|Guingamp|Saint-Nicolas-du-Pélem|Saint-Nicolas-du-Pélem ¶ Corlay|Le bureau de Saint-Nicolas-du-Pélem ouvert en 1791, est supprimé en 1925-1926 et rattaché au bureau de Corlay jusqu'en 1969 en principe
+Plaine-Haute|Saint-Brieuc|Quintin|Quintin|Le bureau de Quintin est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Plaintel|Saint-Brieuc|Ploeuc-sur-Lié|Quintin, ¶ Ploeuc-sur Lié|Le bureau de Quintin est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau de Ploeuc-sur-Lié est créé en 1881 et s'est maintenu en principe jusqu'en 1969
+Plancoët|Dinan|Plancoët|Plancoët|Le bureau de Plancoët est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Planguenoual|Saint-Brieuc|Pléneuf-Val-André|Lamballe|Le bureau de Lamballe est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Pléboulle|Dinan|Matignon|Matignon|Le bureau de Matignon est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Plédéliac|Dinan|Jugon-les-Lacs|Jugon-les-Lacs ¶ Lamballe|Les bureaux de Jugon-les-Lacs et de Lamballe ont été ouverts en 1791 et se sont maintenus en principe jusqu'en 1969
+Plédran|Saint-Brieuc|Saint-Brieuc-Sud Puis canton de Ploufragan, à partir de 1982|Saint-Brieuc|Le bureau de Saint-Brieuc est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Pléguien|Saint-Brieuc|Lanvollon|Lanvollon|Le bureau de Lanvollon est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Pléhédel|Saint-Brieuc|Plouha|Paimpol ¶ Lanvollon ¶ Plouha|Les bureaux de Paimpol et de Lanvollon ont été ouverts en 1791 et se sont maintenus en principe jusqu'en 1969 Le bureau de Plouha est créé en 1887 et s'est maintenu en principe jusqu'en 1969
+Pléhérel|Dinan|Matignon|Matignon|Le bureau de Matignon est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Plélan-le-Petit|Dinan|Plélan-le-Petit|Plancoët, jusqu'en 1810 ¶ Jugon-les-Lacs|Les bureaux de Plancoët et de Jugon-les-Lacs ont été ouverts en 1791 et se sont maintenus en principe jusqu'en 1969
+Plélauff|Guingamp|Gouarec|Corlay ¶ Rostrenen ¶ Gouarec ¶ Rostrenen|Les bureaux de Corlay et de Rostrenen sont ouverts en 1791 et se sont maintenus en principe jusqu'en 1969 Le bureau de Gouarec est créé en 1863, supprimé et rattaché au bureau de Rostrenen en 192 jusqu'en 1969 en principe
+Plélo|Saint-Brieuc|Châtelaudren|Châtelaudren ¶ Saint-Brieuc|Le bureau de Châtelaudren ouvert en 1791, est supprimé en 1954 et rattaché à celui de Saint-Brieuc jusqu'en 1969 en principe
+Plémet|Saint-Brieuc|La Chèze|Loudéac|Le bureau de Loudéac est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Plémy|Saint-Brieuc|Plouguenast|Moncontour ¶ Uzel ¶ Plouguenast|Le bureau de Moncontour est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau d'Uzel ouvert en 1791, est supprimé en 1954 et rattaché à cette date au bureau de Loudéac jusqu'en 1969 en principec Le bureau de Plouguenast est créé en 1881 et s'est maintenu en principe jusqu'en 1969
+Plénée-Jugon|Dinan|Jugon-les-Lacs|Broons ¶ Jugon-les-Lacs|Les bureaux de Broons et de Jugon-les-Lacs ont été ouverts en 1791 et se sont maintenus en principe jusqu'en 1969
+Pléneuf|Saint-Brieuc|Pléneuf|Lamballe|Le bureau de Lamballe est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Plérin|Saint-Brieuc|Saint-Brieuc-Nord Plérin, à partir de 1982|Saint-Brieuc|Le bureau de Saint-Brieuc est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Plerneuf|Saint-Brieuc|Châtelaudren|Châtelaudren ¶ Saint-Brieuc|Le bureau de Châtelaudren ouvert en 1791, est supprimé en 1954 et rattaché à celui de Saint-Brieuc jusqu'en 1969 en principe
+Plésidy|Guingamp|Bourbriac|Bourbriac|Le bureau de Bourbriac est ouvert en 1791. Il s'est maintenu au moins jusqu'en 1941 selon les dates extrêmes des documents produits par ce bureau
+Pleslin ¶ Voir aussi Trigavou|Dinan|Ploubalay|Dinan ¶ Plancoët, à partir de 1810 ¶ Ploubalay|Cette commune est associée à celle de Trigavou en 1972 pour former Pleslin-Trigavou Les bureaux de Plancoët et de Dinan sont ouverts en 1791 et se sont maintenus en principe jusqu'en 1969 Selon les dates extrêmes des documents conservés dans le fonds de ce bureau, le bureau de Ploubalay est créé vers 1877 et a fonctionné au moins jusqu'en 1915
+Plessala|Saint-Brieuc|Plouguenast|Moncontour ¶ Uzel ¶ Plouguenast|Le bureau de Moncontour est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau d'Uzel ouvert en 1791, est supprimé en 1954 et rattaché à cette date au bureau de Loudéac jusqu'en 1969 en principe Le bureau de Plouguenast est créé en 1881 et s'est maintenu en principe jusqu'en 1969
+Plessix-Balisson|Dinan|Ploubalay|Plancoët ¶ Ploubalay|La commune de Plessix-Balisson auparavant au canton de Plancoët a été rattachée au canton de Ploubalay en 1956 Le bureau de Plancoët est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Selon les dates extrêmes des documents conservés dans le fonds de ce bureau, le bureau de Ploubalay est créé vers 1877 et a fonctionné au moins jusqu'en 1915
+Plestan|Dinan|Jugon-les-Lacs|Jugon-les-lacs|Le bureau de Jugon-les- Lacs est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Plestin-les-Grèves|Lannion|Plestin-les-Grèves|Lannion ¶ Plestin-les-Grèves|Les bureaux de Lannion et de Plestin-les-Grèves ont été ouverts en 1791 et se sont maintenus en principe jusqu'en 1969
+Pleubian|Lannion|Lézardrieux|Paimpol ¶ Lézardrieux|Le bureau de Paimpol est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau de Léardrieux est créé en 1810, rattaché à celui de Paimpol au XXe siècle
+Pleudaniel|Lannion|Lézardrieux|Paimpol ¶ Lézardrieux|Le bureau de Paimpol est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau de Léardrieux est créé en 1810, rattaché à celui de Paimpol au XXe siècle
+Pleudihen|Dinan|Dinan-Est|Dinan|Le bureau de Dinan est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Pleumeur-Bodou|Lannion|Perros-Guirec|Lannion ¶ Perros-Guirec|Le bureau de Lannion est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau de Perros-Guirec est créé en 1881 et s'est maintenu en principe jusqu'en 1969
+Pleumeur-Gautier|Lannion|Lézardrieux|Paimpol ¶ Lézardrieux|Le bureau de Paimpol est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau de Léardrieux est créé en 1810, rattaché à celui de Paimpol au XXe siècle
+Pléven|Dinan|Plancoët|Jugon-les-Lacs ¶ Plancoët|Les bureaux de Jugon-les-Lacs et de Plancoët ont été ouverts en 1791 et se sont maintenus en principe jusqu'en 1969
+Plévenon|Dinan|Matignon|Matignon|Le bureau de Matignon est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Plévin|Guingamp|Maël-Carhaix|Rostrenen|Le bureau de Rostrenen est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Ploeuc|Saint-Brieuc|Ploeuc-sur-Lié|Quintin ¶ Ploeuc-sur-Lié|Le bureau de Quintin a été créé en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau de Ploeuc-sur-Lié est créé en 1881 et s'est maintenu en principe jusqu'en 1969
+Ploëzal|Guingamp|Pontrieux|Pontrieux|Le bureau de Pontrieux est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Plorec-sur-Arguenon|Dinan|Plélan-le-Petit|Plancoët, jusqu'en 1810 ¶ Jugon-les-Lacs|Les bureaux de Plancoët et de Jugon-les-Lacs ont été créés en 1791 et se sont maintenus en principe jusqu'en 1969
+Plouagat|Guingamp|Plouagat|Guingamp|Le bureau de Guingamp est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Plouaret|Lannion|Plouaret|Vieux-Marché (Le) ¶ Plouaret|Le bureau du Vieux-Marché créé en 1791, est supprimé en 1886 lors de la création du bureau de Plouaret Selon les dates extrêmes des documents produits par le bureau de Plouaret, ce bureau s'est maintenu en principe jusqu'en 1969
+Plouasne|Dinan|Évran|Dinan, à partir de 1810 ¶ Évran|Bureau inconnu avant 1810 Le bureau de Dinan est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau d'Évran est créé en 1842 et s'est maintenu en principe jusqu 'en 1969
+Ploubalay|Dinan|Ploubalay|Plancoët ¶ Ploubalay|Le bureau de Plancoët est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Selon les dates extrêmes des documents conservés dans le fonds de ce bureau, le bureau de Ploubalay est créé vers 1877 et a fonctionné au moins jusqu'en 1915
+Ploubazlanec|Saint-Brieuc|Paimpol|Paimpol|Le bureau de Paimpol est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Ploubezre|Lannion|Lannion|Lannion|Le bureau de Lannion est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Plouëc|Guingamp|Pontrieux|Pontrieux|Cette commune est nommée officiellement Plouëc-du-Trieux depuis 1962 Le bureau de Pontrieux est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Plouër|Dinan|Dinan-Ouest|Dinan|Cette commune est nommée Plouër-sur-Rance depuis 1949 Le bureau de Dinan est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Plouézec|Saint-Brieuc|Paimpol|Paimpol|Le bureau de Paimpol est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Ploufragan|Saint-Brieuc|Saint-Brieuc-Nord Ploufragan, à partir de 1982|Saint-Brieuc|Le bureau de Saint-Brieuc est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Plougonver|Guingamp|Belle-Isle-en-Terre|Belle-Isle-en-Terre|Le bureau de Belle-Isle-en-Terre est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Plougras|Lannion|Plouaret|Plouaret|Bureau inconnu avant 1886, cette commune n'est pas mentionnée dans les tables des décès du bureau du Vieux-Marché, ni dans celles des bureaux voisins Selon les dates extrêmes des documents produits par le bureau de Plouaret est créé en 1886 et s'est maintenu en principe jusqu'en 1969
+Plougrescant|Lannion|Tréguier|Tréguier|Le bureau de Tréguier est ouvert en1791 et s'est maintenu en principe jusqu'en 1969
+Plouguenast|Saint-Brieuc|Plouguenast|Moncontour ¶ Plouguenast|Le bureau de Moncontour est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau de Plouguenast est créé en 1881 et s'est maintenu en principe jusqu'en 1969
+Plouguernével|Guingamp|Rostrenen|Rostrenen|Le bureau de Rostrenen est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Plouguiel|Lannion|Tréguier|Tréguier|Le bureau de Tréguier est ouvert en1791 et s'est maintenu en principe jusqu'en 1969
+Plouha|Saint-Brieuc|Plouha|Paimpol ¶ Lanvollon ¶ Plouha|Les bureaux de Paimpol et de Lanvollon sont ouverts en 1791 et se sont maintenus en principe jusqu'en 1969 Le bureau de Plouha est créé en 1887 et s'est maintenu en principe jusqu'en 1969
+Plouisy|Guingamp|Guingamp|Guingamp|Le bureau de Guingamp est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Ploulec'h|Lannion|Lannion|Lannion|Le bureau de Lannion est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Ploumagoar|Guingamp|Guingamp|Guingamp|Le bureau de Guingamp est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Ploumilliau|Lannion|Plestin-les-Grèves|Lannion ¶ Plestin-les-Grèves|Les bureaux de Lannion et de Plestin-les-Grèves ont été ouverts en 1791 et se sont maintenus en principe jusqu'en 1969
+Plounérin|Lannion|Plouaret|Vieux-Marché (Le) ¶ Plouaret|Le bureau du Vieux-Marché ouvert en 1791, est supprimé en 1886 lors de la création du bureau de Plouaret Selon les dates extrêmes des documents produits par ce bureau, le bureau de Plouaret est ouvert en 1886 et s'est maintenu en principe jusqu'en 1969
+Plounévez-Moëdec|Lannion|Plouaret|Vieux-Marché (Le) ¶ Plouaret|Le bureau du Vieux-Marché ouvert en 1791, est supprimé en 1886 lors de la création du bureau de PlouaretSelon les dates extrêmes des documents produits par ce bureau, le bureau de Plouaret est ouvert en 1886 et s'est maintenu en principe jusqu'en 1970
+Plounévez-Quintin|Guingamp|Rostrenen|Rostrenen|Le bureau de Rostrenen est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Plounez|Saint-Brieuc|Paimpol|Paimpol|Le bureau de Paimpol est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Plourac'h|Guingamp|Callac|Belle-Isle-en-Terre ¶ Callac|Les bureaux de Belle-Isle-en-Terre et de Callac ont été ouverts en 1791 et se sont maintenus en principe jusqu'en 1969
+Plourhan|Saint-Brieuc|Étables-sur-Mer|Lanvollon ¶ Saint-Brieuc ¶ Binic|Les bureaux de Lanvollon et de Saint-Brieuc ont été ouverts en 1791 et se sont maintenus en principe jusqu'en 1969 Après 1842, voir aussi Le bureau de Binic, créé en 1842 et maintenu en principe jusqu'en 1969
+Plourivo|Saint-Brieuc|Paimpol|Paimpol|Le bureau de Paimpol est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Plouvara|Saint-Brieuc|Châtelaudren|Châtelaudren ¶ Saint-Brieuc|Le bureau de Châtelaudren ouvert en 1791, est supprimé en 1954 et rattaché à celui de Saint-Brieuc jusqu'en 1969 en principe
+Plouzélambre|Lannion|Plestin-les-Grèves|Vieux-Marché (Le) ¶ Plestin-les-Grèves|Le bureau du Vieux-Marché ouvert en 1791, est supprimé après 1886 lors de la création du bureau de Plouaret Le bureau de Plestin-les-Grèves est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Pludual|Saint-Brieuc|Plouha|Paimpol ¶ Lanvollon ¶ Plouha|Les bureaux de Paimpol et de Lanvollon ont été ouverts en 1791 et se sont maintenus en principe jusqu'en 1969 Le bureau de Plouha est créé en 1887 et s'est maintenu en principe jusqu'en 1969
+Pluduno|Dinan|Plancoët|Plancoët|Le bureau de Plancoët est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Plufur|Lannion|Plestin-les-Grèves|Vieux-Marché (Le) ¶ Plestin-les-Grèves|Le bureau du Vieux-Marché créé en 1791, est supprimé après 1886 lors de la création du bureau de Plouaret Le bureau de Plestin-les-Grèves est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Plumaudan|Dinan|Caulnes|Plumaudan ¶ Caulnes ¶ Broons|Le bureau de Plumaudan ouvert en principe en 1791, est supprimé en 1810 Bureau de ressort inconnu pour la période 1810-1881 (voir Broons, Évran, Dinan?) Le bureau de Caulnes est créé en 1881, supprimé en 1934 et rattaché au bureau de Broons jusqu'en 1969
+Plumaugat|Dinan|Caulnes|Broons ¶ Caulnes ¶ Broons|Le bureau de Broons est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau de Caulnes est créé en 1881, supprimé en 1934 et rattaché au bureau de Broons jusqu'en 1969 en principe
+Plumieux|Saint-Brieuc|La Chèze|Loudéac|La commune de Plumieux a donné naissance a celle du Cambout en 1866 puis à celle de Coëlogon en 1870 Le bureau de Loudéac est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Plurien|Saint-Brieuc|Pléneuf|Lamballe|Le bureau de Lamballe est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Plusquellec|Guingamp|Callac|Callac|Le bureau de Callac est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Plussulien|Saint-Brieuc|Corlay|Corlay|Le bureau de Corlay est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Pluzunet|Lannion|Plouaret|Vieux-Marché (Le) ¶ Plouaret|Le bureau du Vieux-Marché créé en 1791, est supprimé en 1886 lors de la création du bureau de Plouaret Selon les dates extrêmes des documents produits par le bureau de Plouaret, ce bureau s'est maintenu en principe jusqu'en 1969
+Pommeret|Saint-Brieuc|Lamballe|Lamballe ¶ Saint-Brieuc|Les bureaux de Lamballe et de Saint-Brieuc ont été ouverts en 1791 et se sont maintenus en principe jusqu'en 1969
+Pommerit-Jaudy|Lannion|La Roche-Derrien|Tréguier ¶ Roche-Derrien (La)|Le bureau de Tréguier est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le Bureau de La Roche-Derrien est créé en 1878 et s'est maintenu en principe jusqu'en 1969
+Pommerit-le-Vicomte|Saint-Brieuc|Lanvollon|Lanvollon|Le bureau de Lanvollon est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Pont-Melvez|Guingamp|Bourbriac|Bourbriac, jusqu'en 1810|Le bureau de Bourbriac est ouvert en 1791. Il s'est maintenu au moins jusqu'en 1941 selon les dates extrêmes des documents produits par ce bureau Bureau inconnu après 1810, voir les bureaux voisins de Belle-Isle-en-Terre ou de Callac
+Pontrieux|Guingamp|Pontrieux|Pontrieux|Le bureau de Pontrieux est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Pordic|Saint-Brieuc|Saint-Brieuc Nord Canton de Plérin à partir de 1982|Saint-Brieuc|Le bureau de Saint-Brieuc est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Poterie (La)|Saint-Brieuc|Lamballe|Lamballe|Le bureau de Lamballe est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Pouldouran|Lannion|La Roche-Derrien|Tréguier ¶ Roche-Derrien (La)|Le bureau de Tréguier est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le Bureau de La Roche-Derrien est créé en 1878 et s'est maintenu en principe jusqu'en 1969
+Prat|Lannion|La Roche-Derrien|Tréguier ¶ Roche-Derrien (La)|Le bureau de Tréguier est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le Bureau de La Roche-Derrien est créé en 1878 et s'est maintenu en principe jusqu'en 1969
+Prénessaye (La)|Saint-Brieuc|La Chèze|Loudéac|Le bureau de Loudéac est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Quemper-Guézennec|Guingamp|Pontrieux|Pontrieux|Le bureau de Pontrieux est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Quemperven|Lannion|La Roche-Derrien|Tréguier ¶ Roche-Derrien (La)|Le bureau de Tréguier est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le Bureau de La Roche-Derrien est créé en 1878 et s'est maintenu en principe jusqu'en 1969
+Quessoy|Saint-Brieuc|Moncontour|Saint-Brieuc ¶ Moncontour|Les bureaux de Saint-Brieuc et de Moncontour sont ouverts en 1791 et se sont maintenus en principe jusqu'en 1969
+Quévert|Dinan|Dinan-Ouest|Dinan|Le bureau de Dinan est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Quillio (Le)|Saint-Brieuc|Uzel|Uzel ¶ Loudéac|Le bureau d'Uzel créé en 1791, est supprimé en 1954 et rattaché à cette date au bureau de Loudéac jusqu'en 1969
+Quintenic|Saint-Brieuc|Lamballe|Lamballe ¶ Plancoët|Les bureaux de Lamballe et de Plancoët ont été ouverts en 1791 et se sont maintenus en principe jusqu'en 1969
+Quintin|Saint-Brieuc|Quintin|Quintin|Le bureau de Quintin est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Quiou (Le)|Dinan|Évran|Dinan, à partir de 1810 ¶ Évran|Bureau inconnu avant 1810 Le bureau de Dinan est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau d'Évran est créé en 1842 et s'est maintenu en principe jusqu 'en 1969
+Roche-Derrien (La)|Lannion|La Roche-Derrien|Tréguier ¶ Roche-Derrien (La)|Le bureau de Tréguier est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le Bureau de La Roche-Derrien est créé en 1878 et s'est maintenu en principe jusqu'en 1969
+Rospez|Lannion|Lannion|Lannion|Le bureau de Lannion est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Rostrenen|Guingamp|Rostrenen|Rostrenen|Le bureau de Rostrenen est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Rouillac|Dinan|Broons|Broons|Le bureau de Broons est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Ruca|Dinan|Matignon|Matignon|Le bureau de Matignon est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Runan|Guingamp|Pontrieux|Pontrieux|Le bureau de Pontrieux est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Saint-Aaron|Saint-Brieuc|Lamballe|Lamballe|Le bureau de Lamballe est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Saint-Adrien|Guingamp|Bourbriac|Bourbriac, jusqu'en 1810|Le bureau de Bourbriac est ouvert en 1791. Il s'est maintenu au moins jusqu'en 1941 selon les dates extrêmes des documents produits par ce bureau Bureau inconnu après 1810
+Saint-Agathon|Guingamp|Guingamp|Guingamp|Le bureau de Guingamp est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Saint-Alban|Saint-Brieuc|Pléneuf-Val-André|Lamballe|Le bureau de Lamballe est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Saint-André-des-Eaux|Dinan|Évran|Dinan, à partir de 1810 ¶ Évran|Bureau inconnu avant 1810 Le bureau de Dinan est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau d'Évran est créé en 1842 et s'est maintenu en principe jusqu 'en 1969
+Saint-Barnabé|Saint-Brieuc|La Chèze|Loudéac|Le bureau de Loudéac est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Saint-Bihy|Saint-Brieuc|Quintin|Quintin|Le bureau de Quintin est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Saint-Brandan|Saint-Brieuc|Quintin|Quintin|Le bureau de Quintin est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Saint-Brieuc|Saint-Brieuc|Saint-Brieuc|Saint-Brieuc|Le bureau de Saint-Brieuc est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Saint-Caradec|Saint-Brieuc|Loudéac|Loudéac|Le bureau de Loudéac est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Saint-Carné|Dinan|Dinan-Ouest|Dinan|Le bureau de Dinan est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Saint-Carreuc|Saint-Brieuc|Moncontour|Saint-Brieuc ¶ Moncontour|Les bureaux de Saint-Brieuc et de Moncontour ont été ouverts en 1791 et se sont maintenus en principe jusqu'en 1969
+Saint-Cast|Dinan|Matignon|Matignon|Cette commune est nommée Saint-Cast-le-Guildo depuis la fusion des communes de Notre-Dame-du-Guido et de Saint-Cast en 1971 Le bureau de Matignon est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Saint-Clet|Guingamp|Pontrieux|Pontrieux|Le bureau de Pontrieux est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Saint-Connan|Guingamp|Saint-Nicolas-du-Pélem|Bourbriac ¶ Saint-Nicolas-du-Pélem, à partir de ¶ 1811 ¶ Corlay|Le bureau de Bourbriac est ouvert en 1791. Il s'est maintenu au moins jusqu'en 1941 selon les dates extrêmes des documents produits par ce bureau Le bureau de Saint-Nicolas-du-Pélem ouvert en 1791, est supprimé en 1925-1926 et rattaché au bureau de Corlay jusqu'en 1969
+Saint-Connec|Guingamp|Mûr-de-Bretagne|Loudéac ¶ Corlay|Les bureaux de Loudéac et de Corlay ont été créés en 1791 et se sont maintenus en principe jusqu'en 1969
+Saint-Denoual|Dinan|Matignon|Lamballe ¶ Matignon|Les bureaux de Matignon et de Lamballe ont été ouverts en 1791 et se sont maintenus en principe jusqu'en 1969
+Saint-Donan|Saint-Brieuc|Saint-Brieuc-Sud Ploufragan depuis 1982|Saint-Brieuc ¶ Quintin|Les bureaux de Saint-Brieuc et de Quintin ont été créés en 1791 et se sont maintenus en principe jusqu'en 1969
+St-Etienne-du-Gué-de-l'Isle|Saint-Brieuc|La Chèze|Loudéac|Le bureau de Loudéac est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Saint-Fiacre|Guingamp|Plouagat|Bourbriac ¶ Guingamp|Le bureau de Bourbriac est ouvert en 1791. Il s'est maintenu au moins jusqu'en 1941 selon les dates extrêmes des documents produits par ce bureau Le bureau de Guingamp est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Saint-Gelven|Guingamp|Gouarec|Gouarec ¶ Rostrenen|Bureau inconnu avant 1863, voir Corlay ou Rostrenen Le bureau de Gouarec est créé en 1863, supprimé et rattaché au bureau de Rostrenen en 1927 jusqu'en 1969 en principe
+Saint-Gildas|Saint-Brieuc|Quintin|Quintin|Le bureau de Quintin est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Saint-Gilles-du-Mené|Dinan|Collinée|Merdrignac ¶ Collinée|Le bureau de Merdrignac est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Selon notre documentation, le bureau de Collinée est créé en 1881 et s'est maintenu en principe jusqu'en 1969
+Saint-Gilles-les-Bois|Guingamp|Pontrieux|Pontrieux|Le bureau de Pontrieux est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Saint-Gilles-Pligeaux|Guingamp|Saint-Nicolas-du-Pélem|Bourbriac ¶ Saint-Nicolas-du-Pélem, à partir de ¶ 1811 ¶ Gouarec ¶ Rostrenen|Le bureau de Bourbriac est ouvert en 1791. Il s'est maintenu au moins jusqu'en 1941 selon les dates extrêmes des documents produits par ce bureau Le bureau de Saint-Nicolas-du-Pélem ouvert en 1791, est supprimé en 1925-1926 et rattaché au bureau de Corlay jusqu'en 1969 Le bureau de Gouarec est créé en 1863, supprimé et rattaché au bureau de Rostrenen en 1927, jusqu'en 1969 en
+St-Gilles-Vieux-Marché|Guingamp|Mûr-de-Bretagne|Corlay|Le bureau de Corlay est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Saint-Glen|Saint-Brieuc|Moncontour|Moncontour|Le bureau de Moncontour est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Saint-Gouéno|Dinan|Collinée|Merdrignac ¶ Collinée|Le bureau de Merdrignac est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Selon notre documentation, le bureau de Collinée est créé en 1881 et fermé en 1925, puis rattaché au bureau de Moncontour (ou de Merdrignac)
+Saint-Guen|Guingamp|Mûr-de-Bretagne|Corlay|Le bureau de Corlay est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Saint-Hélen|Dinan|Dinan-Est|Dinan|Le bureau de Dinan est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Saint-Hervé|Saint-Brieuc|Uzel|Uzel ¶ Loudéac|Le bureau d'Uzel créé en 1791, est supprimé en 1954 et rattaché à cette date au bureau de Loudéac jusqu'en 1969 en principe
+Saint-Igneuc|Dinan|Jugon-les-Lacs|Jugon-les-Lacs|Le bureau de Jugon-les- Lacs est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Saint-Jacut-de-la-Mer|Dinan|Ploubalay|Plancoët ¶ Ploubalay|Le bureau de Plancoët est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Selon les dates extrêmes des documents conservés dans le fonds de ce bureau, le bureau de Ploubalay est créé vers 1877 et a fonctionné au moins jusqu'en 1915
+Saint-Jacut-du-Mené|Dinan|Collinée|Merdrignac ¶ Collinée|Le bureau de Merdrignac est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Selon notre documentation, le bureau de Collinée est créé en 1881 et fermé en 1925, puis rattaché au bureau de Moncontour (ou de Merdrignac)
+Saint-Jean-Kerdaniel|Guingamp|Plouagat|Guingamp|Le bureau de Guingamp est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Saint-Jouan-de-l'Isle|Dinan|Caulnes|Broons ¶ Caulnes ¶ Broons|Le bureau de Broons est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau de Caulnes est créé en 1881, supprimé en 1934 et rattaché au bureau de Broons jusqu'en 1969 en principe
+Saint-Judoce|Dinan|Évran|Dinan ¶ Évran|Le bureau de Dinan est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau d'Évran est créé en 1842 et s'est maintenu en principe jusqu 'en 1969
+Saint-Julien|Saint-Brieuc|Saint-Brieuc Sud Ploufragan depuis 1982|Saint-Brieuc|Le bureau de Saint-Brieuc est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Saint-Juvat|Dinan|Évran|Dinan, à partir de 1810 ¶ Évran|Bureau inconnu avant 1810 Le bureau de Dinan est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau d'Évran est créé en 1842 et s'est maintenu en principe jusqu 'en 1969
+Saint-Launeuc|Dinan|Merdrignac|Inconnu|Voir les bureaux de Broons ou de Merdrignac ?
+Saint-Laurent|Guingamp|Bégard|Pontrieux, à partir de 1817 ¶ Bégard ¶ Guingamp/rural|Le bureau de Pontrieux est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau de Bégard est créé en 1875, supprimé en 1944, rattaché à cette date au bureau de Guingamp/rural, lui-même supprimé en 1953
+Saint-Lormel|Dinan|Plancoët|Plancoët|Le bureau de Plancoët est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Saint-Maden|Dinan|Caulnes|Caulnes ¶ Broons|Bureau inconnu de 1791 à 1881, voir les bureaux de Dinan, Évran ou Plumaudan Bureau de Caulnes après 1881 Le bureau de Caulnes est créé en 1881, supprimé en 1934 et rattaché au bureau de Broons jusqu'en 1969 en principe
+Saint-Martin-des-Prés|Saint-Brieuc|Corlay|Corlay|Le bureau de Corlay est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Saint-Maudan|Saint-Brieuc|Loudéac|Loudéac|Le bureau de Loudéac est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Saint-Maudez|Dinan|Plélan-le-Petit|Plancoët, jusqu'en 1810 ¶ Jugon-les-Lacs|Les bureaux de Plancoë et de Jugon-les-Lacst ont été ouverts en 1791 et se sont maintenus en principe jusqu'en 1969
+Saint-Mayeux|Saint-Brieuc|Corlay|Corlay|Le bureau de Corlay est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Saint-Méloir|Dinan|Plélan-le-Petit|Plancoët, jusqu'en 1810 ¶ Jugon-les-Lacs|Les bureaux de Plancoë et de Jugon-les-Lacst ont été ouverts en 1791 et se sont maintenus en principe jusqu'en 1969
+Saint-Michel-de-Plélan|Dinan|Plélan-le-Petit|Plancoët, jusqu'en 1810 ¶ Jugon-les-Lacs|Les bureaux de Plancoë et de Jugon-les-Lacst ont été ouverts en 1791 et se sont maintenus en principe jusqu'en 1969
+Saint-Michel-en-Grève|Lannion|Plestin-les-Grèves|Lannion ¶ Plestin-les-Grèves|Les bureaux de Lannion et de Plestin-les-Grèves ont été ouverts en 1791 et se sont maintenus en principe jusqu'en 1969
+Saint-Nicolas-du-Pélem|Guingamp|Saint-Nicolas-du-Pélem|Saint-Nicolas-du-Pélem ¶ Corlay|Le bureau de Saint-Nicolas-du-Pélem créé en 1791, est supprimé en 1925-1926 et rattaché au bureau de Corlay jusqu'en 1969 en principe
+Saint-Nicodème|Guingamp|Callac|Inconnu|Cette commune n'est pas citée dans les tables des décès du bureau de Callac, ni dans celles des bureaux voisins Voir les bureaux de Callac ou de Rostrenen ?
+Saint-Péver|Guingamp|Plouagat|Bourbriac|Le bureau de Bourbriac est ouvert en 1791. Il s'est maintenu au moins jusqu'en 1941 selon les dates extrêmes des documents produits par ce bureau
+Saint-Potan|Dinan|Matignon|Plancoët, jusqu'en 1810 ¶ Matignon|Les bureaux de Plancoët et de Matignon ont été ouverts en 1791 et se sont maintenus en principe jusqu'en 1969
+Saint-Quay-Perros|Lannion|Perros-Guirec|Lannion ¶ Perros-Guirec|Le bureau de Lannion est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau de Perros-Guirec est créé en 1881 et s'est maintenu en principe jusqu'en 1969
+Saint-Quay-Portrieux|Saint-Brieuc|Étables-sur-Mer|Saint-Brieuc ¶ Lanvollon ¶ Binic|Les bureaux de Saint-Brieuc et de Lanvollon ont été ouverts en 1791 et se sont maintenus en principe jusqu'en 1969 Après 1842, voir aussi Le bureau de Binic, créé en 1842 et maintenu en principe jusqu'en 1969
+Saint-Rieul|Saint-Brieuc|Lamballe|Lamballe|Le bureau de Lamballe est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Saint-Samson|Dinan|Dinan-Ouest|Dinan|Le bureau de Dinan est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Saint-Servais|Guingamp|Callac|Inconnu|Cette commune n'apparaît pas dans les tables des décès du bureau de Callac, ni dans celle des bureaux voisins
+Saint-Solen|Dinan|Dinan-Est|Dinan|Le bureau de Dinan est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Saint-Thélo|Saint-Brieuc|Uzel|Uzel ¶ Loudéac|Le bureau d'Uzel créé en 1791, est supprimé en 1954 et rattaché à cette date au bureau de Loudéac jusqu'en 1969 en principe
+Sainte-Tréphine|Guingamp|Saint-Nicolas-du-Pélem|Saint-Nicolas-du-Pélem ¶ Corlay|Le bureau de Saint-Nicolas-du-Pélem ouvert en 1791, est supprimé en 1925-1926 et rattaché au bureau de Corlay jusqu'en 1969 en principe
+Saint-Trimoël|Saint-Brieuc|Moncontour|Moncontour|Le bureau de Moncontour est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Saint-Vran|Dinan|Merdrignac|Merdrignac|Le bureau de Merdrignac est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Saint-Ygeaux|Guingamp|Gouarec|Gouarec ¶ Rostrenen|La commune de Saint-Ygeaux créée en 1850, est officiellement nommée Saint-Igeaux depuis 1876 Avant 1863, voir le bureau de Saint-Nicolas-du-Pélem ? Le bureau de Gouarec est créé en 1863, supprimé et rattaché au bureau de Rostrenen en 1927 jusqu'en 1969 en principe
+Senven-Léhart|Guingamp|Bourbriac|Bourbriac|Le bureau de Bourbriac est ouvert en 1791. Il s'est maintenu au moins jusqu'en 1941 selon les dates extrêmes des documents produits par ce bureau
+Servel|Lannion|Lannion|Lannion|La commune de Servel a été absorbée par la commune de Lannion en 1961 Le bureau de Lannion est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Sévignac|Dinan|Broons|Broons|Le bureau de Broons est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Squiffiec|Guingamp|Bégard|Pontrieux ¶ Bégard ¶ Guingamp/rural|Le bureau de Pontrieux est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau de Bégard est créé en 1875, supprimé en 1944, rattaché à cette date au bureau de Guingamp/rural, lui-même supprimé en 1953
+Taden|Dinan|Dinan-Ouest|Dinan|Le bureau de Dinan est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Tonquédec|Lannion|Plouaret|Lannion ¶ Plouaret|Le bureau de Lannion est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Selon les dates extrêmes des documents produits par ce bureau, le bureau de Plouaret est créé en 1886 et s'est maintenu en principe jusqu'en 1969
+Tramain|Dinan|Jugon-les-Lacs|Broons ¶ Jugon-les-Lacs|Les bureaux de Broons et de Jugon-les-Lacs ont été ouvertss en 1791 et se sont maintenus en principe jusqu'en 1969
+Trébédan|Dinan|Plélan-le-Petit|Jugon-les-Lacs|Le bureau de Jugon-les- Lacs est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Trébeurden|Lannion|Perros-Guirec|Lannion ¶ Perros-Guirec|Le bureau de Lannion est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau de Perros-Guirec est cré en 1881 et s'est maintenu en principe jusqu'en 1969
+Trébrivan|Guingamp|Maël-Carhaix|Rostrenen|Le bureau de Rostrenen est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Trébry|Saint-Brieuc|Moncontour|Moncontour|Le bureau de Moncontour est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Trédaniel|Saint-Brieuc|Moncontour|Moncontour|Le bureau de Moncontour est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Trédarzec|Lannion|Lézardrieux|Lézardrieux ¶ Paimpol|Bureau inconnu avant 1810 Le bureau de Léardrieux est créé en 1810, rattaché à celui de Paimpol au XXe siècle
+Trédias|Dinan|Broons|Broons|L'ancienne commune de Sainte-Uriellea été rattachée à Trédias en 1819 Le bureau de Broons est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Trédrez|Lannion|Plestin-les-Grèves|Lannion ¶ Plestin-les-Grèves|Les bureaux de Lannion et de Plestin-les-Grèves ont été ouverts en 1791 et se sont maintenus en principe jusqu'en 1969
+Tréduder|Lannion|Plestin-les-Grèves|Lannion ¶ Plestin-les-Grèves|Les bureaux de Lannion et de Plestin-les-Grèves ont été ouverts en 1791 et se sont maintenus en principe jusqu'en 1970
+Treffrin|Guingamp|Maël-Carhaix|Rostrenen|Le bureau de Rostrenen est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Tréfumel|Dinan|Évran|Dinan, à partir de 1810 ¶ Évran|Bureau inconnu avant 1810 Le bureau de Dinan est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau d'Évran est créé en 1842 et s'est maintenu en principe jusqu 'en 1969
+Trégastel|Lannion|Perros-Guirec|Lannion ¶ Perros-Guirec|Le bureau de Lannion est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau de Perros-Guirec est créé en 1881 et s'est maintenu en principe jusqu'en 1969
+Trégenestre ¶ Voir Meslin|Saint-Brieuc|Lamballe|Moncoutour ¶ Lamballe|Cette commune a été supprimée en 1823, rattachée à celle de Meslin Les bureaux de Moncontour et de Lamballe ont été ouverts en 1791 et se sont maintenus en principe jusqu'en 1969
+Tréglamus|Guingamp|Belle-Isle-en-Terre|Belle-Isle-en-Terre ¶ Voir aussi bureau de Bégard|Le bureau de Belle-Isle-en-Terre est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Voir aussi le bureau de Bégard ?
+Trégomar|Saint-Brieuc|Lamballe|Lamballe|Le bureau de Lamballe est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Trégomeur|Saint-Brieuc|Châtelaudren|Châtelaudren ¶ Saint-Brieuc|Le bureau de Châtelaudren ouvert en 1791, est supprimé en 1954 et rattaché à celui de Saint-Brieuc jusqu'en 1969 en principe
+Trégon|Dinan|Ploubalay|Plancoët ¶ Ploubalay|Le bureau de Plancoët est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Selon les dates extrêmes des documents conservés dans le fonds de ce bureau, le bureau de Ploubalay est créé vers 1877 et a fonctionné au moins jusqu'en 1915
+Trégonneau|Guingamp|Bégard|Pontrieux ¶ Bégard ¶ Guingamp/rural|Le bureau de Pontrieux est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau de Bégard est créé en 1875, supprimé en 1944, rattaché à cette date au bureau de Guingamp/rural, lui-même supprimé en 1953
+Trégrom|Lannion|Plouaret|Vieux-Marché (Le) ¶ Plouaret|Le bureau du Vieux-Marché créé en 1791, est supprimé en 1886 lors de la création du bureau de Plouaret Selon les dates extrêmes des documents produits par le bureau de Plouaret, ce bureau s'est maintenu en principe jusqu'en 1969
+Trégueux|Saint-Brieuc|Saint-Brieuc-Sud Langueux depuis 1982|Saint-Brieuc|Le bureau de Saint-Brieuc est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Tréguidel|Saint-Brieuc|Lanvollon|Châtelaudren ¶ Lanvollon ¶ Saint-Brieuc|Le bureau de Châtelaudren ouvert en 1791, est supprimé en 1954 et rattaché à celui de Saint-Brieuc jusqu'en 1969 en principe Le bureau de Lanvollon est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Tréguier|Lannion|Tréguier|Tréguier|Le bureau de Tréguier est ouvert en1791 et s'est maintenu en principe jusqu'en 1969
+Trélévern|Lannion|Perros-Guirec|Lannion ¶ Perros-Guirec|Le bureau de Lannion est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau de Perros-Guirec est créé en 1881 et s'est maintenu en principe jusqu'en 1969
+Trélivan|Dinan|Dinan-Ouest|Dinan, à partir de 1810|Le bureau de Dinan est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Bureau inconnu avant 1810 Bureau de Dinan à partir de 1810
+Trémargat|Guingamp|Rostrenen|Inconnu|Bureau inconnu, voir le bureau de Rostrenen ? Cette commune n'apparaît pas dans les tables des décès du bureau de Rostrenen, ni dans cellse des bureaux voisins
+Trémel|Lannion|Plestin-les-Grèves|Plestin-les-Grèves|Le bureau de Plestin-les-Grèves est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Tréméloir|Saint-Brieuc|Châtelaudren|Châtelaudren ¶ Saint-Brieuc|Le bureau de Châtelaudren ouvert en 1791, est supprimé en 1954 et rattaché à celui de Saint-Brieuc jusqu'en 1969 en principe
+Tréméreuc|Dinan|Ploubalay|Dinan ¶ Plancoët, à partir de 1810 ¶ Ploubalay|Les bureaux de Dinan et de Plancoët ont été ouverts en 1791 et se sont maintenus en principe jusqu'en 1969 Selon les dates extrêmes des documents conservés dans le fonds de ce bureau, le bureau de Ploubalay est créé vers 1877 et a fonctionné au moins jusqu'en 1915
+Trémeur|Dinan|Broons|Broons|Le bureau de Broons est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Tréméven|Saint-Brieuc|Lanvollon|Paimpol ¶ Lanvollon|Les bureaux de Paimpol et de Lanvollon ont été ouverts en 1791 et se sont maintenus en principe jusqu'en 1969
+Trémorel|Dinan|Merdrignac|Merdrignac|Le bureau de Merdrignac est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Trémuson|Saint-Brieuc|Saint-Brieuc-Nord Plérin à partir de 1982|Saint-Brieuc|Le bureau de Saint-Brieuc est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Tréogan|Guingamp|Maël-Carhaix Rostrenen à partir de 2015|Rostrenen|Le bureau de Rostrenen est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Tressaint|Dinan|Dinan-Est|Dinan|Le bureau de Dinan est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Tressignaux|Saint-Brieuc|Lanvollon|Châtelaudren ¶ Saint-Brieuc|Le bureau de Châtelaudren ouvert en 1791, est supprimé en 1954 et rattaché à celui de Saint-Brieuc jusqu'en 1969 en principe
+Trévé|Saint-Brieuc|Loudéac|Loudéac|Le bureau de Loudéac est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Tréveneuc|Saint-Brieuc|Étables-sur-Mer|Châtelaudren ¶ Lanvollon ¶ Binic|Le bureau de Châtelaudren ouvert en 1791, est supprimé en 1954 et rattaché à celui de Saint-Brieuc jusqu'en 1969 en principe Le bureau de Lanvollon est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Après 1842, voir aussi Le bureau de Binic, créé en 1842 et maintenu en principe jusqu'en 1969
+Trévérec|Saint-Brieuc|Lanvollon|Lanvollon|Le bureau de Lanvollon est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Trévou-Tréguignec|Lannion|Perros-Guirec|Tréguier ¶ Perros-Guirec|Le bureau de Tréguier est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le bureau de Perros-Guirec est créé en 1881 et s'est maintenu en principe jusqu'en 1969
+Trévron|Dinan|Dinan-Ouest|Dinan, à partir de 1810|Le bureau de Dinan est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Bureau inconnu avant 1810 Bureau de Dinan à partir de 1810
+Trézény|Lannion|Tréguier|Lannion ¶ Tréguier|Les bureaux de Lannion et de Tréguier ont été créés en1791 et se sont maintenus en principe jusqu'en 1969
+Trigavou ¶ Voir aussi Pleslin|Dinan|Ploubalay|Dinan ¶ Plancoët, à partir de 1810 ¶ Ploubalay|Cette commune est associée à celle de Pleslin en 1972 pour former Pleslin-Trigavou Les bureaux de Plancoët et de Dinan ont été ouverts en 1791 et se sont maintenus en principe jusqu'en 1969 Selon les dates extrêmes des documents conservés dans le fonds de ce bureau, le bureau de Ploubalay est créé vers 1877 et a fonctionné au moins jusqu'en 1915
+Troguéry|Lannion|La Roche-Derrien|Tréguier ¶ Roche-Derrien (La)|Le bureau de Tréguier est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969 Le Bureau de La Roche-Derrien est ouvert en 1878 et s'est maintenu en principe jusqu'en 1969
+Uzel|Saint-Brieuc|Uzel|Uzel ¶ Loudéac|Le bureau d'Uzel créé en 1791, est supprimé en 1954 et rattaché à cette date au bureau de Loudéac jusqu'en 1969 en principe
+Vicomté-sur-Rance (La)|Dinan|Dinan-Est|Inconnu|La commune de La Vicomté-sur-Rance est ouverte en 1877, son territoire étant détaché de celui de Pleudihen Bureau inconnu, voir le bureau de Dinan ?
+Vieux-Bourg (Le)|Saint-Brieuc|Quintin|Quintin|Le bureau de Quintin est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Vieux-Marché (Le)|Lannion|Plouaret|Vieux-Marché (Le) ¶ Plouaret|Le Vieux-Marché a été séparé de la commune de Plouaret et érigé en commune en 1866 Le bureau du Vieux-Marché créé en 1791, est supprimé en 1886 lors de la création du bureau de Plouaret Selon les dates extrêmes des documents produits par le bureau de Plouaret, ce bureau s'est maintenu en principe jusqu'en 1969
+Vildé-Guingalan|Dinan|Plélan-le-Petit|Dinan ¶ Jugon-les-Lacs|Les bureaux de Dinan et de Jugon-les-lacs sont ouverts en 1791 et se sont maintenus en principe jusqu'en 1969
+Yffiniac|Saint-Brieuc|Saint-Brieuc-Sud Langueux depuis 1982|Saint-Brieuc|Le bureau de Saint-Brieuc est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Yvias|Saint-Brieuc|Paimpol|Paimpol|Le bureau de Paimpol est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969
+Yvignac|Dinan|Broons|Dinan|Le bureau de Dinan est ouvert en 1791 et s'est maintenu en principe jusqu'en 1969

@@ -24,12 +24,13 @@
         var liste = g.liste.split('\n').map(function (l) {
           var t = l.split('|');
           var c = { code: t[0], nom: t[1], dep: t[2], cp: t[3] ? t[3].split(' ') : [], type: t[4], parent: t[5], pop: +t[6] || 0 };
-          if (c.type === 'X') { c.annee = t[6]; c.pop = 0; } // commune disparue : le dernier champ est l'année
+          if (c.type === 'X') { c.annee = t[6]; c.pop = 0; } // commune disparue : le 7e champ est l'année
+          c.ct = t[7] ? t[7].split('+').map(function (i) { return g.cantons[+i]; }) : [];
           c.cle = normalise(c.nom);
           if (!c.type) parCode[c.code] = c;
           return c;
         });
-        donnees = { liste: liste, parCode: parCode, deps: g.deps, am: g.am || {}, source: g.source };
+        donnees = { liste: liste, parCode: parCode, deps: g.deps, am: g.am || {}, source: g.source, ad22: g.ad22 || { enr: {}, hyp: {} } };
         ok(donnees);
       };
       s.onerror = function () { chargement = null; ko(new Error('data/communes.js introuvable')); };
@@ -64,6 +65,23 @@
     return res.map(function (r) { return r.c; });
   }
 
+  function texteCanton(c) {
+    if (!c.ct.length) return '';
+    if (c.ct.length <= 2) return c.ct.join(' / ');
+    return c.ct[0] + ' … (' + c.ct.length + ' cantons)';
+  }
+
+  /* Côtes-d'Armor : bureaux d'enregistrement (3 Q) et des hypothèques (4 Q) d'après les annexes des AD 22. */
+  function bureauxAD22(c) {
+    var k = c.code || 'n:' + c.nom, e = donnees.ad22.enr[k], h = donnees.ad22.hyp[k];
+    if (!e && !h) return '';
+    var t = '<span class="bureaux-ad">';
+    if (e) t += '<span title="' + esc(donnees.ad22.source) + '"><b>Enregistrement (3 Q)</b> : ' + esc(e[0] || 'inconnu') + '</span>' +
+      (e[1] ? '<details><summary>observations</summary>' + esc(e[1]) + '</details>' : '');
+    if (h) t += '<span title="' + esc(donnees.ad22.source) + '"><b>Hypothèques (4 Q)</b> : ' + esc(h) + '</span>';
+    return t + '</span>';
+  }
+
   function centreAD(dep) {
     return D.etat.data.centres.find(function (c) { return c.categorie === 'AD' && c.dep === dep; });
   }
@@ -87,6 +105,7 @@
       return '<span class="am">' + titre + (plus.length ? ' · ' + plus.join(' · ') : '') +
         (s.contenu ? '<small class="en-ligne">En ligne : ' + esc(s.contenu) + '</small>' : '') + '</span>';
     });
+    morceaux.push(bureauxAD22(c));
     var ad = centreAD(c.dep), site = (ad && ad.url) || (root.GA_INIT.sitesAD || {})[c.dep];
     morceaux.push('<span class="ad">' + (site ? lienExterne(site, 'Archives départementales (' + esc(c.dep) + ')') : 'AD ' + esc(c.dep)) +
       (ad ? ' · <a href="' + U.lien('archives', [ad.id]) + '" title="Ouvrir le centre dans GENEAddict">fiche</a>' : '') + '</span>');
@@ -106,6 +125,7 @@
       (sorte ? '<small class="discret">' + sorte + (parent ? esc(parent.nom) : '') + '</small>' : '') + '</td>' +
       '<td><span class="num-dep">' + esc(c.dep) + '</span> ' + esc(donnees.deps[c.dep] || '') + '</td>' +
       '<td class="mono" title="' + esc(cp.join(', ')) + '">' + esc(cpTexte) + '</td>' +
+      '<td class="canton-2014"' + (c.ct.length > 2 ? ' title="' + esc(c.ct.join(' / ')) + '"' : '') + '>' + esc(texteCanton(c)) + '</td>' +
       '<td class="mono discret"' + (c.type === 'X' ? ' title="Ancien code INSEE"' : '') + '>' + esc(c.code) + '</td>' +
       '<td class="cell-archives">' + celluleArchives(c) + '</td></tr>';
   }
@@ -116,6 +136,7 @@
     nom: { lib: 'Commune', f: function (c) { return c.nom; } },
     dep: { lib: 'Département', f: function (c) { return c.dep; } },
     cp: { lib: 'Code postal', f: cpDe },
+    canton: { lib: 'Canton (avant 2015)', f: function (c) { return c.ct[0] || '\uffff'; } },
     insee: { lib: 'INSEE', f: function (c) { return c.code; } }
   };
 
