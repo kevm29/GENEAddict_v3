@@ -1,0 +1,7 @@
+# AD84 — conservation des hypothèques (séries 20-23 Q) : bureaux de rattachement après 1927
+# Source : carte https://memento.vaucluse.fr/assets/n/2e65f26a/ill_archi_mesrech_consult_ligne_cartehypo.pdf
+# (relevé visuel de la carte, 05/12/2026). La carte ne distingue que deux bureaux :
+# Orange (en orange) ; toutes les autres communes relèvent d'Avignon.
+# Format : bureau|commune, commune, …   (ligne « Avignon|* » = toutes les autres communes du 84)
+Orange|Grillon, Valréas, Richerenches, Visan, Bollène, Lapalud, Lamotte-du-Rhône, Mondragon, Mornas, Piolenc, Uchaux, Lagarde-Paréol, Sainte-Cécile-les-Vignes, Cairanne, Sérignan-du-Comtat, Travaillan, Camaret-sur-Aigues, Orange, Caderousse, Jonquières, Châteauneuf-du-Pape, Saint-Roman-de-Malegarde, Buisson, Villedieu, Roaix, Rasteau, Vaison-la-Romaine, Séguret, Sablet, Violès, Gigondas, Vacqueyras, Suzette, Lafare, Le Barroux, La Roque-Alric, Beaumes-de-Venise, Aubignan, Le Crestet, Malaucène, Entrechaux, Saint-Marcellin-lès-Vaison, Faucon, Saint-Romain-en-Viennois, Puyméras, Beaumont-du-Ventoux, Saint-Léger-du-Ventoux, Brantes, Savoillans, Aurel
+Avignon|*

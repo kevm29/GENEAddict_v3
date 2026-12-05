@@ -1,0 +1,42 @@
+# AD84 — série 6 L : municipalités de canton (Constitution de l'an III, an IV-an VIII)
+# Source : https://earchives.vaucluse.fr/archives/show/FRAD084_egf_tt3-26 (38 sous-unités, relevé du 05/12/2026)
+# Arrêté du département de Vaucluse du 6 brumaire an IV.
+# Format : canton|communes (", ")|cotes|lieu de conservation|remarque|id (archives/show/FRAD084_egf_de-<id>)
+Apt|Apt|AD84 6 L 100 ; AC Apt|AD Vaucluse ; AM Apt||1503
+Avignon|Avignon, Montfavet, Morières|AC Avignon|AM Avignon|trois arrondissements pour la ville et son terroir, avec Montfavet et Morières|1504
+La Bastide-des-Jourdans|La Bastide-des-Jourdans, Beaumont-de-Pertuis, Grambois, Vitrolles|AC La Bastide-des-Jourdans|Mairie de la Bastide-des-Jourdans||1505
+Beaumes-de-Venise|Aubignan, Beaumes-de-Venise, Gigondas, Lafare, La Roque-Alric, Suzette, Urban, Vacqueyras|AD84 6 L 108 ; E Dépôt Beaumes-de-Venise|AD Vaucluse||1506
+Bédarrides|Bédarrides, Courthézon, Sorgues|AC Bédarrides|Mairie de Bédarrides||1507
+Bollène|Bollène|AC Bollène|AM Bollène||1508
+Bonnieux|Bonnieux, Buoux, Lacoste, Sivergues|AD84 6 L 101, 144 ; E Dépôt Bonnieux|AD Vaucluse||1509
+Cadenet-Lauris|Cadenet, Lauris, Lourmarin, Mérindol, Puget, Puyvert, Villelaure|AC Cadenet|Mairie de Cadenet|chef-lieu transféré à Lauris du 17 brumaire an VI au 1er nivôse an VII|1510
+Caderousse|Caderousse, Châteauneuf-du-Pape, Piolenc|AD84 6 L 109 ; AC Caderousse|AD Vaucluse ; Mairie de Caderousse||1511
+Cairanne-Séguret|Buisson, Cairanne, Rasteau, Roaix, Sablet, Saint-Roman-de-Malegarde, Séguret|AD84 6 L 112 ; E Dépôt Cairanne DD 3 ; AC Séguret|AD Vaucluse ; Mairie de Séguret|chef-lieu transféré de Cairanne à Séguret le 19 frimaire an VI|1512
+Camaret|Camaret-sur-Aigues, Jonquières, Travaillan, Violès|AD84 6 L 109 ; E Dépôt Camaret-sur-Aigues|AD Vaucluse||1513
+Caromb|Bédoin, Caromb, Crillon-le-Brave, Modène, Saint-Hippolyte-le-Graveyron, Saint-Pierre-de-Vassols|AD84 6 L 109 ; AC Caromb|AD Vaucluse ; Mairie de Caromb||1514
+Carpentras|Carpentras|AC Carpentras|AM Carpentras||1515
+Cavaillon|Cavaillon|AC Cavaillon|AM Cavaillon||1516
+Cucuron-Ansouis|Ansouis, Cabrières-d'Aigues, Cucuron, La Motte-d'Aigues, Sannes, Vaugines|AC Cucuron|Mairie de Cucuron|chef-lieu transféré à Ansouis du 25 frimaire à fructidor an VI|1517
+Gordes|Les Beaumettes, Gordes, Goult, Joucas, Murs, Saint-Pantaléon|AD84 6 L 102|AD Vaucluse|fonds communal de Gordes très lacunaire (bombardement de 1944) ; inventaire : an VI-an VIII|116
+L'Isle|L'Isle-sur-la-Sorgue|AD84 6 L 103 ; AC L'Isle-sur-la-Sorgue|AD Vaucluse ; AM L'Isle-sur-la-Sorgue||1518
+Lagnes|Cabrières-d'Avignon, Lagnes, Saumane-de-Vaucluse, Fontaine-de-Vaucluse|E Dépôt Lagnes|AD Vaucluse|« Vaucluse » = Fontaine-de-Vaucluse|1519
+Malaucène|Le Barroux, Beaumont-du-Ventoux, Brantes, Entrechaux, Malaucène, Saint-Léger-du-Ventoux, Savoillans|AD84 6 L 110 ; AC Malaucène|AD Vaucluse ; Mairie de Malaucène||1520
+Malemort|Malemort-du-Comtat, Méthamis, Venasque|E Dépôt Malemort-du-Comtat|AD Vaucluse||1521
+Mazan|Mazan, Blauvac|AD84 6 L 110 ; AC Mazan|AD Vaucluse ; Mairie de Mazan||1522
+Ménerbes|Ménerbes, Oppède|AC Ménerbes|Mairie de Ménerbes||1523
+Mondragon|Lamotte-du-Rhône, Lapalud, Mondragon, Mornas|AD84 6 L 110 ; AC Mondragon|AD Vaucluse ; Mairie de Mondragon||1524
+Monteux|Entraigues-sur-la-Sorgue, Loriol-du-Comtat, Monteux, Sarrians|AD84 6 L 111 ; AC Monteux|AD Vaucluse ; Mairie de Monteux||1525
+Mormoiron|Flassan, Mormoiron, Villes-sur-Auzon|AC Mormoiron|Mairie de Mormoiron||1526
+Orange|Orange|AC Orange|AM Orange||1527
+Pernes|Le Beaucet, Pernes-les-Fontaines, La Roque-sur-Pernes, Saint-Didier, Velleron|AD84 6 L 111 ; AC Pernes|AD Vaucluse ; AM Pernes-les-Fontaines||1528
+Pertuis|Pertuis|AC Pertuis|AM Pertuis||1529
+Robion|Cheval-Blanc, Maubec, Robion, Les Taillades|AC Robion|Mairie de Robion|chef-lieu transféré à Cheval-Blanc du 24 brumaire à thermidor an VI|1530
+Saignon|Auribeau, Caseneuve, Castellet, Saignon|E Dépôt Saignon|AD Vaucluse||1531
+Saint-Martin-de-Castillon|Gignac, Rustrel, Saint-Martin-de-Castillon, Viens|E Dépôt Saint-Martin-de-Castillon|AD Vaucluse||1532
+Saint-Saturnin-lès-Apt|Gargas, Lioux, Roussillon, Saint-Saturnin-lès-Apt, Villars, Lagarde-d'Apt|AC Saint-Saturnin-lès-Apt|Mairie de Saint-Saturnin-lès-Apt|Lagarde-d'Apt à partir de messidor an VI|1533
+Sault|Aurel, Monieux, Saint-Christol, Saint-Trinit, Sault, Lagarde-d'Apt|AD84 6 L 111 ; E Dépôt Sault|AD Vaucluse|Lagarde-d'Apt jusqu'à messidor an VI|1534
+Sérignan-Sainte-Cécile|Lagarde-Paréol, Sainte-Cécile-les-Vignes, Sérignan-du-Comtat, Uchaux|E Dépôt Sainte-Cécile-les-Vignes ; AC Sérignan-du-Comtat|AD Vaucluse ; Mairie de Sérignan-du-Comtat|chef-lieu transféré à Sainte-Cécile le 17 brumaire an VI|1535
+Le Thor|Caumont-sur-Durance, Châteauneuf-de-Gadagne, Jonquerettes, Saint-Saturnin-lès-Avignon, Le Thor, Thouzon, Vedène|AD84 6 L 104 ; AC Le Thor|AD Vaucluse ; Mairie du Thor||1536
+La Tour-d'Aigues|La Bastidonne, Peypin-d'Aigues, Saint-Martin-de-la-Brasque, La Tour-d'Aigues|AD84 6 L 105-106 ; AC La Tour-d'Aigues|AD Vaucluse ; Mairie de la Tour-d'Aigues||1537
+Vaison|Le Crestet, Faucon, Puyméras, Saint-Marcellin-lès-Vaison, Saint-Romain-en-Viennois, Vaison-la-Romaine, Villedieu|AD84 6 L 113 ; AC Vaison-la-Romaine|AD Vaucluse ; AM Vaison-la-Romaine||1538
+Valréas|Grillon, Richerenches, Valréas, Visan|AD84 6 L 113 ; AC Valréas|AD Vaucluse ; AM Valréas||1539

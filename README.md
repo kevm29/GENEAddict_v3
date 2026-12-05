@@ -124,9 +124,18 @@ Une case permet de les masquer. Un clic sur un en-tête (Commune, Département, 
 trie A→Z, un second clic Z→A, un troisième revient à l'ordre de pertinence.
 
 Chaque commune affiche son **canton d'avant 2015** (INSEE, COG 2014 : le découpage hérité pour l'essentiel de 1801,
-celui qui servait aux bureaux d'enregistrement), colonne triable. Pour les **Côtes-d'Armor**, les bureaux
-d'**enregistrement (3 Q, 1791-1969)** avec les observations des AD, et le bureau des **hypothèques (4 Q)**, d'après les
-annexes des inventaires des AD 22 (`outils/sources-archives/ad22-3q-enregistrement.txt`, `ad22-4q-hypotheques.txt`).
+celui qui servait aux bureaux d'enregistrement), dans le même bloc que les bureaux relevés auprès des AD :
+
+- **Côtes-d'Armor (22)** : enregistrement (3 Q, 1791-1969) avec les observations des AD, hypothèques (4 Q) —
+  annexes des inventaires (`ad22-3q-enregistrement.txt`, `ad22-4q-hypotheques.txt`) ;
+- **Finistère (29)** : enregistrement (3 Q) avant et après 1941, d'après le tableau des localités (`ad29-3q-enregistrement.txt`),
+  et hypothèques (4 Q) par canton d'après la carte d'avant 1927 — Quimperlé, puis Quimper après 1927 (`ad29-4q-hypotheques.txt`) ;
+- **Vaucluse (84)** : enregistrement (19 Q), transcrit des 8 pages du tableau des communes (`ad84-3q-enregistrement.txt`),
+  hypothèques après 1927, Orange ou Avignon d'après la carte (`ad84-4q-hypotheques.txt`), et **municipalité de canton
+  (an IV-an VIII, série 6 L)** avec cotes, lieu de conservation et lien vers la notice (`ad84-6l-municipalites-canton.txt`).
+
+Ces fichiers sont dans `outils/sources-archives/` ; pour un autre département, il suffit d'ajouter un fichier du même
+genre et quelques lignes dans `outils/communes.js` (fonction `ajoute`).
 
 Dans **Documents**, les en-têtes Date, Acte, Personnes, Notaire, Cote, Centre et Statut sont aussi
 cliquables (A→Z puis Z→A, la cote restant en ordre naturel) ; le bouton A→Z / Z→A à côté du menu de tri fait de même.

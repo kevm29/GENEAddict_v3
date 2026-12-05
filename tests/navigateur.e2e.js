@@ -293,8 +293,19 @@ fs.mkdirSync(OUT, { recursive: true });
   // Côtes-d'Armor : canton d'avant 2015 et bureaux 3 Q / 4 Q (annexes des AD 22)
   await page.fill('[name=q]', 'Allineuc'); await page.waitForTimeout(400);
   const alli = await page.$eval('.table-communes tbody tr', (r) => r.innerText);
-  ok(/Uzel/.test(alli) && /Enregistrement \(3 Q\) : Uzel \/ Loudéac/.test(alli) && /Hypothèques \(4 Q\) : Loudéac/.test(alli),
+  ok(/Canton \(avant 2015\) : Uzel/.test(alli) && /Enregistrement \(3 Q\) : Uzel \/ Loudéac/.test(alli) && /Hypothèques \(4 Q\) : Loudéac/.test(alli),
     'Communes : canton de 2014 et bureaux d\'enregistrement / hypothèques (22)');
+  ok(!(await page.$('.table-communes th[data-tri=canton]')), 'Communes : le canton est dans le bloc des bureaux, plus en colonne');
+  await page.fill('[name=q]', 'Argol'); await page.waitForTimeout(400);
+  const argol = await page.$eval('.table-communes tbody tr', (r) => r.innerText);
+  ok(/Canton \(avant 2015\) : Crozon/.test(argol) && /Enregistrement \(3 Q\) : Crozon \(1793-1940\)/.test(argol) && /Hypothèques \(4 Q\) : Châteaulin/.test(argol),
+    'Communes : bureaux 3 Q / 4 Q du Finistère');
+  await page.fill('[name=q]', 'Arzano'); await page.waitForTimeout(400);
+  ok(/Quimperlé \(jusqu'en 1927, puis Quimper\)/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)), 'Communes : Quimperlé rattaché à Quimper après 1927');
+  await page.fill('[name=q]', 'Savoillan'); await page.waitForTimeout(400);
+  const savo = await page.$eval('.table-communes tbody tr', (r) => r.innerText);
+  ok(/Enregistrement \(19 Q\) : Malaucène \(an II-1942\)/.test(savo) && /Hypothèques \(20-23 Q, après 1927\) : Orange/.test(savo) &&
+    /Municipalité de canton \(an IV-an VIII\) : Malaucène — AD84 6 L 110/.test(savo), 'Communes : enregistrement, hypothèques et municipalité de canton (84)');
   await page.fill('[name=q]', 'Bothoa'); await page.waitForTimeout(400);
   ok(/Saint-Nicolas-du-Pélem/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)), 'Communes : commune disparue avant 1943 citée par les AD 22');
   await page.fill('[name=q]', 'Lambézellec'); await page.waitForTimeout(400);

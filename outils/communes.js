@@ -79,6 +79,10 @@ if (fs.existsSync(fAnc)) {
 // Communes des Côtes-d'Armor disparues avant 1943 (absentes du COG) mais citées par les AD 22 : sans code INSEE
 [['Bothoa', '1836', '22321'], ['Perros-Hamon', '1824', '22210'], ['Trégenestre', '1823', '22093'], ['Loguivy-lès-Lannion', '1961', '22113']]
   .forEach(([nom, an, parent]) => lignes.push(['', nom, '22', '', 'X', parent, an].join('|')));
+// Idem pour le Finistère (tableau des localités des AD 29)
+[['Brouennou', '1822', '29101'], ['Guicquelleau', '1829', '29055'], ['Lababan', '1827', '29225'], ['Le Quilliou', '1820', '29175'],
+  ['Perguet', '1878', '29006'], ['Saint-Honoré', '1832', '29167'], ["Quimerc'h", '1965', '29302']]
+  .forEach(([nom, an, parent]) => lignes.push(['', nom, '29', '', 'X', parent, an].join('|')));
 lignes.sort((a, b) => { const x = a.split('|'), y = b.split('|'); return x[1].localeCompare(y[1], 'fr') || x[0].localeCompare(y[0]); });
 
 // ---- Cantons de 2014 (avant la réforme de 2015) : table des noms + index dans chaque ligne (8e champ) ----
@@ -95,51 +99,120 @@ for (let i = 0; i < lignes.length; i++) {
 }
 console.log(cantons.length + ' cantons 2014 ; ' + sansCanton + ' lignes sans canton');
 
-// ---- Côtes-d'Armor : bureaux d'enregistrement (3 Q) et des hypothèques (4 Q), d'après les annexes des AD 22 ----
-const cle22 = {};
-const actuelle22 = {};
-lignes.forEach((l) => { const t = l.split('|'); if (t[2] === '22') { const k = sansArticle(t[1]); if (!cle22[k] || !t[4]) cle22[k] = t[0] || 'n:' + t[1]; if (!t[4]) actuelle22[k] = 1; } });
+// ---- Bureaux de l'enregistrement, des hypothèques, etc. par département (relevés des AD) ----
+// ad[dep] = { source, c: { clé commune (code INSEE ou « n:Nom ») : [[libellé, texte, détail?], …] } }
+const cle = {}, actuelle = {};
+lignes.forEach((l) => {
+  const t = l.split('|'), d = t[2], k = sansArticle(t[1]);
+  const m = (cle[d] = cle[d] || {}); (actuelle[d] = actuelle[d] || {});
+  if (!m[k] || !t[4]) m[k] = t[0] || 'n:' + t[1];
+  if (!t[4]) actuelle[d][k] = 1;
+});
 const nomAD = (s) => { // « Bouillie (La) » → « La Bouillie », « Bréhat (Ile-de) » → « Île-de-Bréhat », « St-… » → « Saint-… »
-  s = s.split(' ¶ ')[0].trim().replace(/^St-/, 'Saint-');
+  s = s.split(' ¶ ')[0].trim().replace(/^St-/, 'Saint-').replace(/^Ste-/, 'Sainte-');
   const m = s.match(/^(.*) \((Le|La|Les|L'|Ile-de)\)$/i);
   return m ? (/^ile/i.test(m[2]) ? 'Île-de-' + m[1] : m[2] + (/'$/.test(m[2]) ? '' : ' ') + m[1]) : s;
 };
-const ALIAS22 = { 'chams geraux': 'champs geraux', 'gommene': 'gomene', 'saint ygeaux': 'saint igeaux', 'loscoet sur meu': 'loscouet sur meu', 'pestivien': 'bulat pestivien' };
-const noms22 = Object.keys(cle22);
-const code22 = (nom) => {
-  let k = sansArticle(nomAD(nom)); k = ALIAS22[k] || k;
-  if (cle22[k]) return cle22[k];
+const ALIAS = {
+  22: { 'chams geraux': 'champs geraux', 'gommene': 'gomene', 'saint ygeaux': 'saint igeaux', 'loscoet sur meu': 'loscouet sur meu', 'pestivien': 'bulat pestivien' },
+  29: { 'plouegat guerrand': 'plouegat guerand', 'plourin ploudalmezeau': 'plourin' },
+  84: { 'vaucluse': 'fontaine de vaucluse', 'castellet': 'castellet en luberon', 'savoillans': 'savoillan' }
+};
+const codeDe = (dep, nom) => {
+  const m = cle[dep] || {}, act = actuelle[dep] || {};
+  let k = sansArticle(nomAD(nom)); k = (ALIAS[dep] || {})[k] || k;
+  if (m[k]) return m[k];
+  if (m[k.replace(/c h\b/g, 'ch')]) return m[k.replace(/c h\b/g, 'ch')];
   // ancien nom devenu une partie du nom actuel : Jugon → Jugon-les-Lacs, Trigavou → Pleslin-Trigavou
-  for (const test of [(n) => n.startsWith(k + ' ') && actuelle22[n], (n) => n.startsWith(k + ' '), (n) => n.endsWith(' ' + k)]) {
-    const prop = noms22.filter(test);
-    if (prop.length === 1) return cle22[prop[0]];
+  const noms = Object.keys(m);
+  for (const test of [(n) => n.startsWith(k + ' ') && act[n], (n) => n.startsWith(k + ' '), (n) => n.endsWith(' ' + k)]) {
+    const prop = noms.filter(test);
+    if (prop.length === 1) return m[prop[0]];
     if (prop.length) return undefined;
   }
 };
-const enr = {}, hyp = {}, introuvables = [];
+const ad = {}, introuvables = [];
+const ajoute = (dep, c, ligne) => { const o = (ad[dep] = ad[dep] || { source: '', c: {} }).c; (o[c] = o[c] || []).push(ligne); };
+const compte = (dep, lib) => Object.values((ad[dep] || { c: {} }).c).filter((l) => l.some((x) => x[0] === lib)).length;
+// les cantons d'avant 2015 de chaque ligne (pour les relevés faits par canton)
+const cantonsDe = {};
+lignes.forEach((l) => { const t = l.split('|'); cantonsDe[t[0] || 'n:' + t[1]] = t[7] ? t[7].split('+').map((i) => cantons[+i]) : []; });
+
+// Côtes-d'Armor (22) : annexes des inventaires 3 Q et 4 Q
+const E3 = 'Enregistrement (3 Q)', H4 = 'Hypothèques (4 Q)';
 lignesSource('ad22-3q-enregistrement.txt').forEach(([nom, arr, canton, bureaux, obs]) => {
-  const c = code22(nom);
-  if (!c) { introuvables.push('3Q ' + nom); return; }
-  enr[c] = [bureaux.split(' ¶ ').join(' / ').replace(/,? ?\/ (\d{4})/g, ' $1').replace(/ +/g, ' ').replace(/, \//g, ' /'),
-    (nom.includes(' ¶ ') ? nom.split(' ¶ ').slice(1).join(' ') + '. ' : '') + (obs || ''), arr, canton];
+  const c = codeDe('22', nom);
+  if (!c) { introuvables.push('22 3Q ' + nom); return; }
+  const note = (nom.includes(' ¶ ') ? nom.split(' ¶ ').slice(1).join(' ') + '. ' : '') + (obs || '');
+  ajoute('22', c, [E3, bureaux.split(' ¶ ').join(' / ').replace(/,? ?\/ (\d{4})/g, ' $1').replace(/ +/g, ' ').replace(/, \//g, ' /'), note]);
 });
+const hyp22 = {};
 lignesSource('ad22-4q-hypotheques.txt').forEach(([bureau, liste]) => {
   liste.split(', ').forEach((nom) => {
-    const c = code22(nom.replace(/^Pludino$/, 'Pluduno').replace(/^Lanvally$/, 'Lanvallay').replace(/^Yffignac$/, 'Yffiniac')
+    const c = codeDe('22', nom.replace(/^Pludino$/, 'Pluduno').replace(/^Lanvally$/, 'Lanvallay').replace(/^Yffignac$/, 'Yffiniac')
       .replace(/^Ploubalzannec$/, 'Ploubazlanec').replace(/^Trébivan$/, 'Trébrivan').replace(/^Rouilla,c$/, 'Rouillac'));
-    if (!c) { introuvables.push('4Q ' + nom); return; }
-    hyp[c] = hyp[c] && hyp[c] !== bureau ? hyp[c] + ' / ' + bureau : bureau;
+    if (!c) { introuvables.push('22 4Q ' + nom); return; }
+    hyp22[c] = hyp22[c] && hyp22[c] !== bureau ? hyp22[c] + ' / ' + bureau : bureau;
   });
 });
-console.log('AD 22 : ' + Object.keys(enr).length + ' communes (3 Q), ' + Object.keys(hyp).length + ' (4 Q)' +
-  (introuvables.length ? ' ; introuvables : ' + introuvables.join(', ') : ''));
+Object.entries(hyp22).forEach(([c, b]) => ajoute('22', c, [H4, b]));
+ad['22'].source = 'AD des Côtes-d\'Armor, annexes des inventaires 3 Q (enregistrement, 1791-1969) et 4 Q (hypothèques)';
+
+// Finistère (29) : tableau des localités (3 Q) et carte des hypothèques avant 1927 (par canton)
+let sansObjet29 = 0;
+lignesSource('ad29-3q-enregistrement.txt').forEach(([loc, avant, apres]) => {
+  const m = loc.match(/^(.*?) \((.*)\)$/), nom = (m ? m[1] : loc).split(' ou ')[0], note = m ? m[2] : '';
+  if ((/^Sans objet/i.test(apres || '') && /supprim/i.test(note)) || /autre dénomination de/.test(note)) { sansObjet29++; return; } // paroisse supprimée en 1790-1793
+  const c = codeDe('29', nom);
+  if (!c) { introuvables.push('29 3Q ' + loc); return; }
+  const parts = [];
+  if (avant && !/^Sans objet/i.test(avant)) parts.push(avant);
+  if (apres && !/^Sans objet/i.test(apres)) parts.push(apres);
+  ajoute('29', c, [E3, parts.join(' ; ').replace(/ ; /g, ' / '), note]);
+});
+const bureau29 = {};
+lignesSource('ad29-4q-hypotheques.txt').forEach(([bureau, liste]) => liste.split(' ; ').forEach((ct) => { bureau29[ct] = bureau; }));
+const hyp29 = (ct) => bureau29[ct] || (/^Brest-/.test(ct) && bureau29['Brest-*']);
+Object.entries(cantonsDe).forEach(([c, cts]) => {
+  if (!(c in (cle['29'] && Object.fromEntries(Object.values(cle['29']).map((x) => [x, 1]))))) return;
+  const b = [...new Set(cts.map(hyp29).filter(Boolean))];
+  if (b.length) ajoute('29', c, [H4, b.join(' / ')]);
+});
+ad['29'].source = 'AD du Finistère, aides à la recherche : tableau des localités (enregistrement) et carte des bureaux des hypothèques avant 1927';
+
+// Vaucluse (84) : tableau des communes (enregistrement), carte des hypothèques, municipalités de canton (6 L)
+lignesSource('ad84-3q-enregistrement.txt').forEach(([nom, bureaux]) => {
+  const c = codeDe('84', nom);
+  if (!c) { introuvables.push('84 enr ' + nom); return; }
+  ajoute('84', c, ['Enregistrement (19 Q)', bureaux.replace(/ ; /g, ' / ')]);
+});
+const orange84 = new Set();
+lignesSource('ad84-4q-hypotheques.txt').forEach(([bureau, liste]) => {
+  if (liste === '*') return;
+  liste.split(', ').forEach((nom) => { const c = codeDe('84', nom); if (c) orange84.add(c); else introuvables.push('84 hyp ' + nom); });
+});
+Object.values(cle['84']).filter((c) => /^\d/.test(c) && !c.startsWith('n:')).forEach((c) => {
+  ajoute('84', c, ['Hypothèques (20-23 Q, après 1927)', orange84.has(c) ? 'Orange' : 'Avignon']);
+});
+lignesSource('ad84-6l-municipalites-canton.txt').forEach(([canton, liste, cotes, lieu, rem, id]) => {
+  liste.split(', ').forEach((nom) => {
+    if (/^(Montfavet|Thouzon|Urban)$/.test(nom)) return; // quartier, hameau ou ancienne commune absente du COG
+    const c = codeDe('84', nom);
+    if (!c) { introuvables.push('84 6L ' + nom); return; }
+    ajoute('84', c, ['Municipalité de canton (an IV-an VIII)', canton + ' — ' + cotes,
+      (rem ? rem + '. ' : '') + 'Communes : ' + liste + '. Conservation : ' + lieu + '.', 'https://earchives.vaucluse.fr/archives/show/FRAD084_egf_de-' + id]);
+  });
+});
+ad['84'].source = 'AD de Vaucluse : tableau des communes (bureaux de l\'enregistrement), carte des bureaux des hypothèques, état des fonds 6 L (municipalités de canton)';
+console.log('Bureaux AD : ' + Object.keys(ad).map((d) => d + ' → ' + Object.keys(ad[d].c).length + ' communes').join(', ') +
+  ' ; 29 : ' + sansObjet29 + ' paroisses supprimées ignorées' + (introuvables.length ? '\n  introuvables : ' + introuvables.join(', ') : ''));
 
 const sortie = {
   source: 'Code officiel géographique (INSEE), via @etalab/decoupage-administratif ' + version + ' ; communes disparues : INSEE COG 2026 (depuis 1943) ; cantons : INSEE COG 2014',
   deps: Object.fromEntries(deps.map((d) => [d.code, d.nom])),
   am,
   cantons,
-  ad22: { enr, hyp, source: 'AD des Côtes-d\'Armor, annexes des inventaires 3 Q (enregistrement, 1791-1969) et 4 Q (hypothèques)' },
+  ad,
   liste: lignes.join('\n')
 };
 const cible = path.join(__dirname, '..', 'data', 'communes.js');

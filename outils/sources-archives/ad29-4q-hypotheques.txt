@@ -1,0 +1,10 @@
+# AD29 — conservation des hypothèques (4 Q) : bureau de rattachement par canton (cantons d'avant 2015)
+# Source : carte https://archives.finistere.fr/sites/default/files/aide_recherche_hypotheques_carte_avant_1927_0.pdf
+# (carte des arrondissements avant 1927 ; un bureau par chef-lieu d'arrondissement).
+# Après 1927, le bureau de Quimperlé est inclus dans celui de Quimper (suppression de l'arrondissement).
+# Format : bureau|canton ; canton ; …   (noms des cantons COG 2014 ; « Brest-* » = tous les cantons de Brest)
+Brest|Brest-* ; Daoulas ; Guipavas ; Landerneau ; Lannilis ; Lesneven ; Ouessant ; Plabennec ; Ploudalmézeau ; Ploudiry ; Saint-Renan
+Châteaulin|Châteaulin ; Carhaix-Plouguer ; Châteauneuf-du-Faou ; Crozon ; Le Faou ; Huelgoat ; Pleyben
+Morlaix|Morlaix ; Landivisiau ; Lanmeur ; Plouescat ; Plouigneau ; Plouzévédé ; Saint-Pol-de-Léon ; Saint-Thégonnec ; Sizun ; Taulé
+Quimper|Quimper 1er Canton ; Quimper 2e Canton ; Quimper 3e Canton ; Briec ; Concarneau ; Douarnenez ; Fouesnant ; Guilvinec ; Plogastel-Saint-Germain ; Pont-Croix ; Pont-l'Abbé ; Rosporden
+Quimperlé (jusqu'en 1927, puis Quimper)|Quimperlé ; Arzano ; Bannalec ; Pont-Aven ; Scaër
