@@ -300,7 +300,7 @@ fs.mkdirSync(OUT, { recursive: true });
   await page.fill('[name=q]', 'Argol'); await page.waitForTimeout(400);
   const argol = await page.$eval('.table-communes tbody tr', (r) => r.innerText);
   await page.fill('[name=q]', 'Allineuc'); await page.waitForTimeout(400);
-  ok(!(await page.$('.bureaux-ad details')) && /bureau/i.test(await page.$eval('.bureaux-ad .survol', (e) => e.title)),
+  ok(!(await page.$('.bureaux-ad details')) && /bureau/i.test(await page.$eval('.bureaux-ad span.survol', (e) => e.title)),
     'Communes : observations des AD au survol du lieu');
   await page.fill('[name=q]', 'Brest'); await page.selectOption('[name=dep]', '29').catch(() => {}); await page.waitForTimeout(400);
   const brest29 = await page.$eval('.table-communes tbody tr', (r) => r.innerText);
@@ -313,7 +313,7 @@ fs.mkdirSync(OUT, { recursive: true });
   await page.selectOption('[name=dep]', '29').catch(() => {});
   await page.fill('[name=q]', 'Carhaix-Plouguer'); await page.waitForTimeout(400);
   const carhaix = await page.$eval('.table-communes tbody tr', (r) => r.innerText);
-  ok((carhaix.match(/Enregistrement \(3 Q\)/g) || []).length === 1 && /Plouguer/.test(await page.$eval('.bureaux-ad .survol', (e) => e.title)),
+  ok((carhaix.match(/Enregistrement \(3 Q\)/g) || []).length === 1 && /Plouguer/.test(await page.$eval('.bureaux-ad span.survol', (e) => e.title)),
     'Communes : une seule ligne par rubrique (Carhaix + Plouguer fusionnés, Plouguer au survol)');
   await page.selectOption('[name=dep]', '').catch(() => {});
   await page.fill('[name=q]', 'Concarneau'); await page.waitForTimeout(400);
@@ -330,11 +330,18 @@ fs.mkdirSync(OUT, { recursive: true });
   await page.fill('[name=q]', 'Savoillan'); await page.waitForTimeout(400);
   const savo = await page.$eval('.table-communes tbody tr', (r) => r.innerText);
   ok(/Enregistrement \(19 Q\) : Malaucène \/ Vaison-la-Romaine \/ Carpentras\n/.test(savo) && /Hypothèques \(20-23 Q\) : Orange/.test(savo) &&
-    /Municipalité de canton \(an IV-an VIII\) : Malaucène · fiche\n/.test(savo) && !/6 L|AD84/.test(savo), 'Communes : enregistrement, hypothèques et municipalité de canton (84)');
+    /Municipalité de canton : Malaucène · fiche\n/.test(savo) && !/6 L|AD84/.test(savo), 'Communes : enregistrement, hypothèques et municipalité de canton (84)');
   await page.fill('[name=q]', 'Mondragon'); await page.waitForTimeout(400);
-  ok(/District \(1790-1793\) : Tarascon \/ Orange/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)), 'Communes : district de 1790-1793 (Vaucluse)');
+  ok(/District : Tarascon \/ Orange\n/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)), 'Communes : district (une seule rubrique, Tarascon / Orange)');
   await page.fill('[name=q]', 'Bonnieux'); await page.waitForTimeout(400);
-  ok(/District \(1793-an IV\) : Apt/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)), 'Communes : district de 1793-an IV (Vaucluse)');
+  const bonn = await page.$eval('.table-communes tbody tr', (r) => r.innerText);
+  ok(/District : Vaucluse \/ Avignon \/ Apt\n/.test(bonn) && (bonn.match(/District/g) || []).length === 1 && !/\(an IV|\(1790/.test(bonn),
+    'Communes : districts 1790-an IV en une rubrique, périodes au survol, pas de date dans les titres');
+  ok(!(await page.$$eval('.bureaux-ad > span:not(.canton-2014) b[title]', (l) => l.length)), 'Communes : pas de note de source sur les titres (84)');
+  await page.selectOption('[name=dep]', '26').catch(() => {});
+  await page.fill('[name=q]', 'Rochegude'); await page.waitForTimeout(400);
+  ok(/District : Ouvèze \/ Carpentras \/ Orange/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)), 'Communes : district d\'une commune de la Drôme comtadine');
+  await page.selectOption('[name=dep]', '').catch(() => {});
   await page.fill('[name=q]', 'Aubignan'); await page.waitForTimeout(400);
   ok(/Hypothèques \(20-23 Q\) : Carpentras \/ Orange\n/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)),
     'Communes : hypothèques du Vaucluse avant / après 1927');

@@ -155,6 +155,9 @@ const fusionDates = (a, b) => { // « 1793-1940 » + « 1941-juillet 1959 » →
   const x = a.match(/^(.+)-(\d{4})$/), y = b.match(/^(?:\D*)?(\d{4})-(.+)$/);
   return x && y && +y[1] - +x[2] <= 1 ? x[1] + '-' + y[2] : a + ', ' + b;
 };
+function fusionPeriodes(p) { // [[nom, début, fin]] : deux périodes de suite au même nom n'en font qu'une
+  return p.reduce((acc, x) => { const d = acc[acc.length - 1]; if (d && d[0] === x[0]) d[2] = x[2]; else acc.push(x.slice()); return acc; }, []);
+}
 function ligneBureaux(lib, periodes, remarques) { // periodes : [[bureau, dates?]]
   const groupes = [];
   periodes.forEach(([b, d]) => {
@@ -230,8 +233,8 @@ lignesSource('ad22-4q-hypotheques.txt').forEach(([bureau, liste]) => {
 });
 Object.entries(hyp22).forEach(([c, b]) => ajoute('22', c, ligneBureaux(H4, b.map((x) => [x, '']),
   b.length > 1 ? ['Commune citée dans les listes de deux bureaux'] : [])));
-ad['22'].source = 'AD des Côtes-d\'Armor, annexes des inventaires 3 Q (enregistrement, 1791-1969) et 4 Q (hypothèques). ' +
-  'Selon les AD, la liste est fiable pour 1791-1824 et indicative ensuite.';
+ad['22'].source = 'AD des Côtes-d\'Armor, annexes des inventaires 3 Q (enregistrement, 1791-1969) et 4 Q (hypothèques)';
+ad['22'].avert = { [E3]: 'Selon les AD, cette liste est fiable pour 1791-1824 et indicative ensuite' };
 
 // Finistère (29) : tableau des localités (3 Q) et carte des hypothèques avant 1927 (par canton)
 let sansObjet29 = 0;
@@ -273,55 +276,102 @@ lignesSource('ad84-4q-hypotheques.txt').forEach(([periode, bureau, liste]) => {
 });
 [...new Set(Object.values(cle['84']))].filter((c) => !c.startsWith('n:')).forEach((c) => {
   const av = hyp84['avant 1927'][c] || defaut84['avant 1927'], ap = hyp84['après 1927'][c] || defaut84['après 1927'];
-  ajoute('84', c, av === ap ? ligneBureaux('Hypothèques (20-23 Q)', [[av, '']], ['Même bureau avant et après 1927'])
+  ajoute('84', c, av === ap ? ligneBureaux('Hypothèques (20-23 Q)', [[av, '']])
     : ligneBureaux('Hypothèques (20-23 Q)', [[av, 'jusqu\'en 1927'], [ap, 'depuis 1927']]));
 });
-// « AD84 6 L 109 ; AC Caromb » + « AD Vaucluse ; Mairie de Caromb » → « AD de Vaucluse (6 L 109) ; mairie de Caromb »
-const elision = (n) => (/^[AEIOUYÉÈÂÎ]/.test(n) ? "d'" : 'de ') + n;
-function ouFonds84(cotes, lieu) {
-  const ad = cotes.split(' ; ').filter((x) => !/^AC /.test(x)).map((x) => x.replace(/^AD84 /, ''));
-  const commune = lieu.split(' ; ').filter((x) => !/^AD /.test(x))
-    .map((x) => x.replace(/^AM (.*)$/, (m, n) => 'archives municipales ' + elision(n)).replace(/^Mairie /, 'mairie ').replace(/^mairie de la tour/i, 'mairie de la Tour'));
-  return (ad.length ? ['AD de Vaucluse (' + ad.join(', ') + ')'] : []).concat(commune).join(' ; ');
-}
+// ---- Vaucluse : municipalités de canton (an IV-an VIII, état des fonds 6 L) ----
+// Visible : le chef-lieu (les chefs-lieux successifs s'il y a eu transfert) ; au survol : les périodes.
+// Les transferts de chef-lieu viennent des « Éléments historiques » des notices des AD.
+const CHEFS_LIEUX84 = {
+  'Cadenet-Lauris': [['Cadenet', 'an IV', '17 brumaire an VI'], ['Lauris', '17 brumaire an VI', '1er nivôse an VII'], ['Cadenet', '1er nivôse an VII', 'an VIII']],
+  'Cairanne-Séguret': [['Cairanne', 'an IV', '19 frimaire an VI'], ['Séguret', '19 frimaire an VI', 'an VIII']],
+  'Cucuron-Ansouis': [['Cucuron', 'an IV', '25 frimaire an VI'], ['Ansouis', '25 frimaire an VI', 'fructidor an VI'], ['Cucuron', 'fructidor an VI', 'an VIII']],
+  'Robion': [['Robion', 'an IV', '24 brumaire an VI'], ['Cheval-Blanc', '24 brumaire an VI', 'thermidor an VI'], ['Robion', 'thermidor an VI', 'an VIII']],
+  'Sérignan-Sainte-Cécile': [['Sérignan', 'an IV', '17 brumaire an VI'], ['Sainte-Cécile', '17 brumaire an VI', 'an VIII']]
+};
+// Lagarde-d'Apt : canton de Sault jusqu'en messidor an VI, puis de Saint-Saturnin-lès-Apt
+const BORNES84 = { "Sault|Lagarde-d'Apt": [null, 'messidor an VI'], "Saint-Saturnin-lès-Apt|Lagarde-d'Apt": ['messidor an VI', null] };
+const municipalites84 = {};
 lignesSource('ad84-6l-municipalites-canton.txt').forEach(([canton, liste, cotes, lieu, rem, id]) => {
   liste.split(', ').forEach((nom) => {
     if (/^(Montfavet|Thouzon|Urban)$/.test(nom)) return; // quartier, hameau ou ancienne commune absente du COG
     const c = codeDe('84', nom);
     if (!c) { introuvables.push('84 6L ' + nom); return; }
-    ajoute('84', c, ['Municipalité de canton (an IV-an VIII)', canton,
-      ['Fonds conservé : ' + ouFonds84(cotes, lieu), 'Communes du canton : ' + liste].concat(rem ? [rem.charAt(0).toUpperCase() + rem.slice(1)] : []).join('\n'),
-      'https://earchives.vaucluse.fr/archives/show/FRAD084_egf_de-' + id]);
+    const [deb, fin] = BORNES84[canton + '|' + nom] || [null, null];
+    let p = (CHEFS_LIEUX84[canton] || [[canton, 'an IV', 'an VIII']]).map((x) => x.slice());
+    if (deb) p = [[p[0][0], deb, p[p.length - 1][2]]];
+    if (fin) p = [[p[0][0], p[0][1], fin]];
+    (municipalites84[c] = municipalites84[c] || { periodes: [], lien: 'https://earchives.vaucluse.fr/archives/show/FRAD084_egf_de-' + id })
+      .periodes.push(...p);
   });
 });
-// Vaucluse : districts de 1790 à 1793 (pages « Composition des districts » fournies par Kévin).
-// Une partie du district de l'Ouvèze est aujourd'hui dans la Drôme (Aubres, Bouchet, Les Pilles, Rochegude…).
-const ITALIQUE84 = 'Localité qui n\'avait pas le statut de commune ou fut commune éphémère';
+const jusque = (f) => (/^\d/.test(f) ? 'jusqu\'au ' + f : /^an /.test(f) ? 'jusqu\'à l\'' + f : 'jusqu\'en ' + f);
+const depuis = (d) => (/^\d/.test(d) ? 'à partir du ' + d : /^an /.test(d) ? 'à partir de l\'' + d : 'à partir de ' + d);
+const enClair = (p) => p.map(([n, d, f]) => [n, d && f ? d + '-' + f : d ? depuis(d) : jusque(f)]);
+Object.entries(municipalites84).forEach(([c, m]) => {
+  m.periodes.sort((a, b) => (b[1] === 'an IV') - (a[1] === 'an IV')); // Lagarde-d'Apt : Sault, puis Saint-Saturnin
+  const l = ligneBureaux('Municipalité de canton', enClair(fusionPeriodes(m.periodes)));
+  ajoute('84', c, [l[0], l[1], l[2], m.lien]);
+});
+
+// ---- Vaucluse : districts de 1790 à l'an IV (pages « Composition des districts » fournies par Kévin) ----
+// Une seule rubrique « District » : visible = les districts successifs ; au survol = leurs périodes, les départements
+// et les précisions propres à la commune. Une partie des communes est aujourd'hui dans la Drôme.
+const DISTRICTS1790 = { // libellé visible de la source → périodes [nom, début, fin] et départements
+  'Apt': { p: [['Apt', '1790', '20 août 1793']], dep: 'Bouches-du-Rhône (1790)' },
+  'Orange': { p: [['Orange', '1790', '20 août 1793']], dep: 'Drôme (mars 1790), Bouches-du-Rhône (octobre 1790)' },
+  'Tarascon / Orange': { p: [['Tarascon', '1790', '13 octobre 1790'], ['Orange', '13 octobre 1790', '20 août 1793']], dep: 'Bouches-du-Rhône (1790)' },
+  'Forcalquier': { p: [['Forcalquier', '1790', '20 août 1793']], dep: 'Basses-Alpes (1790)' },
+  'Nyons': { p: [['Nyons', '1790', '20 août 1793']], dep: 'Drôme (1790)' },
+  'Vaucluse / Avignon': { p: [['Vaucluse', 'mars 1791', null], ['Avignon', null, '20 août 1793']], dep: 'Bouches-du-Rhône (mars 1792)',
+    note: 'District de Vaucluse ou de Cavaillon en mars 1791, district de Vaucluse en octobre 1791, puis d\'Avignon' },
+  'Ouvèze / Carpentras': { p: [['Ouvèze', 'mars 1791', null], ['Carpentras', null, '20 août 1793']], dep: 'Drôme (mars 1792)',
+    note: 'District de Carpentras ou de Vaison en mars 1791, district de l\'Ouvèze en octobre 1791, puis de Carpentras' }
+};
+const ITALIQUE84 = 'n\'avait pas le statut de commune ou fut commune éphémère';
+const districts84 = {}; // clé « dep|code » → { periodes, deps, notes, avant }
+const dist84 = (dep, c) => (districts84[dep + '|' + c] = districts84[dep + '|' + c] || { dep, c, periodes: [], deps: [], notes: [] });
+const trouve8426 = (nom) => { const c = codeDe('84', nom); return c ? ['84', c] : codeDe('26', nom) ? ['26', codeDe('26', nom)] : [null, null]; };
 lignesSource('ad84-districts-1790-1793.txt').forEach(([district, descr, groupe, liste]) => {
   liste.split(' ; ').forEach((brut) => {
     const italique = brut.startsWith('*'), m = brut.replace(/^\*/, '').match(/^(.*?)(?: \((.*)\))?$/), nom = m[1];
-    let dep = '84', c = codeDe('84', nom);
-    if (!c) { dep = '26'; c = codeDe('26', nom); }
+    const [dep, c] = trouve8426(nom);
     if (!c) { if (!italique) introuvables.push('84 district ' + nom); return; } // hameau ou ancienne paroisse sans commune
-    const notes = descr.split(' ¶ ').concat([groupe !== 'États pontificaux' && groupe !== 'Enclave dauphinoise' ? groupe : '']);
-    if (m[2]) notes.push(nom + ' : ' + m[2]);
-    if (italique) notes.push(nom + ' : ' + ITALIQUE84.charAt(0).toLowerCase() + ITALIQUE84.slice(1) + (nom === 'Morières' ? ' (commune en 1870)' : ''));
-    ajoute(dep, c, ['District (1790-1793)', district, notes.filter(Boolean).join('\n')], nom);
+    const d = dist84(dep, c), def = DISTRICTS1790[district];
+    d.periodes.push(...def.p.map((x) => x.slice()));
+    d.deps.push(def.dep);
+    if (def.note) d.notes.push(def.note);
+    if (!/^(États pontificaux|Enclave dauphinoise)$/.test(groupe)) d.notes.push(groupe.replace(/ \(moins .*\)$/, ''));
+    if (district === 'Nyons') d.notes.push('Enclave dauphinoise dans les États pontificaux, canton de Mollans');
+    if (m[2] && nom !== 'Rochegude') d.notes.push(/^la page imprime/.test(m[2]) ? 'La source imprime « Cabrières-d\'Avignon » dans la viguerie d\'Apt ; le tableau de 1793 confirme Cabrières-d\'Aigues' : nom + ' : ' + m[2]);
+    if (italique) d.notes.push(nom + ' ' + ITALIQUE84 + (nom === 'Morières' ? ' (commune en 1870)' : ''));
+    d.dernier = def.p[def.p.length - 1][0];
   });
 });
 lignesSource('ad84-districts-1793-an4.txt').forEach(([district, brut, avant]) => {
   const italique = brut.startsWith('*'), nom = brut.replace(/^\*/, '');
-  let dep = '84', c = codeDe('84', nom);
-  if (!c) { dep = '26'; c = codeDe('26', nom); }
+  const [dep, c] = trouve8426(nom);
   if (!c) { if (!italique) introuvables.push('84 district 1793 ' + nom); return; }
-  const notes = /Drôme/.test(district)
-    ? ['Rattachée en 1793 au district de ' + district.replace(' (Drôme)', '') + ', département de la Drôme']
-    : ['Arrêté des représentants Rovère et Poultier du 20 août 1793 (département de Vaucluse créé par le décret du 25 juin 1793)'];
-  if (avant) notes.push(/^Partie/.test(avant) ? avant.split(' ; ').map((x) => x.charAt(0).toUpperCase() + x.slice(1)).join('\n') : 'Avant 1793 : ' + avant.charAt(0).toLowerCase() + avant.slice(1));
-  if (italique) notes.push(nom + ' : ' + ITALIQUE84.charAt(0).toLowerCase() + ITALIQUE84.slice(1) + (nom === 'Morières' ? ' (commune en 1870)' : ''));
-  ajoute(dep, c, ['District (1793-an IV)', district, notes.join('\n')], nom);
+  const d = dist84(dep, c), drome = /Drôme/.test(district), n = district.replace(' (Drôme)', '');
+  d.periodes.push([n, '20 août 1793', drome ? null : 'an IV']);
+  d.deps.push(drome ? 'Drôme (1793)' : 'Vaucluse (1793)');
+  if (/^Partie/.test(avant)) d.notes.push(...avant.split(' ; ').map((x) => x.charAt(0).toUpperCase() + x.slice(1)));
+  else if (avant && d.dernier && !avant.replace(/ \(.*\)$/, '').match(new RegExp('(de |d\')' + d.dernier + '$'))) {
+    d.notes.push('Le tableau de 1793 indique « ' + avant.charAt(0).toLowerCase() + avant.slice(1) + ' » avant 1793'); // désaccord entre les deux pages
+  }
+  if (!d.dernier && avant) { // commune absente des listes de 1790-1793 (Suze-la-Rousse, Tulette) : situation avant 1793 du tableau
+    const a = avant.replace(/^District (de |d')/, '').replace(/ \(.*\)$/, '');
+    d.periodes.unshift([a, null, '20 août 1793']);
+    if (/Montélimar|Nyons/.test(a)) d.deps.unshift('Drôme');
+  }
+  if (italique) d.notes.push(nom + ' ' + ITALIQUE84 + (nom === 'Morières' ? ' (commune en 1870)' : ''));
 });
-if (ad['26']) ad['26'].source = 'AD de Vaucluse, composition des districts de 1790 à 1793 et de 1793 à l\'an IV (communes passées depuis dans la Drôme)';
+Object.values(districts84).forEach((d) => {
+  const deps = d.deps.filter((x, i) => d.deps.findIndex((y) => y.split(' (')[0] === x.split(' (')[0]) === i); // un département une fois
+  const l = ligneBureaux('District', enClair(fusionPeriodes(d.periodes)), ['Département : ' + deps.join(', ')].concat([...new Set(d.notes)]));
+  ajoute(d.dep, d.c, l);
+});
+if (ad['26']) ad['26'].source = '';
 
 // ---- Fusion des doublons : une seule ligne par rubrique et par commune ----
 // (communes issues de plusieurs localités du relevé : Carhaix + Plouguer, Pleslin + Trigavou, Plonéour + Lanvern…)
@@ -340,11 +390,6 @@ Object.values(ad).forEach(({ c: parCommune }) => Object.entries(parCommune).forE
     let toutes = [l].concat(l.autres).filter((x, j, a) => a.findIndex((y) => y[1] === x[1] && y[2] === x[2]) === j); // copies exactes
     toutes = toutes.filter((x) => x[1] || toutes.every((y) => !y[1])); // ligne vide (« Voir Bulat-Pestivien »)
     if (toutes.length === 1) { sortie[i] = toutes[0]; return; }
-    if (/^Municipalité de canton/.test(l[0])) { // commune passée d'un canton à l'autre (Lagarde-d'Apt, an VI)
-      toutes.sort((a, b) => /jusqu/.test(b[2]) - /jusqu/.test(a[2]));
-      sortie[i] = [l[0], toutes.map((x) => x[1]).join(' / '), toutes.map((x) => x[1] + ' — ' + x[2].replace(/\n/g, ' ; ')).join('\n'), toutes[0][3]];
-      return;
-    }
     // la localité qui porte le nom de la commune actuelle d'abord, sinon la plus longue
     const principale = toutes.find((x) => memeNom(x.origine, nomDe[k])) || toutes.slice().sort((a, b) => b[1].split(' / ').length - a[1].split(' / ').length)[0];
     const ordre = [principale].concat(toutes.filter((x) => x !== principale));
@@ -362,6 +407,9 @@ Object.values(ad).forEach(({ c: parCommune }) => Object.entries(parCommune).forE
     }).filter(Boolean);
     sortie[i] = [l[0], principale[1], communes.concat(blocs).join('\n'), principale[3]];
   });
+  const ORDRE = ['District', 'Municipalité de canton', 'Enregistrement', 'Hypothèques']; // ordre chronologique des rubriques
+  const rang = (l) => ORDRE.findIndex((o) => l[0].startsWith(o));
+  sortie.sort((a, b) => rang(a) - rang(b));
   parCommune[k] = sortie.map((l) => l.slice(0, l[3] ? 4 : 3));
 }));
 

@@ -13,7 +13,7 @@
       .replace(/\bste\b/g, 'sainte').replace(/\bst\b/g, 'saint').replace(/\s+/g, ' ').trim();
   }
 
-  var VERSION_DONNEES = '2026-12-06i';
+  var VERSION_DONNEES = '2026-12-06j';
 
   /* Ancien format (data/communes.js d'avant le 05/12/2026 : Côtes-d'Armor seulement, champ ad22). */
   function adDepuisAncien(a) {
@@ -90,7 +90,8 @@
       '</b> : ' + esc(texteCanton(c)) + '</span>';
     lignes.forEach(function (l) {
       // observations / détails des AD : au survol des lieux
-      t += '<span><b title="' + esc(src.source) + '">' + esc(l[0]) + '</b> : ' +
+      var avert = src.avert && src.avert[l[0]]; // avertissement des AD sur la fiabilité de la liste, seulement s'il existe
+      t += '<span><b' + (avert ? ' class="survol" title="' + esc(avert) + '"' : '') + '>' + esc(l[0]) + '</b> : ' +
         (l[2] ? '<span class="survol" title="' + esc(l[2]) + '">' + esc(l[1] || 'inconnu') + '</span>' : esc(l[1] || 'inconnu')) +
         (l[3] ? ' · ' + lienExterne(l[3], 'fiche', 'Notice des AD') : '') + '</span>';
     });
