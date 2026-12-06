@@ -13,7 +13,7 @@
       .replace(/\bste\b/g, 'sainte').replace(/\bst\b/g, 'saint').replace(/\s+/g, ' ').trim();
   }
 
-  var VERSION_DONNEES = '2026-12-06k';
+  var VERSION_DONNEES = '2026-12-06l';
 
   /* Ancien format (data/communes.js d'avant le 05/12/2026 : Côtes-d'Armor seulement, champ ad22). */
   function adDepuisAncien(a) {
@@ -75,25 +75,31 @@
     return res.map(function (r) { return r.c; });
   }
 
-  function texteCanton(c) {
-    if (!c.ct.length) return '';
-    return c.ct.join(' / ');
-  }
-
   /* Canton d'avant 2015, puis bureaux relevés dans les aides à la recherche des AD
      (enregistrement, hypothèques, municipalités de canton…) : un bloc commun pour tous les départements. */
   function bureauxAD(c) {
     var k = c.code || 'n:' + c.nom, src = donnees.ad[c.dep], lignes = (src && src.c[k]) || [];
     if (!c.ct.length && !lignes.length) return '';
     var t = '<span class="bureaux-ad">';
-    if (c.ct.length) t += '<span class="canton-2014"><b title="Canton d’avant la réforme de 2015">Canton' + (c.ct.length > 1 ? 's' : '') +
-      '</b> : ' + esc(texteCanton(c)) + '</span>';
+    // une seule ligne Canton : cantons de la Révolution (s'ils sont relevés), puis canton d'avant la réforme de 2015
+    var rev = lignes.filter(function (l) { return l[0] === 'Canton'; })[0];
+    lignes = lignes.filter(function (l) { return l[0] !== 'Canton'; });
+    if (c.ct.length || rev) {
+      var noms = rev ? rev[1].split(' / ') : [], survol = rev && rev[2] ? rev[2].split('\n') : [];
+      if (c.ct.length) {
+        if (!(c.ct.length === 1 && noms[noms.length - 1] === c.ct[0])) noms = noms.concat(c.ct);
+        survol.push(c.ct.join(' / ') + ' : canton d’avant la réforme de 2015');
+      }
+      t += '<span class="canton-2014"><b>Canton' + (noms.length > 1 ? 's' : '') + '</b> : ' +
+        (rev ? '<span class="survol" title="' + esc(survol.join('\n')) + '">' + esc(noms.join(' / ')) + '</span>'
+          : '<span title="Canton d’avant la réforme de 2015">' + esc(noms.join(' / ')) + '</span>') + '</span>';
+    }
     lignes.forEach(function (l) {
       // observations / détails des AD : au survol des lieux
       var avert = src.avert && src.avert[l[0]]; // avertissement des AD sur la fiabilité de la liste, seulement s'il existe
       t += '<span><b' + (avert ? ' class="survol" title="' + esc(avert) + '"' : '') + '>' + esc(l[0]) + '</b> : ' +
         (l[2] ? '<span class="survol" title="' + esc(l[2]) + '">' + esc(l[1] || 'inconnu') + '</span>' : esc(l[1] || 'inconnu')) +
-        (l[3] ? ' · ' + lienExterne(l[3], 'fiche', 'Notice des AD') : '') + '</span>';
+        '</span>';
     });
     return t + '</span>';
   }
@@ -136,7 +142,9 @@
     if (sorte && parent && /^[aeiouyhéèêîôâ]/i.test(parent.nom)) sorte = sorte.replace(/de $/, 'd’').replace(/à $/, 'à ');
     var cp = c.cp.length ? c.cp : (parent ? parent.cp : []);
     var cpTexte = cp.length > 4 ? cp[0] + ' … ' + cp[cp.length - 1] + ' (' + cp.length + ')' : cp.join(', ');
+    var rev = donnees.ad[c.dep] && donnees.ad[c.dep].rev && donnees.ad[c.dep].rev[c.code]; // nom révolutionnaire (an II)
     return '<tr' + (c.type === 'X' ? ' class="ancienne"' : '') + '><td><strong>' + esc(c.nom) + '</strong>' +
+      (rev ? ' <span class="nom-rev" title="Nom révolutionnaire (an II)">(' + esc(rev) + ')</span>' : '') +
       (c.type === 'X' ? ' <span class="badge-ancienne" title="Commune disparue ou renommée depuis 1943 (INSEE)">ancienne</span>' : '') +
       (sorte ? '<small class="discret">' + sorte + (parent ? esc(parent.nom) : '') + '</small>' : '') + '</td>' +
       '<td><span class="num-dep">' + esc(c.dep) + '</span> ' + esc(donnees.deps[c.dep] || '') + '</td>' +

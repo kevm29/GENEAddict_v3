@@ -502,3 +502,4 @@ details summary { cursor: pointer; color: var(--discret); }
 .cell-archives .bureaux-ad > span { display: block; }
 .cell-archives .bureaux-ad b { color: var(--texte); font-weight: 600; }
 .cell-archives .bureaux-ad .survol { cursor: help; text-decoration: underline dotted; text-underline-offset: 3px; }
+.table-communes .nom-rev { color: var(--discret); font-style: italic; }

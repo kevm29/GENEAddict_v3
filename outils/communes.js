@@ -341,8 +341,7 @@ Object.values(districts84).forEach((d) => {
   ajoute(d.dep, d.c, l);
 });
 // ---- Vaucluse : cantons de 1790 à l'an X (annexes III et IV) et municipalités de canton (6 L, an IV-an VIII) ----
-// Une seule rubrique « Canton révolutionnaire » : visible = les chefs-lieux successifs ; au survol = leurs périodes.
-// La notice 6 L des AD (municipalité de canton) reste en lien « fiche ».
+// Visible = les chefs-lieux successifs ; au survol = leurs périodes (réunis au canton d'avant 2015 par l'affichage).
 const MOIS_REP = ['vendémiaire', 'brumaire', 'frimaire', 'nivôse', 'pluviôse', 'ventôse', 'germinal', 'floréal', 'prairial', 'messidor', 'thermidor', 'fructidor'];
 const MOIS_GREG = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const ROMAIN = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10, XI: 11, XII: 12, XIII: 13, XIV: 14 };
@@ -357,10 +356,6 @@ function cleDate(t) { // date révolutionnaire ou grégorienne → nombre (pour 
   if (m) return +m[3] + ((m[2] ? MOIS_GREG.indexOf(m[2]) : 0) + (m[1] ? (+m[1] - 1) / 31 : 0)) / 12;
   return null;
 }
-const lien6L = {};
-lignesSource('ad84-6l-municipalites-canton.txt').forEach(([canton, liste, cotes, lieu, rem, id]) => {
-  liste.split(', ').forEach((nom) => { const c = codeDe('84', nom); if (c && !lien6L[c]) lien6L[c] = 'https://earchives.vaucluse.fr/archives/show/FRAD084_egf_de-' + id; });
-});
 const cantonsRev = {}; // clé « dep|code » → { periodes: [[chef-lieu, début, fin]], notes }
 lignesSource('ad84-cantons-1790-an10.txt').forEach(([chef, debut, fin, liste, rem]) => {
   liste.split(' ; ').forEach((brut) => {
@@ -379,15 +374,15 @@ lignesSource('ad84-cantons-1790-an10.txt').forEach(([chef, debut, fin, liste, re
   if (o) o.notes.push('Absente des cantons de l\'an IV ; l\'annexe IV cite « Auribeau » dans le canton de La Tour-d\'Aigues, sans doute pour Mirabeau'); }
 Object.values(cantonsRev).forEach((o) => {
   o.periodes.sort((a, b) => cleDate(a[1]) - cleDate(b[1]) || cleDate(a[2]) - cleDate(b[2]));
-  const l = ligneBureaux('Canton révolutionnaire', enClair(fusionPeriodes(o.periodes)), [...new Set(o.notes)]);
-  ajoute(o.dep, o.c, o.dep === '84' && lien6L[o.c] ? [l[0], l[1], l[2], lien6L[o.c]] : l);
+  // rubrique « Canton » : l'affichage la réunit au canton d'avant 2015 (une seule ligne Canton par commune)
+  ajoute(o.dep, o.c, ligneBureaux('Canton', enClair(fusionPeriodes(o.periodes)), [...new Set(o.notes)]));
 });
 
 // ---- Vaucluse : toponymes révolutionnaires (an II) ----
 lignesSource('ad84-toponymes-revolutionnaires.txt').forEach(([nom, topo]) => {
   const c = codeDe('84', nom);
   if (!c) { introuvables.push('84 toponyme ' + nom); return; }
-  ajoute('84', c, ['Nom révolutionnaire', topo.replace(/ ou /g, ' / '), 'An II']);
+  (ad['84'].rev = ad['84'].rev || {})[c] = topo; // affiché entre parenthèses après le nom de la commune
 });
 
 // ---- Vaucluse : créations, communes éphémères, suppression momentanée, localités réunies (pages « Communes ») ----
@@ -455,7 +450,7 @@ Object.values(ad).forEach(({ c: parCommune }) => Object.entries(parCommune).forE
     }).filter(Boolean);
     sortie[i] = [l[0], principale[1], communes.concat(blocs).join('\n'), principale[3]];
   });
-  const ORDRE = ['Création de la commune', 'Suppression momentanée', 'Localités réunies', 'Nom révolutionnaire', 'District', 'Canton révolutionnaire', 'Enregistrement', 'Hypothèques']; // ordre chronologique des rubriques
+  const ORDRE = ['Canton', 'Création de la commune', 'Suppression momentanée', 'Localités réunies', 'District', 'Enregistrement', 'Hypothèques']; // ordre chronologique des rubriques
   const rang = (l) => ORDRE.findIndex((o) => l[0].startsWith(o));
   sortie.sort((a, b) => rang(a) - rang(b));
   parCommune[k] = sortie.map((l) => l.slice(0, l[3] ? 4 : 3));

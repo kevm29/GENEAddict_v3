@@ -330,14 +330,15 @@ fs.mkdirSync(OUT, { recursive: true });
   await page.fill('[name=q]', 'Savoillan'); await page.waitForTimeout(400);
   const savo = await page.$eval('.table-communes tbody tr', (r) => r.innerText);
   ok(/Enregistrement \(19 Q\) : Malaucène \/ Vaison-la-Romaine \/ Carpentras\n/.test(savo) && /Hypothèques \(20-23 Q\) : Orange/.test(savo) &&
-    /Canton révolutionnaire : Malaucène · fiche\n/.test(savo) && !/6 L|AD84/.test(savo), 'Communes : enregistrement, hypothèques et municipalité de canton (84)');
+    /Canton : Malaucène\n/.test(savo) && !/fiche\n/.test(savo.split('Archives départementales')[0]) && !/6 L|AD84/.test(savo), 'Communes : enregistrement, hypothèques et municipalité de canton (84)');
   await page.fill('[name=q]', 'Mondragon'); await page.waitForTimeout(400);
   ok(/District : Tarascon \/ Orange\n/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)), 'Communes : district (une seule rubrique, Tarascon / Orange)');
   await page.fill('[name=q]', 'Lioux'); await page.waitForTimeout(400);
   ok(/Localités réunies : Javon \/ Bezaure \/ Saint-Lambert \/ Vaumalle/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)), 'Communes : localités réunies (Lioux)');
   await page.fill('[name=q]', 'Sarrians'); await page.waitForTimeout(400);
   const sarr = await page.$eval('.table-communes tbody tr', (r) => r.innerText);
-  ok(/Nom révolutionnaire : Marat/.test(sarr) && /Canton révolutionnaire : Sarrians \/ Monteux/.test(sarr), 'Communes : nom révolutionnaire et cantons 1790-an X');
+  ok(/Sarrians \(Marat\)/.test(sarr) && /Cantons : Sarrians \/ Monteux \/ /.test(sarr) && (sarr.match(/Canton/g) || []).length === 1,
+    'Communes : nom révolutionnaire après le nom, une seule ligne Canton (Révolution puis avant 2015)');
   await page.fill('[name=q]', 'Bédoin'); await page.waitForTimeout(400);
   ok(/Suppression momentanée : 9 prairial an II-4 pluviôse an III/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)), 'Communes : suppression momentanée (Bédoin)');
   await page.fill('[name=q]', 'Bonnieux'); await page.waitForTimeout(400);
