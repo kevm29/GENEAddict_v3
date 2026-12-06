@@ -1,0 +1,19 @@
+# Vaucluse — cantons depuis la réforme de 2015 (décret du 26 février 2014, 17 cantons) : carte fournie par Kévin le 06/12/2026, transcription.
+# canton|communes séparées par " ; "|remarque
+Apt|Apt ; Auribeau ; Beaumettes ; Bonnieux ; Buoux ; Caseneuve ; Castellet ; Gargas ; Gignac ; Gordes ; Goult ; Joucas ; Lacoste ; Lagarde-d'Apt ; Lioux ; Ménerbes ; Murs ; Oppède ; Roussillon ; Rustrel ; Saignon ; Saint-Martin-de-Castillon ; Saint-Pantaléon ; Saint-Saturnin-lès-Apt ; Sivergues ; Viens ; Villars|
+Avignon-1|Avignon|Avignon-1 : partie d'Avignon située à l'ouest et au sud
+Avignon-2|Avignon|Avignon-2 : partie d'Avignon située au nord
+Avignon-3|Morières-lès-Avignon ; Avignon|Avignon-3 : partie d'Avignon non comprise dans Avignon-1 et Avignon-2
+Bollène|Bollène ; Lagarde-Paréol ; Lamotte-du-Rhône ; Lapalud ; Mondragon ; Mornas ; Sainte-Cécile-les-Vignes ; Sérignan-du-Comtat ; Uchaux|
+Carpentras|Aubignan ; Carpentras ; Loriol-du-Comtat|
+Cavaillon|Caumont-sur-Durance ; Cavaillon|
+Cheval-Blanc|Cabrières-d'Avignon ; Cadenet ; Cheval-Blanc ; Cucuron ; Lagnes ; Lauris ; Lourmarin ; Maubec ; Mérindol ; Puget ; Puyvert ; Robion ; Les Taillades ; Vaugines|
+L'Isle-sur-la-Sorgue|Châteauneuf-de-Gadagne ; Fontaine-de-Vaucluse ; L'Isle-sur-la-Sorgue ; Saumane-de-Vaucluse ; Le Thor|
+Monteux|Althen-des-Paluds ; Beaumes-de-Venise ; Caromb ; Entraigues-sur-la-Sorgue ; Monteux ; Saint-Hippolyte-le-Graveyron ; Sarrians|
+Orange|Caderousse ; Orange ; Piolenc|
+Pernes-les-Fontaines|Aurel ; Le Beaucet ; Bédoin ; Blauvac ; Crillon-le-Brave ; Flassan ; Malemort-du-Comtat ; Mazan ; Méthamis ; Modène ; Monieux ; Mormoiron ; Pernes-les-Fontaines ; La Roque-sur-Pernes ; Saint-Christol ; Saint-Didier ; Saint-Pierre-de-Vassols ; Saint-Trinit ; Sault ; Venasque ; Villes-sur-Auzon|
+Pertuis|Ansouis ; La Bastide-des-Jourdans ; La Bastidonne ; Beaumont-de-Pertuis ; Cabrières-d'Aigues ; Grambois ; Mirabeau ; La Motte-d'Aigues ; Pertuis ; Peypin-d'Aigues ; Saint-Martin-de-la-Brasque ; Sannes ; La Tour-d'Aigues ; Villelaure ; Vitrolles-en-Luberon|
+Le Pontet|Jonquerettes ; Le Pontet ; Saint-Saturnin-lès-Avignon ; Vedène ; Velleron|
+Sorgues|Bédarrides ; Châteauneuf-du-Pape ; Courthézon ; Jonquières ; Sorgues|
+Vaison-la-Romaine|Le Barroux ; Beaumont-du-Ventoux ; Brantes ; Buisson ; Cairanne ; Camaret-sur-Aigues ; Le Crestet ; Entrechaux ; Faucon ; Gigondas ; Lafare ; Malaucène ; Puyméras ; Rasteau ; Roaix ; La Roque-Alric ; Sablet ; Saint-Léger-du-Ventoux ; Saint-Marcellin-lès-Vaison ; Saint-Romain-en-Viennois ; Saint-Roman-de-Malegarde ; Savoillans ; Séguret ; Suzette ; Travaillan ; Vacqueyras ; Vaison-la-Romaine ; Villedieu ; Violès|
+Valréas|Grillon ; Richerenches ; Valréas ; Visan|

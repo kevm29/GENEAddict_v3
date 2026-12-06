@@ -10,7 +10,7 @@
   var esc = function (s) { return root.GA_UI.esc(s); };
   var VERSION_CARTE = '2026-12-06a';
   var CHARGEES = {};
-  var AVANT_2015 = 9999;
+  var AVANT_2015 = 9999, DEPUIS_2015 = 10000;
   // couleurs franches mais assez sombres pour le texte clair, deux unités voisines n'ont jamais la même
   var PALETTE = ['#2f8f9d', '#b0673a', '#5f8f35', '#7f5aa3', '#b08a2e', '#3d68a8', '#a24b66', '#348f62', '#8a7a3a', '#5689c0'];
   var MODES = { canton: 'Cantons', district: 'Districts' };
@@ -38,13 +38,20 @@
     var l = Object.keys(vus).map(function (k) { return vus[k]; }).sort(function (a, b) { return a - b; })
       .map(function (v) { return { v: v, lib: frise.libelles[cle(v)] || String(Math.floor(v)) }; });
     if (mode === 'canton') l.push({ v: AVANT_2015, lib: 'avant 2015' });
+    if (mode === 'canton' && frise.ct2015) l.push({ v: DEPUIS_2015, lib: 'depuis 2015' });
     return l;
   }
 
-  function annee(v) { return v === AVANT_2015 ? '' : /^\d{4}$/.test(String(v)) ? '' : ' (≈ ' + Math.floor(v) + ')'; }
+  function annee(v) { return v >= AVANT_2015 ? '' : /^\d{4}$/.test(String(v)) ? '' : ' (≈ ' + Math.floor(v) + ')'; }
 
   /* Unité (canton ou district) de chaque commune à la date v : { nom, debut, fin } ou null. */
   function uniteDe(frise, mode, code, v, donnees) {
+    if (v === DEPUIS_2015) {
+      var n = frise.ct2015 && frise.ct2015[code];
+      if (!n) return null;
+      return { nom: n[0].length > 1 ? (donnees.parCode[code] || {}).nom + ' (' + n[0].length + ' cantons)' : n[0][0],
+        liste: n[0].join(' / '), recent: true };
+    }
     if (v === AVANT_2015) {
       var c = donnees.parCode[code];
       if (!c || !c.ct.length) return null; // commune partagée entre plusieurs cantons : une unité à elle seule
@@ -78,6 +85,7 @@
   /* conteneur : élément HTML ; opts : { dep, donnees, mode, date (libellé), choisi (nom), clic(nom), memorise({mode, date}) } */
   function ouvre(conteneur, opts) {
     var donnees = opts.donnees, frise = donnees.ad[opts.dep].frise;
+    frise.ct2015 = frise.ct2015 || donnees.ad[opts.dep].ct2015;
     conteneur.innerHTML = '<div class="vide discret">Chargement de la carte…</div>';
     chargeContours(opts.dep).then(function (carte) {
       var etat = { mode: MODES[opts.mode] ? opts.mode : 'canton', choisi: opts.choisi || '' };
@@ -149,7 +157,7 @@
           p.style.fill = u ? PALETTE[couleur[u.nom]] : '';
           p.classList.toggle('sans', !u);
           p.querySelector('title').textContent = c.nom + ' — ' + (u
-            ? (u.avant2015 ? 'canton d’avant la réforme de 2015 : ' + u.liste
+            ? (u.recent ? 'canton depuis 2015 : ' + u.liste : u.avant2015 ? 'canton d’avant la réforme de 2015 : ' + u.liste
               : quoi + ' ' + (/^[AEIOUYÉÈ]/i.test(u.nom) ? 'd’' : 'de ') + u.nom + (u.debut || u.fin ? ' (' + (u.debut || '?') + ' – ' + (u.fin || '?') + ')' : ''))
             : 'pas de ' + quoi + ' relevé à cette date');
         });
@@ -176,7 +184,7 @@
           (sans ? '<span><i class="leg leg-sans"></i>' + sans + ' commune' + (sans > 1 ? 's' : '') + ' sans ' + quoi + ' relevé à cette date</span>' : '') +
           '<span>Cliquez une commune pour l’afficher dans le tableau</span>' +
           '<span class="credit">Contours : IGN Admin Express (Licence ouverte) · ' + (etat.mode === 'canton'
-            ? 'cantons : AD de Vaucluse (1790-an X), INSEE (avant 2015)' : 'districts : AD de Vaucluse (1790-an IV)') + '</span>';
+            ? 'cantons : AD de Vaucluse (1790-an X), INSEE (avant 2015), carte des cantons de 2015' : 'districts : AD de Vaucluse (1790-an IV)') + '</span>';
         if (opts.memorise) opts.memorise({ mode: etat.mode, date: cran.lib });
       }
 

@@ -477,6 +477,19 @@ Object.values(ad).forEach(({ c: parCommune }) => Object.entries(parCommune).forE
 }));
 
 ad['84'].frise = FRISE84;
+// ---- Vaucluse : cantons depuis la réforme de 2015 (carte des 17 cantons fournie par Kévin) ----
+{ const ct = {}, vues = {};
+  lignesSource('ad84-cantons-2015.txt').forEach(([canton, liste, rem]) => liste.split(' ; ').forEach((nom) => {
+    const c = codeDe('84', nom);
+    if (!c) { introuvables.push('84 canton 2015 ' + nom); return; }
+    (ct[c] = ct[c] || { n: [], r: [] }).n.push(canton);
+    if (rem && nom === 'Avignon') ct[c].r.push(rem); // remarques sur le partage d'Avignon
+    vues[c] = 1;
+  }));
+  const manquent = lignes.filter((l) => { const t = l.split('|'); return t[2] === '84' && !t[4] && !vues[t[0]]; });
+  if (manquent.length) introuvables.push('84 sans canton 2015 : ' + manquent.map((l) => l.split('|')[1]).join(', '));
+  ad['84'].ct2015 = Object.fromEntries(Object.entries(ct).map(([c, o]) => [c, o.r.length ? [o.n, o.r] : [o.n]]));
+}
 ad['84'].source = 'AD de Vaucluse : tableau des communes (bureaux de l\'enregistrement), carte des bureaux des hypothèques, état des fonds 6 L (municipalités de canton)';
 console.log('Bureaux AD : ' + Object.keys(ad).map((d) => d + ' → ' + Object.keys(ad[d].c).length + ' communes').join(', ') +
   ' ; 29 : ' + sansObjet29 + ' paroisses supprimées ignorées' + (introuvables.length ? '\n  introuvables : ' + introuvables.join(', ') : ''));

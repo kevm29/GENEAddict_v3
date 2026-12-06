@@ -330,7 +330,7 @@ fs.mkdirSync(OUT, { recursive: true });
   await page.fill('[name=q]', 'Savoillan'); await page.waitForTimeout(400);
   const savo = await page.$eval('.table-communes tbody tr', (r) => r.innerText);
   ok(/Enregistrement \(19 Q\) : Malaucène \/ Vaison-la-Romaine \/ Carpentras\n/.test(savo) && /Hypothèques \(20-23 Q\) : Orange/.test(savo) &&
-    /Canton : Malaucène\n/.test(savo) && !/fiche\n/.test(savo.split('Archives départementales')[0]) && !/6 L|AD84/.test(savo), 'Communes : enregistrement, hypothèques et municipalité de canton (84)');
+    /Cantons : Malaucène \/ Vaison-la-Romaine\n/.test(savo) && !/fiche\n/.test(savo.split('Archives départementales')[0]) && !/6 L|AD84/.test(savo), 'Communes : enregistrement, hypothèques et municipalité de canton (84)');
   await page.fill('[name=q]', 'Mondragon'); await page.waitForTimeout(400);
   ok(/District : Tarascon \/ Orange\n/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)), 'Communes : district (une seule rubrique, Tarascon / Orange)');
   await page.fill('[name=q]', 'Lioux'); await page.waitForTimeout(400);
@@ -339,6 +339,9 @@ fs.mkdirSync(OUT, { recursive: true });
   const sarr = await page.$eval('.table-communes tbody tr', (r) => r.innerText);
   ok(/Sarrians \(Marat\)/.test(sarr) && /Cantons : Sarrians \/ Monteux \/ /.test(sarr) && (sarr.match(/Canton/g) || []).length === 1,
     'Communes : nom révolutionnaire après le nom, une seule ligne Canton (Révolution puis avant 2015)');
+  await page.fill('[name=q]', 'Morières-lès-Avignon'); await page.waitForTimeout(400);
+  ok(/Avignon-3/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)) &&
+    /canton depuis 2015/.test(await page.$eval('.table-communes tbody tr .canton-2014 .survol', (e) => e.title)), 'Communes : canton depuis 2015 (84)');
   await page.fill('[name=q]', 'Bédoin'); await page.waitForTimeout(400);
   ok(/Suppression momentanée : 9 prairial an II-4 pluviôse an III/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)), 'Communes : suppression momentanée (Bédoin)');
   await page.fill('[name=q]', 'Bonnieux'); await page.waitForTimeout(400);
@@ -366,7 +369,10 @@ fs.mkdirSync(OUT, { recursive: true });
   ok(/districts/.test(await page.$eval('.legende-communes', (e) => e.textContent)) && /mode=district/.test(page.url()), 'Communes : carte des districts, mémorisée dans l\'adresse');
   await page.click('input[value=canton]');
   await page.evaluate(() => { const r = document.querySelector('.barrette'); r.value = r.max; r.dispatchEvent(new Event('input')); });
-  ok(/avant 2015/.test(await page.$eval('.date-carte', (e) => e.textContent)), 'Communes : dernier cran, cantons d\'avant 2015');
+  ok(/depuis 2015/.test(await page.$eval('.date-carte', (e) => e.textContent)) && /1[67] cantons/.test(await page.$eval('.legende-communes', (e) => e.textContent)),
+    'Communes : dernier cran, cantons depuis 2015');
+  await page.click('[data-pas="-1"]');
+  ok(/avant 2015/.test(await page.$eval('.date-carte', (e) => e.textContent)), 'Communes : avant-dernier cran, cantons d\'avant 2015');
   const sarrCode = await page.evaluate(() => window.GA_CARTE_COMMUNES['84'].communes.find((c) => c.nom === 'Sarrians').code);
   await page.dispatchEvent('.carte-communes .commune[data-code="' + sarrCode + '"]', 'click'); await page.waitForTimeout(300);
   ok(await page.inputValue('[name=q]') === 'Sarrians' && /Sarrians/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)) &&

@@ -143,10 +143,11 @@ celui qui servait aux bureaux d'enregistrement), dans le même bloc que les bure
   l'an II s'affiche entre parenthèses après le nom de la commune, par exemple Sarrians (Marat)
   (`ad84-toponymes-revolutionnaires.txt`) ; la **création de la commune**, sa **suppression momentanée** et les
   **localités réunies** (paroisses, fiefs, communes éphémères ; `ad84-communes-creations-reunions.txt`).
+  Les **cantons depuis 2015** (17 cantons, `ad84-cantons-2015.txt`, partage d'Avignon au survol) terminent la ligne « Canton ».
 
 **Carte du Vaucluse** : avec le département 84 choisi, l'icône de carte (après « communes disparues ») ouvre la carte
 des communes, au même style et avec le même zoom que la carte de l'onglet Archives. On choisit **Cantons** ou **Districts**
-et une date sur la barrette (1790, 1791, an II, an III, an IV, an VI…, et « avant 2015 » pour les cantons) : chaque commune
+et une date sur la barrette (1790, 1791, an II, an III, an IV, an VI…, puis « avant 2015 » et « depuis 2015 » pour les cantons) : chaque commune
 prend la couleur de son canton ou district à cette date (deux voisins n'ont jamais la même), le chef-lieu est nommé,
 le survol donne la période ; les communes sans canton ou district relevé à cette date (Comtat et Avignon avant 1791,
 communes créées plus tard) restent grises. Un clic sur une commune l'affiche dans le tableau. Contours : IGN Admin Express

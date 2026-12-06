@@ -13,7 +13,7 @@
       .replace(/\bste\b/g, 'sainte').replace(/\bst\b/g, 'saint').replace(/\s+/g, ' ').trim();
   }
 
-  var VERSION_DONNEES = '2026-12-06m';
+  var VERSION_DONNEES = '2026-12-06n';
 
   /* Ancien format (data/communes.js d'avant le 05/12/2026 : Côtes-d'Armor seulement, champ ad22). */
   function adDepuisAncien(a) {
@@ -79,19 +79,25 @@
      (enregistrement, hypothèques, municipalités de canton…) : un bloc commun pour tous les départements. */
   function bureauxAD(c) {
     var k = c.code || 'n:' + c.nom, src = donnees.ad[c.dep], lignes = (src && src.c[k]) || [];
-    if (!c.ct.length && !lignes.length) return '';
+    if (!c.ct.length && !lignes.length && !(src && src.ct2015 && src.ct2015[c.code])) return '';
     var t = '<span class="bureaux-ad">';
     // une seule ligne Canton : cantons de la Révolution (s'ils sont relevés), puis canton d'avant la réforme de 2015
     var rev = lignes.filter(function (l) { return l[0] === 'Canton'; })[0];
     lignes = lignes.filter(function (l) { return l[0] !== 'Canton'; });
-    if (c.ct.length || rev) {
+    var ct15 = src && src.ct2015 && src.ct2015[c.code]; // canton depuis la réforme de 2015 (s'il est relevé)
+    if (c.ct.length || rev || ct15) {
       var noms = rev ? rev[1].split(' / ') : [], survol = rev && rev[2] ? rev[2].split('\n') : [];
       if (c.ct.length) {
         if (!(c.ct.length === 1 && noms[noms.length - 1] === c.ct[0])) noms = noms.concat(c.ct);
         survol.push(c.ct.join(' / ') + ' : canton d’avant la réforme de 2015');
       }
+      if (ct15) {
+        if (!(ct15[0].length === 1 && noms[noms.length - 1] === ct15[0][0])) noms = noms.concat(ct15[0]);
+        survol.push(ct15[0].join(' / ') + ' : canton depuis 2015');
+        if (ct15[1]) survol = survol.concat(ct15[1]);
+      }
       t += '<span class="canton-2014"><b>Canton' + (noms.length > 1 ? 's' : '') + '</b> : ' +
-        (rev ? '<span class="survol" title="' + esc(survol.join('\n')) + '">' + esc(noms.join(' / ')) + '</span>'
+        (rev || ct15 ? '<span class="survol" title="' + esc(survol.join('\n')) + '">' + esc(noms.join(' / ')) + '</span>'
           : '<span title="Canton d’avant la réforme de 2015">' + esc(noms.join(' / ')) + '</span>') + '</span>';
     }
     lignes.forEach(function (l) {
