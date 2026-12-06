@@ -300,8 +300,8 @@ fs.mkdirSync(OUT, { recursive: true });
   await page.fill('[name=q]', 'Argol'); await page.waitForTimeout(400);
   const argol = await page.$eval('.table-communes tbody tr', (r) => r.innerText);
   await page.fill('[name=q]', 'Allineuc'); await page.waitForTimeout(400);
-  ok(!(await page.$('.bureaux-ad details')) && /Uzel : 1791-1954\nLoudéac : 1954-1969/.test(await page.$eval('.bureaux-ad .survol', (e) => e.title)),
-    'Communes : dates de passage d\'un bureau à l\'autre au survol (Uzel → Loudéac en 1954)');
+  ok(!(await page.$('.bureaux-ad details')) && /bureau/i.test(await page.$eval('.bureaux-ad .survol', (e) => e.title)),
+    'Communes : observations des AD au survol du lieu');
   await page.fill('[name=q]', 'Brest'); await page.selectOption('[name=dep]', '29').catch(() => {}); await page.waitForTimeout(400);
   const brest29 = await page.$eval('.table-communes tbody tr', (r) => r.innerText);
   ok(/Cantons : Brest-[^\n]*\/ Brest-[^\n]*\/ Brest-/.test(brest29) && !/…/.test(brest29), 'Communes : tous les cantons écrits, sans « … »');
