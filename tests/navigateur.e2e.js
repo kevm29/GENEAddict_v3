@@ -298,6 +298,18 @@ fs.mkdirSync(OUT, { recursive: true });
   ok(!(await page.$('.table-communes th[data-tri=canton]')), 'Communes : le canton est dans le bloc des bureaux, plus en colonne');
   await page.fill('[name=q]', 'Argol'); await page.waitForTimeout(400);
   const argol = await page.$eval('.table-communes tbody tr', (r) => r.innerText);
+  await page.fill('[name=q]', 'Allineuc'); await page.waitForTimeout(400);
+  ok(!(await page.$('.bureaux-ad details')) && /bureau/i.test(await page.$eval('.bureaux-ad .survol', (e) => e.title)),
+    'Communes : observations des AD au survol du lieu');
+  await page.fill('[name=q]', 'Brest'); await page.selectOption('[name=dep]', '29').catch(() => {}); await page.waitForTimeout(400);
+  const brest29 = await page.$eval('.table-communes tbody tr', (r) => r.innerText);
+  ok(/Cantons : Brest-[^\n]*\/ Brest-[^\n]*\/ Brest-/.test(brest29) && !/…/.test(brest29), 'Communes : tous les cantons écrits, sans « … »');
+  await page.fill('[name=q]', 'Concarneau'); await page.waitForTimeout(400);
+  ok(await page.$('.table-communes tbody tr a[href*="archives.concarneau.fr"]') !== null, 'Communes : site des archives de Concarneau');
+  await page.fill('[name=q]', 'Landerneau'); await page.waitForTimeout(400);
+  ok(await page.$('.table-communes tbody tr a[href*="landerneau.bzh/archives-et-patrimoines"]') !== null, 'Communes : site des archives de Landerneau');
+  await page.selectOption('[name=dep]', '').catch(() => {});
+  await page.fill('[name=q]', 'Argol'); await page.waitForTimeout(400);
   ok(/Canton : Crozon/.test(argol) && /Enregistrement \(3 Q\) : Crozon \(1793-1940\)/.test(argol) && /Hypothèques \(4 Q\) : Châteaulin/.test(argol),
     'Communes : bureaux 3 Q / 4 Q du Finistère');
   await page.fill('[name=q]', 'Arzano'); await page.waitForTimeout(400);

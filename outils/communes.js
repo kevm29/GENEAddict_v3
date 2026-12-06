@@ -160,8 +160,11 @@ ad['22'].source = 'AD des Côtes-d\'Armor, annexes des inventaires 3 Q (enregist
 
 // Finistère (29) : tableau des localités (3 Q) et carte des hypothèques avant 1927 (par canton)
 let sansObjet29 = 0;
-lignesSource('ad29-3q-enregistrement.txt').forEach(([loc, avant, apres]) => {
-  const m = loc.match(/^(.*?) \((.*)\)$/), nom = (m ? m[1] : loc).split(' ou ')[0], note = m ? m[2] : '';
+lignesSource('ad29-3q-enregistrement.txt').forEach(([loc, avant, apres]) => { // eslint-disable-line prefer-const
+  const m = loc.match(/^(.*?) \((.*)\)$/), nom = (m ? m[1] : loc).split(' ou ')[0];
+  let note = m ? m[2] : '';
+  const renvoi = (apres || '').match(/^(.*?)\. \* (.*)$/); // note de bas de tableau (« * Pour plus de détails… ») → au survol
+  if (renvoi) { apres = renvoi[1]; note = (note ? note + '. ' : '') + '* ' + renvoi[2]; }
   if ((/^Sans objet/i.test(apres || '') && /supprim/i.test(note)) || /autre dénomination de/.test(note)) { sansObjet29++; return; } // paroisse supprimée en 1790-1793
   const c = codeDe('29', nom);
   if (!c) { introuvables.push('29 3Q ' + loc); return; }

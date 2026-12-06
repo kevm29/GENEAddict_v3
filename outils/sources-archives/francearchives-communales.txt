@@ -95,8 +95,8 @@
 21231|Dijon|archives.dijon.fr|archives-municipales@ville-dijon.fr|33551
 21425|Montbard||archives.municipales@ville-montbard.com|33552
 29019|Brest métropole|archives.brest.fr/archives-accueil-3385.html|archives@brest-metropole.fr|33622
-29039|Concarneau||archives@concarneau.fr|33623
-29103|Landerneau||culture@mairie-landerneau.fr|33624
+29039|Concarneau|archives.concarneau.fr|archives@concarneau.fr|33623
+29103|Landerneau|www.landerneau.bzh/archives-et-patrimoines/|culture@mairie-landerneau.fr|33624
 29151|Morlaix||archives@villedemorlaix.org|33625
 29232|Quimper|archives.quimper.bzh|archives@quimper.bzh|33626
 29039|Concarneau Cornouaille Agglomération||archives@cca.bzh|129844287

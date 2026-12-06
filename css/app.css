@@ -501,5 +501,4 @@ details summary { cursor: pointer; color: var(--discret); }
 .cell-archives .bureaux-ad { display: block; margin: 2px 0 4px; font-size: .85rem; color: var(--discret); }
 .cell-archives .bureaux-ad > span { display: block; }
 .cell-archives .bureaux-ad b { color: var(--texte); font-weight: 600; }
-.cell-archives .bureaux-ad details { margin: 1px 0 3px 10px; font-size: .8rem; }
-.cell-archives .bureaux-ad summary { cursor: pointer; color: var(--bleu); }
+.cell-archives .bureaux-ad .survol { cursor: help; text-decoration: underline dotted; text-underline-offset: 3px; }

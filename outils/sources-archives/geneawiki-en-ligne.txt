@@ -75,3 +75,5 @@ Bruges|33|état civil et registres paroissiaux — Archives Bordeaux Métropole|
 Le Bouscat|33|état civil et registres paroissiaux — Archives Bordeaux Métropole|archives.bordeaux-metropole.fr
 Blanquefort|33|état civil et registres paroissiaux — Archives Bordeaux Métropole|archives.bordeaux-metropole.fr
 Ambarès-et-Lagrave|33|état civil et registres paroissiaux — Archives Bordeaux Métropole|archives.bordeaux-metropole.fr
+# Sites donnés par Kévin le 06/12/2026 (contenu d'après la page de la ville)
+Landerneau|29|état civil, délibérations du conseil municipal, archives privées, images — portail Archives et Patrimoines|patrimoine.landerneau.bzh

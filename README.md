@@ -126,7 +126,7 @@ trie A→Z, un second clic Z→A, un troisième revient à l'ordre de pertinence
 Chaque commune affiche son **canton** (celui d'avant la réforme de 2015) (INSEE, COG 2014 : le découpage hérité pour l'essentiel de 1801,
 celui qui servait aux bureaux d'enregistrement), dans le même bloc que les bureaux relevés auprès des AD :
 
-- **Côtes-d'Armor (22)** : enregistrement (3 Q, 1791-1969) avec les observations des AD, hypothèques (4 Q) —
+- **Côtes-d'Armor (22)** : enregistrement (3 Q, 1791-1969) avec les observations des AD (au survol des lieux), hypothèques (4 Q) —
   annexes des inventaires (`ad22-3q-enregistrement.txt`, `ad22-4q-hypotheques.txt`) ;
 - **Finistère (29)** : enregistrement (3 Q) avant et après 1941, d'après le tableau des localités (`ad29-3q-enregistrement.txt`),
   et hypothèques (4 Q) par canton d'après la carte d'avant 1927 — Quimperlé, puis Quimper après 1927 (`ad29-4q-hypotheques.txt`) ;

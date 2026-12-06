@@ -13,7 +13,7 @@
       .replace(/\bste\b/g, 'sainte').replace(/\bst\b/g, 'saint').replace(/\s+/g, ' ').trim();
   }
 
-  var VERSION_DONNEES = '2026-12-06';
+  var VERSION_DONNEES = '2026-12-06b';
 
   /* Ancien format (data/communes.js d'avant le 05/12/2026 : Côtes-d'Armor seulement, champ ad22). */
   function adDepuisAncien(a) {
@@ -77,8 +77,7 @@
 
   function texteCanton(c) {
     if (!c.ct.length) return '';
-    if (c.ct.length <= 2) return c.ct.join(' / ');
-    return c.ct[0] + ' … (' + c.ct.length + ' cantons)';
+    return c.ct.join(' / ');
   }
 
   /* Canton d'avant 2015, puis bureaux relevés dans les aides à la recherche des AD
@@ -87,12 +86,13 @@
     var k = c.code || 'n:' + c.nom, src = donnees.ad[c.dep], lignes = (src && src.c[k]) || [];
     if (!c.ct.length && !lignes.length) return '';
     var t = '<span class="bureaux-ad">';
-    if (c.ct.length) t += '<span class="canton-2014" title="' + esc((c.ct.length > 2 ? c.ct.join(' / ') + ' — ' : '') +
-      'canton d’avant la réforme de 2015') + '"><b>Canton</b> : ' + esc(texteCanton(c)) + '</span>';
+    if (c.ct.length) t += '<span class="canton-2014"><b title="Canton d’avant la réforme de 2015">Canton' + (c.ct.length > 1 ? 's' : '') +
+      '</b> : ' + esc(texteCanton(c)) + '</span>';
     lignes.forEach(function (l) {
-      t += '<span title="' + esc(src.source) + '"><b>' + esc(l[0]) + '</b> : ' + esc(l[1] || 'inconnu') +
-        (l[3] ? ' · ' + lienExterne(l[3], 'fiche', 'Notice des AD') : '') + '</span>' +
-        (l[2] ? '<details><summary>' + (c.dep === '22' ? 'observations' : 'détails') + '</summary>' + esc(l[2]) + '</details>' : '');
+      // observations / détails des AD : au survol des lieux
+      t += '<span><b title="' + esc(src.source) + '">' + esc(l[0]) + '</b> : ' +
+        (l[2] ? '<span class="survol" title="' + esc(l[2]) + '">' + esc(l[1] || 'inconnu') + '</span>' : esc(l[1] || 'inconnu')) +
+        (l[3] ? ' · ' + lienExterne(l[3], 'fiche', 'Notice des AD') : '') + '</span>';
     });
     return t + '</span>';
   }
