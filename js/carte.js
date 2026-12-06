@@ -88,6 +88,20 @@
       '<button type="button" class="btn-icone" data-z="0" title="Vue d\'ensemble">⟲</button></div></div>';
 
     var svg = conteneur.querySelector('.carte-france');
+    zoomable(conteneur, svg, vb0, {
+      vue: opts.vue, memoriseVue: opts.memoriseVue,
+      apres: function (k) { placeEtiquettes(svg, k); }
+    });
+    conteneur.addEventListener('click', function (e) {
+      var p = e.target.closest('path.dep');
+      if (p && p.dataset.centre) opts.clic(p.dataset.centre);
+    });
+  }
+
+  /* Zoom (molette, double-clic, boutons [data-z]) et déplacement une fois zoomé, sur un svg dont la
+     viewBox d'origine est vb0. opts : { vue, memoriseVue(vb|null), apres(échelle en pixels par unité) }.
+     Partagé par la carte des départements (Archives) et la carte des communes (Communes). */
+  function zoomable(conteneur, svg, vb0, opts) {
     var vb = (opts.vue && opts.vue.slice()) || vb0.slice();
 
     function echelle() {
@@ -98,7 +112,7 @@
     function applique() {
       svg.setAttribute('viewBox', vb.map(function (v) { return v.toFixed(2); }).join(' '));
       svg.classList.toggle('zoomee', zoome() > 1.01);
-      placeEtiquettes(svg, echelle());
+      if (opts.apres) opts.apres(echelle());
       if (opts.memoriseVue) opts.memoriseVue(zoome() > 1.01 ? vb.slice() : null);
     }
     function borne() {
@@ -161,14 +175,13 @@
 
     conteneur.addEventListener('click', function (e) {
       var z = e.target.closest('[data-z]');
-      if (z) { if (+z.dataset.z === 0) { vb = vb0.slice(); applique(); } else zoomeVers(+z.dataset.z); return; }
-      var p = e.target.closest('path.dep');
-      if (p && p.dataset.centre) opts.clic(p.dataset.centre);
+      if (z) { if (+z.dataset.z === 0) { vb = vb0.slice(); applique(); } else zoomeVers(+z.dataset.z); }
     });
 
     if (root.ResizeObserver) new ResizeObserver(applique).observe(svg);
     applique();
+    return { applique: applique };
   }
 
-  root.GA_CARTE_UI = { dessine: dessine };
+  root.GA_CARTE_UI = { dessine: dessine, zoomable: zoomable, lignesNom: lignesNom, largeurTexte: largeurTexte };
 })(window);

@@ -283,6 +283,38 @@ const jusque = (f) => (/^\d/.test(f) ? 'jusqu\'au ' + f : /^an /.test(f) ? 'jusq
 const depuis = (d) => (/^\d/.test(d) ? 'à partir du ' + d : /^an /.test(d) ? 'à partir de l\'' + d : 'à partir de ' + d);
 const enClair = (p) => p.map(([n, d, f]) => [n, d && f ? d + '-' + f : d ? depuis(d) : jusque(f)]);
 
+const MOIS_REP = ['vendémiaire', 'brumaire', 'frimaire', 'nivôse', 'pluviôse', 'ventôse', 'germinal', 'floréal', 'prairial', 'messidor', 'thermidor', 'fructidor'];
+const MOIS_GREG = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const ROMAIN = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10, XI: 11, XII: 12, XIII: 13, XIV: 14 };
+function cleDate(t) { // date révolutionnaire ou grégorienne → nombre (pour trier les périodes)
+  if (!t) return null;
+  let m = t.match(/(?:(\d+)(?:er)? )?(?:([a-zéû]+) )?an ([IVX]+)/);
+  if (m) {
+    const mois = m[2] ? MOIS_REP.indexOf(m[2]) : 0;
+    return 1791 + ROMAIN[m[3]] + (8.7 + Math.max(mois, 0) + (m[1] ? (+m[1] - 1) / 30 : 0)) / 12;
+  }
+  m = t.match(/(?:(\d+)(?:er)? )?(?:([a-zéû]+) )?(\d{4})/);
+  if (m) return +m[3] + ((m[2] ? MOIS_GREG.indexOf(m[2]) : 0) + (m[1] ? (+m[1] - 1) / 31 : 0)) / 12;
+  return null;
+}
+// Frise pour la carte du Vaucluse (onglet Communes) : par commune, [nom, début, fin] avec des dates numériques.
+// Deux périodes qui se touchent sans date connue (« Vaucluse » puis « Avignon ») sont réunies en « Vaucluse / Avignon ».
+const FRISE84 = { canton: {}, district: {}, libelles: {} };
+function frise84(mode, c, periodes) {
+  const p = [];
+  periodes.slice().sort((a, b) => (a[1] ? cleDate(a[1]) : cleDate(a[2]) - 0.001) - (b[1] ? cleDate(b[1]) : cleDate(b[2]) - 0.001)).forEach(([n, d, f]) => {
+    const prec = p[p.length - 1];
+    if (prec && prec.f == null && d == null) { prec.n += ' / ' + n; prec.f = f; return; }
+    p.push({ n, d, f });
+  });
+  p.forEach((x, i) => { // bornes inconnues : début 1790, fin à la période suivante ou à l'an IV
+    if (x.d == null) x.d = i ? p[i - 1].f : '1790';
+    if (x.f == null) x.f = p[i + 1] ? p[i + 1].d : 'an IV';
+    FRISE84.libelles[cleDate(x.d).toFixed(4)] = x.d;
+  });
+  FRISE84[mode][c] = p.map((x) => [x.n, +cleDate(x.d).toFixed(4), +cleDate(x.f).toFixed(4)]);
+}
+
 // ---- Vaucluse : districts de 1790 à l'an IV (pages « Composition des districts » fournies par Kévin) ----
 // Une seule rubrique « District » : visible = les districts successifs ; au survol = leurs périodes, les départements
 // et les précisions propres à la commune. Une partie des communes est aujourd'hui dans la Drôme.
@@ -339,23 +371,10 @@ Object.values(districts84).forEach((d) => {
   const deps = d.deps.filter((x, i) => d.deps.findIndex((y) => y.split(' (')[0] === x.split(' (')[0]) === i); // un département une fois
   const l = ligneBureaux('District', enClair(fusionPeriodes(d.periodes)), ['Département : ' + deps.join(', ')].concat([...new Set(d.notes)]));
   ajoute(d.dep, d.c, l);
+  frise84('district', d.c, d.periodes);
 });
 // ---- Vaucluse : cantons de 1790 à l'an X (annexes III et IV) et municipalités de canton (6 L, an IV-an VIII) ----
 // Visible = les chefs-lieux successifs ; au survol = leurs périodes (réunis au canton d'avant 2015 par l'affichage).
-const MOIS_REP = ['vendémiaire', 'brumaire', 'frimaire', 'nivôse', 'pluviôse', 'ventôse', 'germinal', 'floréal', 'prairial', 'messidor', 'thermidor', 'fructidor'];
-const MOIS_GREG = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
-const ROMAIN = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10, XI: 11, XII: 12, XIII: 13, XIV: 14 };
-function cleDate(t) { // date révolutionnaire ou grégorienne → nombre (pour trier les périodes)
-  if (!t) return null;
-  let m = t.match(/(?:(\d+)(?:er)? )?(?:([a-zéû]+) )?an ([IVX]+)/);
-  if (m) {
-    const mois = m[2] ? MOIS_REP.indexOf(m[2]) : 0;
-    return 1791 + ROMAIN[m[3]] + (8.7 + Math.max(mois, 0) + (m[1] ? (+m[1] - 1) / 30 : 0)) / 12;
-  }
-  m = t.match(/(?:(\d+)(?:er)? )?(?:([a-zéû]+) )?(\d{4})/);
-  if (m) return +m[3] + ((m[2] ? MOIS_GREG.indexOf(m[2]) : 0) + (m[1] ? (+m[1] - 1) / 31 : 0)) / 12;
-  return null;
-}
 const cantonsRev = {}; // clé « dep|code » → { periodes: [[chef-lieu, début, fin]], notes }
 lignesSource('ad84-cantons-1790-an10.txt').forEach(([chef, debut, fin, liste, rem]) => {
   liste.split(' ; ').forEach((brut) => {
@@ -376,6 +395,7 @@ Object.values(cantonsRev).forEach((o) => {
   o.periodes.sort((a, b) => cleDate(a[1]) - cleDate(b[1]) || cleDate(a[2]) - cleDate(b[2]));
   // rubrique « Canton » : l'affichage la réunit au canton d'avant 2015 (une seule ligne Canton par commune)
   ajoute(o.dep, o.c, ligneBureaux('Canton', enClair(fusionPeriodes(o.periodes)), [...new Set(o.notes)]));
+  frise84('canton', o.c, o.periodes);
 });
 
 // ---- Vaucluse : toponymes révolutionnaires (an II) ----
@@ -456,6 +476,7 @@ Object.values(ad).forEach(({ c: parCommune }) => Object.entries(parCommune).forE
   parCommune[k] = sortie.map((l) => l.slice(0, l[3] ? 4 : 3));
 }));
 
+ad['84'].frise = FRISE84;
 ad['84'].source = 'AD de Vaucluse : tableau des communes (bureaux de l\'enregistrement), carte des bureaux des hypothèques, état des fonds 6 L (municipalités de canton)';
 console.log('Bureaux AD : ' + Object.keys(ad).map((d) => d + ' → ' + Object.keys(ad[d].c).length + ' communes').join(', ') +
   ' ; 29 : ' + sansObjet29 + ' paroisses supprimées ignorées' + (introuvables.length ? '\n  introuvables : ' + introuvables.join(', ') : ''));

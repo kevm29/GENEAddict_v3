@@ -475,6 +475,28 @@ details summary { cursor: pointer; color: var(--discret); }
 .barre-communes { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 12px 14px; margin-bottom: 10px; }
 .barre-communes input[type=search] { flex: 1 1 320px; font-size: 1rem; padding: 8px 10px; }
 .barre-communes select { flex: 0 0 auto; padding: 7px; }
+/* carte des communes (cantons / districts à une date) */
+.btn-carte-communes { display: inline-flex; align-items: center; padding: 5px 7px; border: 1px solid transparent; }
+.btn-carte-communes.actif { color: var(--texte); border-color: var(--bord); background: rgba(255, 255, 255, .08); }
+.btn-carte-communes[hidden] { display: none; }
+.panneau-carte-communes { padding: 12px 14px; }
+.carte-communes-outils { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.carte-communes-outils .choix-mode { display: inline-flex; gap: 12px; margin-right: 8px; }
+.carte-communes-outils .choix-mode label { display: inline-flex; gap: 5px; align-items: center; cursor: pointer; }
+.carte-communes-outils .barrette { flex: 1 1 260px; accent-color: var(--bleu); }
+.date-carte { min-width: 13em; font-size: 1.05rem; }
+.zone-carte-communes { height: 66vh; min-height: 380px; background: var(--fond-profond); border-radius: 8px; }
+.carte-communes .commune { fill: #1b6378; stroke: rgba(8, 30, 40, .75); stroke-width: .6; vector-effect: non-scaling-stroke; cursor: pointer; }
+.carte-communes .commune.sans { fill: #2a4652; }
+.carte-communes .commune:hover { fill: var(--bleu) !important; }
+.carte-communes .lisere.choisi { stroke-width: 3; }
+.carte-communes .etiquettes { pointer-events: none; }
+.carte-communes text { text-anchor: middle; fill: #fffefb; paint-order: stroke; stroke: rgba(8, 35, 46, .85); stroke-linejoin: round; font-family: var(--police); }
+.carte-communes .etiq-unite { font-weight: 700; stroke-width: .45px; }
+.carte-communes .etiq-commune { opacity: .85; stroke-width: .3px; }
+.carte-communes .pt-chef { fill: #fffefb; stroke: rgba(8, 35, 46, .85); stroke-width: .6; vector-effect: non-scaling-stroke; }
+.legende-communes .leg-sans { background: #2a4652; }
+.legende-communes .credit { margin-left: auto; font-size: .76rem; }
 .case-am { display: flex; gap: 6px; align-items: center; white-space: nowrap; font-size: .9rem; }
 .compte-communes { margin: 4px 2px 8px; font-size: .82rem; }
 .table-communes td { vertical-align: top; }

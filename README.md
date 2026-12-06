@@ -144,6 +144,15 @@ celui qui servait aux bureaux d'enregistrement), dans le même bloc que les bure
   (`ad84-toponymes-revolutionnaires.txt`) ; la **création de la commune**, sa **suppression momentanée** et les
   **localités réunies** (paroisses, fiefs, communes éphémères ; `ad84-communes-creations-reunions.txt`).
 
+**Carte du Vaucluse** : avec le département 84 choisi, l'icône de carte (après « communes disparues ») ouvre la carte
+des communes, au même style et avec le même zoom que la carte de l'onglet Archives. On choisit **Cantons** ou **Districts**
+et une date sur la barrette (1790, 1791, an II, an III, an IV, an VI…, et « avant 2015 » pour les cantons) : chaque commune
+prend la couleur de son canton ou district à cette date (deux voisins n'ont jamais la même), le chef-lieu est nommé,
+le survol donne la période ; les communes sans canton ou district relevé à cette date (Comtat et Avignon avant 1791,
+communes créées plus tard) restent grises. Un clic sur une commune l'affiche dans le tableau. Contours : IGN Admin Express
+(Licence ouverte), via france-geojson, avec les 11 communes de la Drôme passées par les districts et cantons du Vaucluse
+(`outils/carte-communes.py` → `data/carte-84.js`) ; les périodes viennent de la « frise » produite par `outils/communes.js`.
+
 Présentation commune : les bureaux s'affichent dans l'ordre, séparés par « / » ; au survol, les dates de chaque
 bureau, son historique et les remarques des AD propres à la commune (relues : sans les renvois à l'aide en ligne ou à la
 salle de lecture des AD). Pour les municipalités de canton : le canton, avec au survol les cotes, le lieu de conservation

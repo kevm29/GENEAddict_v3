@@ -13,7 +13,7 @@
       .replace(/\bste\b/g, 'sainte').replace(/\bst\b/g, 'saint').replace(/\s+/g, ' ').trim();
   }
 
-  var VERSION_DONNEES = '2026-12-06l';
+  var VERSION_DONNEES = '2026-12-06m';
 
   /* Ancien format (data/communes.js d'avant le 05/12/2026 : Côtes-d'Armor seulement, champ ad22). */
   function adDepuisAncien(a) {
@@ -165,16 +165,43 @@
       '<div class="carte barre-communes"><input type="search" name="q" placeholder="Nom de commune ou code postal…" autocomplete="off" value="' + esc(route.params.q || '') + '">' +
       '<select name="dep"><option value="">Tous les départements</option></select>' +
       '<label class="case-am"><input type="checkbox" name="am"' + (route.params.am ? ' checked' : '') + '> avec archives communales</label>' +
-      '<label class="case-am" title="Communes fusionnées, absorbées ou renommées depuis 1943 (INSEE)"><input type="checkbox" name="anc"' + (route.params.anc === '0' ? '' : ' checked') + '> communes disparues</label></div>' +
+      '<label class="case-am" title="Communes fusionnées, absorbées ou renommées depuis 1943 (INSEE)"><input type="checkbox" name="anc"' + (route.params.anc === '0' ? '' : ' checked') + '> communes disparues</label>' +
+      '<button type="button" class="btn-icone btn-carte-communes" hidden title="Carte des cantons et des districts à une date choisie">' + root.GA_CARTE_COMMUNES_UI.ICONE + '</button></div>' +
+      '<div class="carte panneau-carte-communes" hidden></div>' +
       '<div class="resultats-communes"><div class="carte vide">Chargement de la liste des communes…</div></div>';
     var champ = U.$('[name=q]', racine), sel = U.$('[name=dep]', racine), caseAM = U.$('[name=am]', racine), caseAnc = U.$('[name=anc]', racine);
     var tri = { col: route.params.tri || '', sens: route.params.sens === 'desc' ? 'desc' : 'asc' };
     var zone = U.$('.resultats-communes', racine);
+    var btnCarte = U.$('.btn-carte-communes', racine), panneau = U.$('.panneau-carte-communes', racine);
+    var CC = root.GA_CARTE_COMMUNES_UI;
+    var carte = { ouverte: route.params.carte === '1', dep: '', mode: route.params.mode || '', date: route.params.date || '' };
+
+    /* Carte du département (cantons / districts à une date) : bouton après « communes disparues ». */
+    function majCarte() {
+      var dep = sel.value, dispo = CC.disponible(donnees, dep);
+      btnCarte.hidden = !dispo;
+      var ouvrir = dispo && carte.ouverte;
+      btnCarte.classList.toggle('actif', ouvrir);
+      btnCarte.setAttribute('aria-pressed', ouvrir ? 'true' : 'false');
+      if (!ouvrir) { panneau.hidden = true; panneau.innerHTML = ''; carte.dep = ''; return; }
+      panneau.hidden = false;
+      if (carte.dep === dep) return;
+      carte.dep = dep;
+      CC.ouvre(panneau, { dep: dep, donnees: donnees, mode: carte.mode, date: carte.date, choisi: champ.value,
+        clic: function (nom) { champ.value = nom; dessine(); },
+        memorise: function (m) { carte.mode = m.mode; carte.date = m.date; params(); } });
+    }
+
+    function params() {
+      var ouverte = carte.ouverte && CC.disponible(donnees, sel.value);
+      U.remplaceParams({ q: champ.value, dep: sel.value, am: caseAM.checked ? '1' : '', anc: caseAnc.checked ? '' : '0',
+        tri: tri.col, sens: tri.col && tri.sens === 'desc' ? 'desc' : '',
+        carte: ouverte ? '1' : '', mode: ouverte && carte.mode !== 'canton' ? carte.mode : '', date: ouverte ? carte.date : '' });
+    }
 
     function dessine() {
       var q = champ.value, dep = sel.value;
-      U.remplaceParams({ q: q, dep: dep, am: caseAM.checked ? '1' : '', anc: caseAnc.checked ? '' : '0',
-        tri: tri.col, sens: tri.col && tri.sens === 'desc' ? 'desc' : '' });
+      params();
       var res = cherche(q, dep, !caseAnc.checked);
       if (caseAM.checked) res = res.filter(function (c) { return servicesAM(c).length; });
       if (COLONNES[tri.col]) {
@@ -205,7 +232,9 @@
         return '<option value="' + esc(k) + '"' + (route.params.dep === k ? ' selected' : '') + '>' + esc(k + ' — ' + donnees.deps[k]) + '</option>';
       }).join('');
       champ.addEventListener('input', U.debounce(dessine, 150));
-      sel.addEventListener('change', dessine);
+      sel.addEventListener('change', function () { majCarte(); dessine(); });
+      btnCarte.addEventListener('click', function () { carte.ouverte = !carte.ouverte; majCarte(); params(); });
+      majCarte();
       caseAM.addEventListener('change', dessine);
       caseAnc.addEventListener('change', dessine);
       dessine();

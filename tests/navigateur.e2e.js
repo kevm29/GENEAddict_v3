@@ -353,6 +353,27 @@ fs.mkdirSync(OUT, { recursive: true });
   await page.fill('[name=q]', 'Aubignan'); await page.waitForTimeout(400);
   ok(/Hypothèques \(20-23 Q\) : Carpentras \/ Orange\n/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)),
     'Communes : hypothèques du Vaucluse avant / après 1927');
+  // carte du Vaucluse : cantons / districts à une date
+  ok(await page.$eval('.btn-carte-communes', (b) => b.hidden), 'Communes : pas de bouton carte sans département qui en a une');
+  await page.fill('[name=q]', ''); await page.selectOption('[name=dep]', '84'); await page.waitForTimeout(300);
+  await page.click('.btn-carte-communes'); await page.waitForSelector('.carte-communes .commune');
+  ok((await page.$$('.carte-communes .commune')).length > 150 && /^an III/.test(await page.$eval('.date-carte', (e) => e.textContent)) &&
+    /cantons/.test(await page.$eval('.legende-communes', (e) => e.textContent)), 'Communes : carte du Vaucluse, cantons en l\'an III');
+  await page.evaluate(() => { const r = document.querySelector('.barrette'); r.value = 0; r.dispatchEvent(new Event('input')); });
+  const leg1790 = await page.$eval('.legende-communes', (e) => e.textContent);
+  ok(/^1790/.test(await page.$eval('.date-carte', (e) => e.textContent)) && /communes sans canton/.test(leg1790), 'Communes : barrette, Comtat sans canton en 1790');
+  await page.click('input[value=district]'); await page.waitForTimeout(200);
+  ok(/districts/.test(await page.$eval('.legende-communes', (e) => e.textContent)) && /mode=district/.test(page.url()), 'Communes : carte des districts, mémorisée dans l\'adresse');
+  await page.click('input[value=canton]');
+  await page.evaluate(() => { const r = document.querySelector('.barrette'); r.value = r.max; r.dispatchEvent(new Event('input')); });
+  ok(/avant 2015/.test(await page.$eval('.date-carte', (e) => e.textContent)), 'Communes : dernier cran, cantons d\'avant 2015');
+  const sarrCode = await page.evaluate(() => window.GA_CARTE_COMMUNES['84'].communes.find((c) => c.nom === 'Sarrians').code);
+  await page.dispatchEvent('.carte-communes .commune[data-code="' + sarrCode + '"]', 'click'); await page.waitForTimeout(300);
+  ok(await page.inputValue('[name=q]') === 'Sarrians' && /Sarrians/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)) &&
+    await page.$('.carte-communes .lisere.choisi'), 'Communes : clic sur la carte → commune dans le tableau');
+  await page.selectOption('[name=dep]', '29'); await page.waitForTimeout(300);
+  ok(await page.$eval('.panneau-carte-communes', (e) => e.hidden), 'Communes : carte masquée pour un autre département');
+  await page.selectOption('[name=dep]', ''); await page.waitForTimeout(200);
   await page.fill('[name=q]', 'Bothoa'); await page.waitForTimeout(400);
   ok(/Saint-Nicolas-du-Pélem/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)), 'Communes : commune disparue avant 1943 citée par les AD 22');
   await page.fill('[name=q]', 'Lambézellec'); await page.waitForTimeout(400);

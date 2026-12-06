@@ -1,0 +1,211 @@
+/* GENEAddict — carte des communes d'un département (onglet Communes), pour l'instant le Vaucluse.
+ *
+ * Les communes sont colorées par canton ou par district à la date choisie sur la barrette : on voit la carte
+ * telle qu'elle était, par exemple, en l'an III. Dernier cran (cantons) : les cantons d'avant la réforme de 2015.
+ * Contours : data/carte-84.js (outils/carte-communes.py) ; périodes : frise de data/communes.js (outils/communes.js).
+ * Même style, même zoom et même déplacement que la carte des départements de l'onglet Archives (GA_CARTE_UI.zoomable). */
+(function (root) {
+  'use strict';
+
+  var esc = function (s) { return root.GA_UI.esc(s); };
+  var VERSION_CARTE = '2026-12-06a';
+  var CHARGEES = {};
+  var AVANT_2015 = 9999;
+  // couleurs franches mais assez sombres pour le texte clair, deux unités voisines n'ont jamais la même
+  var PALETTE = ['#2f8f9d', '#b0673a', '#5f8f35', '#7f5aa3', '#b08a2e', '#3d68a8', '#a24b66', '#348f62', '#8a7a3a', '#5689c0'];
+  var MODES = { canton: 'Cantons', district: 'Districts' };
+
+  function chargeContours(dep) {
+    if (root.GA_CARTE_COMMUNES && root.GA_CARTE_COMMUNES[dep]) return Promise.resolve(root.GA_CARTE_COMMUNES[dep]);
+    if (CHARGEES[dep]) return CHARGEES[dep];
+    CHARGEES[dep] = new Promise(function (ok, ko) {
+      var s = document.createElement('script');
+      s.src = 'data/carte-' + dep + '.js?v=' + VERSION_CARTE;
+      s.onload = function () { ok(root.GA_CARTE_COMMUNES[dep]); };
+      s.onerror = function () { CHARGEES[dep] = null; ko(new Error('data/carte-' + dep + '.js introuvable')); };
+      document.head.appendChild(s);
+    });
+    return CHARGEES[dep];
+  }
+
+  function cle(v) { return (+v).toFixed(4); }
+  function norm(s) { return root.GA_COMMUNES_OUTILS.normalise(s); }
+
+  /* Crans de la barrette : toutes les dates de début relevées (+ « avant 2015 » pour les cantons). */
+  function crans(frise, mode) {
+    var vus = {};
+    Object.keys(frise[mode]).forEach(function (c) { frise[mode][c].forEach(function (p) { vus[cle(p[1])] = +p[1]; }); });
+    var l = Object.keys(vus).map(function (k) { return vus[k]; }).sort(function (a, b) { return a - b; })
+      .map(function (v) { return { v: v, lib: frise.libelles[cle(v)] || String(Math.floor(v)) }; });
+    if (mode === 'canton') l.push({ v: AVANT_2015, lib: 'avant 2015' });
+    return l;
+  }
+
+  function annee(v) { return v === AVANT_2015 ? '' : /^\d{4}$/.test(String(v)) ? '' : ' (≈ ' + Math.floor(v) + ')'; }
+
+  /* Unité (canton ou district) de chaque commune à la date v : { nom, debut, fin } ou null. */
+  function uniteDe(frise, mode, code, v, donnees) {
+    if (v === AVANT_2015) {
+      var c = donnees.parCode[code];
+      if (!c || !c.ct.length) return null; // commune partagée entre plusieurs cantons : une unité à elle seule
+      return { nom: c.ct.length > 1 ? c.nom + ' (' + c.ct.length + ' cantons)' : c.ct[0], liste: c.ct.join(' / '), avant2015: true };
+    }
+    var p = (frise[mode][code] || []).filter(function (x) { return x[1] <= v && v < x[2]; })[0];
+    return p ? { nom: p[0], debut: frise.libelles[cle(p[1])] || '', fin: frise.libelles[cle(p[2])] || finLib(p[2]) } : null;
+  }
+  function finLib(v) { // fins qui ne sont le début d'aucune période (an X…)
+    var an = Math.round(v - 1791 - 8.7 / 12), R = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+    return Math.abs(v - (1791 + an + 8.7 / 12)) < 0.01 && R[an] ? 'an ' + R[an] : String(Math.floor(v));
+  }
+
+  /* Coloration : les unités les plus grandes d'abord, chacune prend sa couleur « préférée » (selon son nom)
+     sauf si une voisine l'a déjà. */
+  function colore(unites, voisins) {
+    var couleur = {};
+    Object.keys(unites).sort(function (a, b) { return unites[b].length - unites[a].length || a.localeCompare(b, 'fr'); }).forEach(function (u) {
+      var pris = {};
+      Object.keys(voisins[u] || {}).forEach(function (w) { if (couleur[w] != null) pris[couleur[w]] = 1; });
+      var h = 0;
+      for (var i = 0; i < u.length; i++) h = (h * 31 + u.charCodeAt(i)) % 9973;
+      for (var k = 0; k < PALETTE.length; k++) { var j = (h + k) % PALETTE.length; if (!pris[j]) { couleur[u] = j; break; } }
+      if (couleur[u] == null) couleur[u] = h % PALETTE.length;
+    });
+    return couleur;
+  }
+
+  var ICONE = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="currentColor" stroke-width="1.8"/></svg>';
+
+  /* conteneur : élément HTML ; opts : { dep, donnees, mode, date (libellé), choisi (nom), clic(nom), memorise({mode, date}) } */
+  function ouvre(conteneur, opts) {
+    var donnees = opts.donnees, frise = donnees.ad[opts.dep].frise;
+    conteneur.innerHTML = '<div class="vide discret">Chargement de la carte…</div>';
+    chargeContours(opts.dep).then(function (carte) {
+      var etat = { mode: MODES[opts.mode] ? opts.mode : 'canton', choisi: opts.choisi || '' };
+      var liste = crans(frise, etat.mode);
+      var i0 = liste.findIndex(function (c) { return c.lib === opts.date; });
+      etat.i = i0 >= 0 ? i0 : Math.max(0, liste.findIndex(function (c) { return c.lib === 'an III'; }));
+      var parCode = {}, parNom = {};
+      carte.communes.forEach(function (c) { parCode[c.code] = c; parNom[norm(c.nom)] = c; });
+
+      conteneur.innerHTML =
+        '<div class="carte-communes-outils">' +
+        '<span class="choix-mode">' + Object.keys(MODES).map(function (m) {
+          return '<label><input type="radio" name="mode-carte" value="' + m + '"' + (m === etat.mode ? ' checked' : '') + '> ' + MODES[m] + '</label>';
+        }).join('') + '</span>' +
+        '<button type="button" class="btn-icone" data-pas="-1" title="Date précédente">◀</button>' +
+        '<input type="range" class="barrette" min="0" step="1" aria-label="Date">' +
+        '<button type="button" class="btn-icone" data-pas="1" title="Date suivante">▶</button>' +
+        '<strong class="date-carte"></strong></div>' +
+        '<div class="zone-carte zone-carte-communes"><div class="carte-boite">' +
+        '<svg class="carte-france carte-communes" viewBox="' + carte.viewBox + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Carte des communes">' +
+        '<g class="fonds"></g><g class="liseres"></g><g class="etiquettes"></g></svg>' +
+        '<div class="zoom"><button type="button" class="btn-icone" data-z="1.6" title="Zoomer">+</button>' +
+        '<button type="button" class="btn-icone" data-z="0.625" title="Dézoomer">−</button>' +
+        '<button type="button" class="btn-icone" data-z="0" title="Vue d\'ensemble">⟲</button></div></div></div>' +
+        '<p class="legende legende-communes"></p>';
+
+      var svg = conteneur.querySelector('svg'), fonds = svg.querySelector('.fonds'), etiqs = svg.querySelector('.etiquettes');
+      var liseres = svg.querySelector('.liseres'), barre = conteneur.querySelector('.barrette');
+      var dateEl = conteneur.querySelector('.date-carte'), legende = conteneur.querySelector('.legende-communes');
+      var echelle = 1;
+
+      fonds.innerHTML = carte.communes.map(function (c) {
+        return '<path class="commune" data-code="' + c.code + '" d="' + c.path + '"><title></title></path>';
+      }).join('');
+
+      function place() { // étiquettes : chefs-lieux toujours, noms de communes quand ils tiennent
+        var fsU = 11 / echelle, fsC = 8 / echelle;
+        Array.prototype.forEach.call(etiqs.querySelectorAll('text'), function (t) {
+          var x = +t.dataset.x, y = +t.dataset.y;
+          if (t.classList.contains('etiq-unite')) {
+            t.setAttribute('font-size', fsU.toFixed(2)); t.setAttribute('x', x); t.setAttribute('y', (y - fsU * 0.45).toFixed(2));
+          } else {
+            var tient = root.GA_CARTE_UI.largeurTexte(t.textContent, fsC) <= 2.3 * +t.dataset.r && fsC * 1.2 <= 2 * +t.dataset.r;
+            t.style.display = tient ? '' : 'none';
+            t.setAttribute('font-size', fsC.toFixed(2)); t.setAttribute('x', x); t.setAttribute('y', (y + fsC * 0.35).toFixed(2));
+          }
+        });
+        Array.prototype.forEach.call(etiqs.querySelectorAll('circle'), function (c) { c.setAttribute('r', (2.2 / echelle).toFixed(2)); });
+      }
+
+      function dessine() {
+        var cran = liste[etat.i], v = cran.v;
+        barre.max = liste.length - 1; barre.value = etat.i;
+        dateEl.textContent = cran.lib + annee(v);
+        var unites = {}, de = {};
+        carte.communes.forEach(function (c) {
+          var u = uniteDe(frise, etat.mode, c.code, v, donnees);
+          de[c.code] = u;
+          if (u) (unites[u.nom] = unites[u.nom] || []).push(c);
+        });
+        var voisins = {};
+        carte.communes.forEach(function (c) {
+          var u = de[c.code];
+          if (u) c.v.forEach(function (w) { var x = de[w]; if (x && x.nom !== u.nom) (voisins[u.nom] = voisins[u.nom] || {})[x.nom] = 1; });
+        });
+        var couleur = colore(unites, voisins), quoi = etat.mode === 'canton' ? 'canton' : 'district';
+        Array.prototype.forEach.call(fonds.children, function (p) {
+          var c = parCode[p.dataset.code], u = de[c.code];
+          p.style.fill = u ? PALETTE[couleur[u.nom]] : '';
+          p.classList.toggle('sans', !u);
+          p.querySelector('title').textContent = c.nom + ' — ' + (u
+            ? (u.avant2015 ? 'canton d’avant la réforme de 2015 : ' + u.liste
+              : quoi + ' ' + (/^[AEIOUYÉÈ]/i.test(u.nom) ? 'd’' : 'de ') + u.nom + (u.debut || u.fin ? ' (' + (u.debut || '?') + ' – ' + (u.fin || '?') + ')' : ''))
+            : 'pas de ' + quoi + ' relevé à cette date');
+        });
+        // étiquettes : nom de l'unité au chef-lieu (ou à la plus grande commune de l'unité), noms des communes
+        var t = '';
+        Object.keys(unites).forEach(function (u) {
+          var morceaux = u.split(' / '), chef = null;
+          for (var k = morceaux.length - 1; k >= 0 && !chef; k--) {
+            var m = parNom[norm(morceaux[k].replace(/-(\d+|Nord|Sud|Est|Ouest|Centre)$/, ''))];
+            if (m && unites[u].indexOf(m) >= 0) chef = m;
+          }
+          var ici = chef || unites[u].slice().sort(function (a, b) { return b.r - a.r; })[0];
+          if (chef) t += '<circle class="pt-chef" cx="' + chef.lx + '" cy="' + chef.ly + '"/>';
+          t += '<text class="etiq-unite" data-x="' + ici.lx + '" data-y="' + ici.ly + '">' + esc(u) + '</text>';
+          unites[u].forEach(function (c) { if (c !== ici) t += '<text class="etiq-commune" data-x="' + c.lx + '" data-y="' + c.ly + '" data-r="' + c.r + '">' + esc(c.nom) + '</text>'; });
+        });
+        carte.communes.forEach(function (c) { if (!de[c.code]) t += '<text class="etiq-commune" data-x="' + c.lx + '" data-y="' + c.ly + '" data-r="' + c.r + '">' + esc(c.nom) + '</text>'; });
+        etiqs.innerHTML = t;
+        var ch = etat.choisi && parNom[norm(etat.choisi)];
+        liseres.innerHTML = ch ? '<path class="lisere choisi" d="' + ch.path + '"/>' : '';
+        place();
+        var n = Object.keys(unites).length, sans = carte.communes.filter(function (c) { return !de[c.code]; }).length;
+        legende.innerHTML = '<span>' + n + ' ' + quoi + (n > 1 ? 's' : '') + '</span>' +
+          (sans ? '<span><i class="leg leg-sans"></i>' + sans + ' commune' + (sans > 1 ? 's' : '') + ' sans ' + quoi + ' relevé à cette date</span>' : '') +
+          '<span>Cliquez une commune pour l’afficher dans le tableau</span>' +
+          '<span class="credit">Contours : IGN Admin Express (Licence ouverte) · ' + (etat.mode === 'canton'
+            ? 'cantons : AD de Vaucluse (1790-an X), INSEE (avant 2015)' : 'districts : AD de Vaucluse (1790-an IV)') + '</span>';
+        if (opts.memorise) opts.memorise({ mode: etat.mode, date: cran.lib });
+      }
+
+      barre.addEventListener('input', function () { etat.i = +barre.value; dessine(); });
+      conteneur.addEventListener('change', function (e) {
+        if (e.target.name !== 'mode-carte') return;
+        var v = liste[etat.i].v; // même date, sinon la dernière date relevée avant
+        etat.mode = e.target.value; liste = crans(frise, etat.mode);
+        var j = 0;
+        liste.forEach(function (c, k) { if (c.v <= v) j = k; });
+        etat.i = j; dessine();
+      });
+      conteneur.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-pas]');
+        if (b) { etat.i = Math.min(liste.length - 1, Math.max(0, etat.i + +b.dataset.pas)); dessine(); return; }
+        var p = e.target.closest('path.commune');
+        if (p) { etat.choisi = parCode[p.dataset.code].nom; dessine(); if (opts.clic) opts.clic(etat.choisi); }
+      });
+      root.GA_CARTE_UI.zoomable(conteneur.querySelector('.zone-carte'), svg, carte.viewBox.split(' ').map(Number), {
+        apres: function (k) { echelle = k; place(); }
+      });
+      dessine();
+    }, function (e) {
+      conteneur.innerHTML = '<div class="vide">Impossible de charger la carte (' + esc(e.message) + ').</div>';
+    });
+  }
+
+  /* La carte existe pour ce département (contours et frise) ? */
+  function disponible(donnees, dep) { return !!(dep && donnees.ad[dep] && donnees.ad[dep].frise); }
+
+  root.GA_CARTE_COMMUNES_UI = { ouvre: ouvre, disponible: disponible, ICONE: ICONE };
+})(window);
