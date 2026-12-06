@@ -310,6 +310,12 @@ fs.mkdirSync(OUT, { recursive: true });
   const p20 = await page.$eval('.table-communes tbody tr', (r) => r.innerText);
   ok(/Canton : Paris 20e canton/.test(p20) && !/Paris 19e canton/.test(p20), 'Communes : Paris 20e arrondissement = 20e canton seulement');
   await page.selectOption('[name=dep]', '').catch(() => {});
+  await page.selectOption('[name=dep]', '29').catch(() => {});
+  await page.fill('[name=q]', 'Carhaix-Plouguer'); await page.waitForTimeout(400);
+  const carhaix = await page.$eval('.table-communes tbody tr', (r) => r.innerText);
+  ok((carhaix.match(/Enregistrement \(3 Q\)/g) || []).length === 1 && /Plouguer/.test(await page.$eval('.bureaux-ad .survol', (e) => e.title)),
+    'Communes : une seule ligne par rubrique (Carhaix + Plouguer fusionnés, Plouguer au survol)');
+  await page.selectOption('[name=dep]', '').catch(() => {});
   await page.fill('[name=q]', 'Concarneau'); await page.waitForTimeout(400);
   ok(await page.$('.table-communes tbody tr a[href*="archives.concarneau.fr"]') !== null, 'Communes : site des archives de Concarneau');
   await page.fill('[name=q]', 'Landerneau'); await page.waitForTimeout(400);

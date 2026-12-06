@@ -120,7 +120,7 @@ const nomAD = (s) => { // « Bouillie (La) » → « La Bouillie », « Bréhat 
 };
 const ALIAS = {
   22: { 'chams geraux': 'champs geraux', 'gommene': 'gomene', 'saint ygeaux': 'saint igeaux', 'loscoet sur meu': 'loscouet sur meu', 'pestivien': 'bulat pestivien' },
-  29: { 'plouegat guerrand': 'plouegat guerand', 'plourin ploudalmezeau': 'plourin' },
+  29: { 'plouegat guerrand': 'plouegat guerand', 'plourin': 'plourin les morlaix', 'plourin ploudalmezeau': 'plourin' },
   84: { 'vaucluse': 'fontaine de vaucluse', 'castellet': 'castellet en luberon', 'savoillans': 'savoillan' }
 };
 const codeDe = (dep, nom) => {
@@ -137,7 +137,9 @@ const codeDe = (dep, nom) => {
   }
 };
 const ad = {}, introuvables = [];
-const ajoute = (dep, c, ligne) => { const o = (ad[dep] = ad[dep] || { source: '', c: {} }).c; (o[c] = o[c] || []).push(ligne); };
+const ajoute = (dep, c, ligne, origine) => { // origine : nom de la localité dans le relevé des AD (sert à fusionner les doublons)
+  const o = (ad[dep] = ad[dep] || { source: '', c: {} }).c; (o[c] = o[c] || []).push(Object.assign(ligne, { origine }));
+};
 const compte = (dep, lib) => Object.values((ad[dep] || { c: {} }).c).filter((l) => l.some((x) => x[0] === lib)).length;
 // les cantons d'avant 2015 de chaque ligne (pour les relevés faits par canton)
 const cantonsDe = {};
@@ -213,7 +215,7 @@ lignesSource('ad22-3q-enregistrement.txt').forEach(([nom, arr, canton, bureaux, 
   });
   const l = ligneBureaux(E3, periodes, [...new Set(remarques)]);
   l[1] = l[1].replace(/\bbureau \?/g, '');
-  ajoute('22', c, l);
+  ajoute('22', c, l, nomAD(nom));
 });
 const hyp22 = {};
 lignesSource('ad22-4q-hypotheques.txt').forEach(([bureau, liste]) => {
@@ -240,7 +242,7 @@ lignesSource('ad29-3q-enregistrement.txt').forEach(([loc, avant, apres]) => {
   if ((/^Sans objet/i.test(apres) && /supprim/i.test(note)) || /autre dénomination de/.test(note)) { sansObjet29++; return; } // paroisse supprimée en 1790-1793
   const c = codeDe('29', nom);
   if (!c) { introuvables.push('29 3Q ' + loc); return; }
-  ajoute('29', c, ligneBureaux(E3, periodes29(avant).concat(periodes29(apres)), curation(note.split(/\. /))));
+  ajoute('29', c, ligneBureaux(E3, periodes29(avant).concat(periodes29(apres)), curation(note.split(/\. /))), nom);
 });
 const bureau29 = {};
 lignesSource('ad29-4q-hypotheques.txt').forEach(([bureau, liste]) => liste.split(' ; ').forEach((ct) => { bureau29[ct] = bureau; }));
@@ -267,7 +269,7 @@ lignesSource('ad84-4q-hypotheques.txt').forEach(([periode, bureau, liste]) => {
   if (liste === '*') { defaut84[periode] = bureau; return; }
   liste.split(', ').forEach((nom) => { const c = codeDe('84', nom); if (c) hyp84[periode][c] = bureau; else introuvables.push('84 hyp ' + nom); });
 });
-Object.values(cle['84']).filter((c) => !c.startsWith('n:')).forEach((c) => {
+[...new Set(Object.values(cle['84']))].filter((c) => !c.startsWith('n:')).forEach((c) => {
   const av = hyp84['avant 1927'][c] || defaut84['avant 1927'], ap = hyp84['après 1927'][c] || defaut84['après 1927'];
   ajoute('84', c, av === ap ? ligneBureaux('Hypothèques (20-23 Q)', [[av, '']], ['Même bureau avant et après 1927'])
     : ligneBureaux('Hypothèques (20-23 Q)', [[av, 'jusqu\'en 1927'], [ap, 'depuis 1927']]));
@@ -290,6 +292,48 @@ lignesSource('ad84-6l-municipalites-canton.txt').forEach(([canton, liste, cotes,
       'https://earchives.vaucluse.fr/archives/show/FRAD084_egf_de-' + id]);
   });
 });
+// ---- Fusion des doublons : une seule ligne par rubrique et par commune ----
+// (communes issues de plusieurs localités du relevé : Carhaix + Plouguer, Pleslin + Trigavou, Plonéour + Lanvern…)
+const nomDe = {};
+lignes.forEach((l) => { const t = l.split('|'); nomDe[t[0] || 'n:' + t[1]] = t[1]; });
+const memeNom = (a, b) => sansArticle(a || '') === sansArticle(b || '');
+Object.values(ad).forEach(({ c: parCommune }) => Object.entries(parCommune).forEach(([k, liste]) => {
+  const sortie = [];
+  liste.forEach((l) => {
+    const prec = sortie.find((x) => x[0] === l[0]);
+    if (!prec) { sortie.push(l); return; }
+    (prec.autres = prec.autres || []).push(l);
+  });
+  sortie.forEach((l, i) => {
+    if (!l.autres) return;
+    let toutes = [l].concat(l.autres).filter((x, j, a) => a.findIndex((y) => y[1] === x[1] && y[2] === x[2]) === j); // copies exactes
+    toutes = toutes.filter((x) => x[1] || toutes.every((y) => !y[1])); // ligne vide (« Voir Bulat-Pestivien »)
+    if (toutes.length === 1) { sortie[i] = toutes[0]; return; }
+    if (/^Municipalité de canton/.test(l[0])) { // commune passée d'un canton à l'autre (Lagarde-d'Apt, an VI)
+      toutes.sort((a, b) => /jusqu/.test(b[2]) - /jusqu/.test(a[2]));
+      sortie[i] = [l[0], toutes.map((x) => x[1]).join(' / '), toutes.map((x) => x[1] + ' — ' + x[2].replace(/\n/g, ' ; ')).join('\n'), toutes[0][3]];
+      return;
+    }
+    // la localité qui porte le nom de la commune actuelle d'abord, sinon la plus longue
+    const principale = toutes.find((x) => memeNom(x.origine, nomDe[k])) || toutes.slice().sort((a, b) => b[1].split(' / ').length - a[1].split(' / ').length)[0];
+    const ordre = [principale].concat(toutes.filter((x) => x !== principale));
+    const origines = ordre.map((x) => x.origine).filter(Boolean);
+    const lignesDe = (x) => (x[2] || '').split('\n').filter((y) => y && !origines.some((o) => !memeNom(o, x.origine) && new RegExp('^Voir( aussi)? ' + o.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$').test(y)));
+    const memesBureaux = ordre.every((x) => x[1] === principale[1]);
+    // lignes identiques pour toutes les localités : écrites une fois (seulement si les bureaux sont les mêmes,
+    // sinon on garderait des morceaux de chronologie) ; la localité principale sans titre quand les bureaux diffèrent
+    const communes = memesBureaux ? lignesDe(ordre[0]).filter((y) => ordre.every((x) => lignesDe(x).includes(y))) : lignesDe(principale);
+    const blocs = (memesBureaux ? ordre : ordre.slice(1)).map((x, j) => {
+      if (!memesBureaux) j = 1;
+      const propres = lignesDe(x).filter((y) => !communes.includes(y));
+      const tete = (x.origine || '?') + (j && x[1] !== principale[1] ? ' : ' + x[1] : '');
+      return propres.length || (j && x[1] !== principale[1]) ? tete + (propres.length ? '\n' + propres.map((y) => '   ' + y).join('\n') : '') : '';
+    }).filter(Boolean);
+    sortie[i] = [l[0], principale[1], communes.concat(blocs).join('\n'), principale[3]];
+  });
+  parCommune[k] = sortie.map((l) => l.slice(0, l[3] ? 4 : 3));
+}));
+
 ad['84'].source = 'AD de Vaucluse : tableau des communes (bureaux de l\'enregistrement), carte des bureaux des hypothèques, état des fonds 6 L (municipalités de canton)';
 console.log('Bureaux AD : ' + Object.keys(ad).map((d) => d + ' → ' + Object.keys(ad[d].c).length + ' communes').join(', ') +
   ' ; 29 : ' + sansObjet29 + ' paroisses supprimées ignorées' + (introuvables.length ? '\n  introuvables : ' + introuvables.join(', ') : ''));
