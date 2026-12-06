@@ -279,40 +279,9 @@ lignesSource('ad84-4q-hypotheques.txt').forEach(([periode, bureau, liste]) => {
   ajoute('84', c, av === ap ? ligneBureaux('Hypothèques (20-23 Q)', [[av, '']])
     : ligneBureaux('Hypothèques (20-23 Q)', [[av, 'jusqu\'en 1927'], [ap, 'depuis 1927']]));
 });
-// ---- Vaucluse : municipalités de canton (an IV-an VIII, état des fonds 6 L) ----
-// Visible : le chef-lieu (les chefs-lieux successifs s'il y a eu transfert) ; au survol : les périodes.
-// Les transferts de chef-lieu viennent des « Éléments historiques » des notices des AD.
-const CHEFS_LIEUX84 = {
-  'Cadenet-Lauris': [['Cadenet', 'an IV', '17 brumaire an VI'], ['Lauris', '17 brumaire an VI', '1er nivôse an VII'], ['Cadenet', '1er nivôse an VII', 'an VIII']],
-  'Cairanne-Séguret': [['Cairanne', 'an IV', '19 frimaire an VI'], ['Séguret', '19 frimaire an VI', 'an VIII']],
-  'Cucuron-Ansouis': [['Cucuron', 'an IV', '25 frimaire an VI'], ['Ansouis', '25 frimaire an VI', 'fructidor an VI'], ['Cucuron', 'fructidor an VI', 'an VIII']],
-  'Robion': [['Robion', 'an IV', '24 brumaire an VI'], ['Cheval-Blanc', '24 brumaire an VI', 'thermidor an VI'], ['Robion', 'thermidor an VI', 'an VIII']],
-  'Sérignan-Sainte-Cécile': [['Sérignan', 'an IV', '17 brumaire an VI'], ['Sainte-Cécile', '17 brumaire an VI', 'an VIII']]
-};
-// Lagarde-d'Apt : canton de Sault jusqu'en messidor an VI, puis de Saint-Saturnin-lès-Apt
-const BORNES84 = { "Sault|Lagarde-d'Apt": [null, 'messidor an VI'], "Saint-Saturnin-lès-Apt|Lagarde-d'Apt": ['messidor an VI', null] };
-const municipalites84 = {};
-lignesSource('ad84-6l-municipalites-canton.txt').forEach(([canton, liste, cotes, lieu, rem, id]) => {
-  liste.split(', ').forEach((nom) => {
-    if (/^(Montfavet|Thouzon|Urban)$/.test(nom)) return; // quartier, hameau ou ancienne commune absente du COG
-    const c = codeDe('84', nom);
-    if (!c) { introuvables.push('84 6L ' + nom); return; }
-    const [deb, fin] = BORNES84[canton + '|' + nom] || [null, null];
-    let p = (CHEFS_LIEUX84[canton] || [[canton, 'an IV', 'an VIII']]).map((x) => x.slice());
-    if (deb) p = [[p[0][0], deb, p[p.length - 1][2]]];
-    if (fin) p = [[p[0][0], p[0][1], fin]];
-    (municipalites84[c] = municipalites84[c] || { periodes: [], lien: 'https://earchives.vaucluse.fr/archives/show/FRAD084_egf_de-' + id })
-      .periodes.push(...p);
-  });
-});
 const jusque = (f) => (/^\d/.test(f) ? 'jusqu\'au ' + f : /^an /.test(f) ? 'jusqu\'à l\'' + f : 'jusqu\'en ' + f);
 const depuis = (d) => (/^\d/.test(d) ? 'à partir du ' + d : /^an /.test(d) ? 'à partir de l\'' + d : 'à partir de ' + d);
 const enClair = (p) => p.map(([n, d, f]) => [n, d && f ? d + '-' + f : d ? depuis(d) : jusque(f)]);
-Object.entries(municipalites84).forEach(([c, m]) => {
-  m.periodes.sort((a, b) => (b[1] === 'an IV') - (a[1] === 'an IV')); // Lagarde-d'Apt : Sault, puis Saint-Saturnin
-  const l = ligneBureaux('Municipalité de canton', enClair(fusionPeriodes(m.periodes)));
-  ajoute('84', c, [l[0], l[1], l[2], m.lien]);
-});
 
 // ---- Vaucluse : districts de 1790 à l'an IV (pages « Composition des districts » fournies par Kévin) ----
 // Une seule rubrique « District » : visible = les districts successifs ; au survol = leurs périodes, les départements
@@ -371,6 +340,85 @@ Object.values(districts84).forEach((d) => {
   const l = ligneBureaux('District', enClair(fusionPeriodes(d.periodes)), ['Département : ' + deps.join(', ')].concat([...new Set(d.notes)]));
   ajoute(d.dep, d.c, l);
 });
+// ---- Vaucluse : cantons de 1790 à l'an X (annexes III et IV) et municipalités de canton (6 L, an IV-an VIII) ----
+// Une seule rubrique « Canton révolutionnaire » : visible = les chefs-lieux successifs ; au survol = leurs périodes.
+// La notice 6 L des AD (municipalité de canton) reste en lien « fiche ».
+const MOIS_REP = ['vendémiaire', 'brumaire', 'frimaire', 'nivôse', 'pluviôse', 'ventôse', 'germinal', 'floréal', 'prairial', 'messidor', 'thermidor', 'fructidor'];
+const MOIS_GREG = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const ROMAIN = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10, XI: 11, XII: 12, XIII: 13, XIV: 14 };
+function cleDate(t) { // date révolutionnaire ou grégorienne → nombre (pour trier les périodes)
+  if (!t) return null;
+  let m = t.match(/(?:(\d+)(?:er)? )?(?:([a-zéû]+) )?an ([IVX]+)/);
+  if (m) {
+    const mois = m[2] ? MOIS_REP.indexOf(m[2]) : 0;
+    return 1791 + ROMAIN[m[3]] + (8.7 + Math.max(mois, 0) + (m[1] ? (+m[1] - 1) / 30 : 0)) / 12;
+  }
+  m = t.match(/(?:(\d+)(?:er)? )?(?:([a-zéû]+) )?(\d{4})/);
+  if (m) return +m[3] + ((m[2] ? MOIS_GREG.indexOf(m[2]) : 0) + (m[1] ? (+m[1] - 1) / 31 : 0)) / 12;
+  return null;
+}
+const lien6L = {};
+lignesSource('ad84-6l-municipalites-canton.txt').forEach(([canton, liste, cotes, lieu, rem, id]) => {
+  liste.split(', ').forEach((nom) => { const c = codeDe('84', nom); if (c && !lien6L[c]) lien6L[c] = 'https://earchives.vaucluse.fr/archives/show/FRAD084_egf_de-' + id; });
+});
+const cantonsRev = {}; // clé « dep|code » → { periodes: [[chef-lieu, début, fin]], notes }
+lignesSource('ad84-cantons-1790-an10.txt').forEach(([chef, debut, fin, liste, rem]) => {
+  liste.split(' ; ').forEach((brut) => {
+    const nom = brut.replace(/^[*!]/, ''), [dep, c] = trouve8426(nom);
+    if (!c) { if (!/^\*/.test(brut)) introuvables.push('84 canton ' + nom); return; }
+    const k = dep + '|' + c, o = (cantonsRev[k] = cantonsRev[k] || { dep, c, periodes: [], notes: [] });
+    if (brut.startsWith('!')) { o.notes.push(rem); return; } // mention douteuse : signalée, pas comptée
+    o.periodes.push([chef, debut, fin]);
+    if (!rem || (/^Rochegude/.test(rem) && nom !== 'Rochegude')) return;
+    // remarque propre au canton : précédée du nom du chef-lieu, sauf si elle nomme déjà la commune ou cite une source
+    o.notes.push(/^(Rochegude|Selon|Enclave|4e)/.test(rem) ? rem : chef + ' : ' + rem.charAt(0).toLowerCase() + rem.slice(1));
+  });
+});
+// Mirabeau : absente des cantons de l'an IV (voir la remarque d'Auribeau)
+{ const c = codeDe('84', 'Mirabeau'), o = cantonsRev['84|' + c];
+  if (o) o.notes.push('Absente des cantons de l\'an IV ; l\'annexe IV cite « Auribeau » dans le canton de La Tour-d\'Aigues, sans doute pour Mirabeau'); }
+Object.values(cantonsRev).forEach((o) => {
+  o.periodes.sort((a, b) => cleDate(a[1]) - cleDate(b[1]) || cleDate(a[2]) - cleDate(b[2]));
+  const l = ligneBureaux('Canton révolutionnaire', enClair(fusionPeriodes(o.periodes)), [...new Set(o.notes)]);
+  ajoute(o.dep, o.c, o.dep === '84' && lien6L[o.c] ? [l[0], l[1], l[2], lien6L[o.c]] : l);
+});
+
+// ---- Vaucluse : toponymes révolutionnaires (an II) ----
+lignesSource('ad84-toponymes-revolutionnaires.txt').forEach(([nom, topo]) => {
+  const c = codeDe('84', nom);
+  if (!c) { introuvables.push('84 toponyme ' + nom); return; }
+  ajoute('84', c, ['Nom révolutionnaire', topo.replace(/ ou /g, ' / '), 'An II']);
+});
+
+// ---- Vaucluse : créations, communes éphémères, suppression momentanée, localités réunies (pages « Communes ») ----
+const maj = (t) => t.charAt(0).toUpperCase() + t.slice(1), min = (t) => t.charAt(0).toLowerCase() + t.slice(1);
+// « arrêté du 22 juillet 1790 » → visible « 22 juillet 1790 », le texte entier au survol
+const dateSeule = (t) => { const m = t.match(/^(?:arrêté|ordonnance)[^0-9]* du ((?:\d+(?:er)? )?(?:[a-zéû]+ )?(?:\d{4}|an [IVX]+)).*$/); return m ? m[1] : t.replace(/ \(.*\)$/, ''); };
+const reunies = {};
+lignesSource('ad84-communes-creations-reunions.txt').forEach((t) => {
+  const [type] = t;
+  if (type === 'C') {
+    const [, nom, situation, date, rem] = t, [dep, c] = trouve8426(nom);
+    if (!c) { introuvables.push('84 création ' + nom); return; }
+    ajoute(dep, c, ['Création de la commune', dateSeule(date), (dateSeule(date) !== date ? [maj(date)] : []).concat(['Sous l\'Ancien Régime : ' + min(situation)], rem ? rem.split(' ¶ ') : []).join('\n')]);
+  } else if (type === 'E') {
+    const [, nom, situation, debut, fin, benef] = t, [dep, c] = trouve8426(nom);
+    if (!c || nom !== 'Morières') return; // les autres communes éphémères ont disparu : reprises chez leur commune bénéficiaire
+    ajoute(dep, c, ['Création de la commune', dateSeule(debut), [maj(debut), 'Commune éphémère, supprimée par ' + fin + ' et réunie à ' + benef, 'Sous l\'Ancien Régime : ' + min(situation)]
+      .concat(nom === 'Morières' ? ['De nouveau commune en 1870 (Morières-lès-Avignon)'] : []).join('\n')]);
+  } else if (type === 'S') {
+    const [, nom, debut, fin, rem] = t, c = codeDe('84', nom);
+    if (!c) { introuvables.push('84 suppression ' + nom); return; }
+    ajoute('84', c, ['Suppression momentanée', debut + '-' + fin, rem]);
+  } else if (type === 'R') {
+    const [, loc, situation, benef, date, rem] = t, [dep, c] = trouve8426(benef);
+    if (!c) { introuvables.push('84 réunion ' + benef); return; }
+    const k = dep + '|' + c;
+    (reunies[k] = reunies[k] || { dep, c, l: [] }).l.push([loc.replace(/ \(.*\)$/, ''), loc + ' (' + min(situation) + ') : ' + date + (rem ? '. ' + rem : '')]);
+  }
+});
+Object.values(reunies).forEach(({ dep, c, l }) => ajoute(dep, c, ['Localités réunies', [...new Set(l.map((x) => x[0]))].join(' / '), l.map((x) => x[1]).join('\n')]));
+
 if (ad['26']) ad['26'].source = '';
 
 // ---- Fusion des doublons : une seule ligne par rubrique et par commune ----
@@ -407,7 +455,7 @@ Object.values(ad).forEach(({ c: parCommune }) => Object.entries(parCommune).forE
     }).filter(Boolean);
     sortie[i] = [l[0], principale[1], communes.concat(blocs).join('\n'), principale[3]];
   });
-  const ORDRE = ['District', 'Municipalité de canton', 'Enregistrement', 'Hypothèques']; // ordre chronologique des rubriques
+  const ORDRE = ['Création de la commune', 'Suppression momentanée', 'Localités réunies', 'Nom révolutionnaire', 'District', 'Canton révolutionnaire', 'Enregistrement', 'Hypothèques']; // ordre chronologique des rubriques
   const rang = (l) => ORDRE.findIndex((o) => l[0].startsWith(o));
   sortie.sort((a, b) => rang(a) - rang(b));
   parCommune[k] = sortie.map((l) => l.slice(0, l[3] ? 4 : 3));

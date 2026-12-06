@@ -1,0 +1,144 @@
+# Vaucluse — cantons de 1790 à l'an X (pages fournies par Kévin le 06/12/2026, transcription) :
+#   Annexe III « Les cantons de 1790 à l'an IV » ; Annexe IV « Les cantons de l'an IV à l'an X ».
+# Annexe IV : en application de la loi du 21 fructidor an III (suppression des cantons de moins de 5000 habitants),
+# le directoire du département prit le 6 brumaire an IV (28 octobre 1795) un arrêté fixant à 39 le nombre des cantons ;
+# organisation maintenue jusqu'à l'arrêté des consuls du 7 frimaire an X (22 cantons et justices de paix).
+# Format : chef-lieu|début|fin|communes (« ; »)|remarque
+#   Une ligne par période où le chef-lieu et la composition sont stables ; « puis (an II) … » des annexes = nouvelle ligne.
+#   * = localité en italique (non commune ou commune éphémère) ; ! = mention douteuse (voir la remarque).
+#   Annexe III : l'année entre parenthèses après le chef-lieu = création du canton ; « an IV » = réorganisation du 6 brumaire an IV.
+#
+# ===== Annexe III : 1790 - an IV =====
+Apt|1790|an IV|Apt|
+Aubignan|1791|an IV|Aubignan ; Lafare|
+Avignon|1791|an IV|Avignon|
+Avignon|1791|1793|*Morières|4e arrondissement du canton d'Avignon, supprimé en 1793
+La Bastide-des-Jourdans|1790|an IV|La Bastide-des-Jourdans ; Beaumont-de-Pertuis ; Grambois ; Vitrolles|
+La Bastide-des-Jourdans|23 juillet 1791|an IV|Mirabeau|
+Beaumes|1791|an IV|Beaumes ; *Urban ; Vacqueyras|Chef-lieu en alternance avec Vacqueyras
+Bédoin|1791|9 prairial an II|Bédoin ; Crillon|
+Crillon|9 prairial an II|4 pluviôse an III|Bédoin ; Crillon|Canton de Bédoin supprimé au profit de Crillon, puis rétabli
+Bédoin|4 pluviôse an III|an IV|Bédoin ; Crillon|
+Bollène|1791|an IV|Bollène|
+Bonnieux|1791|an IV|Bonnieux|
+Bonnieux|20 août 1793|an IV|Lacoste|
+Cadenet|1790|an IV|Cadenet ; Lauris ; Lourmarin ; Mérindol ; Puget ; Puyvert|
+Caderousse|1791|an IV|Caderousse|
+Cairanne|1791|8 juillet 1792|Buisson ; Cairanne ; Rasteau ; Roaix ; Saint-Roman-de-Malegarde ; Villedieu|
+Villedieu|8 juillet 1792|an IV|Buisson ; Rasteau ; Roaix ; Saint-Roman-de-Malegarde ; Villedieu|
+Villedieu|8 juillet 1792|29 pluviôse an II|Cairanne|
+Camaret|29 pluviôse an II|an IV|Camaret ; Travaillan ; Violès|
+Caromb|1791|an IV|Caromb ; Modène ; Saint-Hippolyte|
+Carpentras|1791|an IV|Carpentras|
+Caumont|1791|12 brumaire an III|Caumont ; Gadagne ; Jonquerettes|Chef-lieu en alternance entre Caumont et Gadagne (1792)
+Cavaillon|1791|an IV|Cavaillon ; Cheval-Blanc|
+Châteauneuf-du-Pape|1791|an III|Bédarrides ; Châteauneuf-du-Pape|
+Bédarrides|an III|an IV|Bédarrides ; Châteauneuf-du-Pape|
+Courthézon|1790|an IV|Courthézon|
+Courthézon|29 pluviôse an II|an IV|Jonquières|
+Cucuron|1790|an IV|Ansouis ; Cabrières-d'Aigues ; Cucuron ; La Motte-d'Aigues ; Sannes ; Vaugines|
+Entraigues|1791|12 brumaire an III|Entraigues ; Saint-Saturnin-lès-Avignon ; Vedène|Chef-lieu en alternance avec Vedène
+Gordes|1790|an IV|Les Beaumettes ; Gordes ; Goult ; Joucas ; Murs ; Saint-Pantaléon|
+Gordes|1790|20 août 1793|Lacoste|
+Grillon|1791|29 pluviôse an II|Bouchet ; Grillon ; Richerenches|
+L'Isle|1791|an IV|L'Isle|
+L'Isle|1791|12 brumaire an III|Velleron|
+Jonquières|1790|an II|Gigondas ; Jonquières ; Suzette ; Violès|Canton supprimé en 1793-1794
+Lagnes|1791|an IV|Cabrières-d'Avignon ; Lagnes ; Vaucluse|
+Lagnes|an II|an IV|Saumanes|
+Malaucène|1791|an IV|Le Barroux ; Beaumont-du-Ventoux ; Brantes ; Malaucène ; La Roque-Alric ; Saint-Léger-du-Ventoux ; Savoillans|
+Malemort|1791|an IV|Blauvac ; Malemort|
+Mazan|1791|an IV|Mazan ; Saint-Pierre-de-Vassols|
+Ménerbes|1791|an IV|Ménerbes ; Oppède|
+Mondragon|1790|an IV|Mondragon|
+Mondragon|29 pluviôse an II|an IV|Lamotte ; Lapalud ; Mornas|
+Monteux|1791|an IV|Loriol ; Monteux|
+Morières|12 brumaire an III|an IV|Gadagne ; Jonquerettes ; *Morières ; Saint-Saturnin-lès-Avignon|
+Mormoiron|1791|an IV|Flassan ; Mormoiron ; Villes|Chef-lieu en alternance avec Villes (1792)
+Mornas|1791|29 pluviôse an II|Lamotte ; Lapalud ; Mornas ; Piolenc|
+Orange|1790|an IV|Orange|
+Pernes|1791|an IV|Pernes|
+Pertuis|1790|an IV|Pertuis ; Villelaure|
+Piolenc|29 pluviôse an II|an IV|Piolenc ; Sérignan ; Uchaux|
+Puyméras|1791|an IV|Entrechaux ; Faucon ; Puyméras ; Saint-Romain-en-Viennois|Chef-lieu en alternance avec Faucon
+Robion|1791|an IV|Maubec ; Robion ; Les Taillades|
+Rochegude|29 pluviôse an II|an IV|Lagarde-Paréol ; Rochegude ; Suze-la-Rousse|
+La Roque-sur-Pernes|1791|an II|Le Beaucet ; La Roque-sur-Pernes ; Saint-Didier ; Saumanes|Canton supprimé en 1793-1794
+Rousset|1791|an IV|Aubres ; Eyroles ; Les Pilles ; Rousset ; Saint-Pantaléon-les-Vignes ; Valouse|
+Sablet|1791|an IV|Sablet ; Séguret|Chef-lieu en alternance avec Séguret (1792)
+Sablet|an II|an IV|Gigondas ; Suzette|
+Saignon|1790|an IV|Auribeau ; Buoux ; Caseneuve ; Castellet ; Saignon ; Sivergues|
+Sainte-Cécile|1791|an IV|Sainte-Cécile|
+Sainte-Cécile|1791|29 pluviôse an II|Lagarde-Paréol ; Rochegude|Rochegude : partie comtadine
+Sainte-Cécile|29 pluviôse an II|an IV|Cairanne|
+Saint-Saturnin-lès-Apt|1790|an IV|Gargas ; Lioux ; Roussillon ; Saint-Saturnin-lès-Apt ; Villars|
+Sarrians|1791|an IV|Sarrians|
+Sault|1790|an IV|Aurel ; Lagarde-d'Apt ; Monieux ; Saint-Christol ; Saint-Trinit ; Sault|
+Sérignan|1791|29 pluviôse an II|Camaret ; Sérignan ; Travaillan ; Uchaux|
+Sorgues|1791|an IV|Sorgues|
+Sorgues|12 brumaire an III|an IV|Entraigues ; Vedène|
+Le Thor|1791|an IV|Le Thor ; *Thouzon|
+Le Thor|12 brumaire an III|an IV|Caumont ; Velleron|
+La Tour-d'Aigues|1790|an IV|La Bastidonne ; Peypin-d'Aigues ; Saint-Martin-de-la-Brasque ; La Tour-d'Aigues|
+La Tour-d'Aigues|1790|23 juillet 1791|Mirabeau|
+Vaison|1791|an IV|Le Crestet ; Vaison|
+Mollans (Drôme)|1790|1793|Saint-Marcellin-lès-Vaison|Enclave dauphinoise rattachée en 1790 au canton de Mollans, district de Nyons (page « Composition des districts »)
+Vaison|1793|an IV|Saint-Marcellin-lès-Vaison|
+Valréas|1791|an IV|Valréas|
+Valréas|29 pluviôse an II|an IV|Grillon ; Richerenches|
+Venasque|1791|an IV|*Javon ; Méthamis ; Venasque|
+Venasque|an II|an IV|Le Beaucet ; La Roque-sur-Pernes ; Saint-Didier|
+Viens|1790|an IV|Gignac ; Rustrel ; Saint-Martin-de-Castillon ; Viens|
+Visan|1791|an IV|Visan|
+Visan|1791|1793|Solérieux|
+Visan|29 pluviôse an II|an IV|Bouchet ; Tulette|
+#
+# ===== Annexe IV : an IV - an X =====
+Apt|an IV|an X|Apt|
+Avignon|an IV|an X|Avignon ; *Montfavet ; *Morières|
+La Bastide-des-Jourdans|an IV|an X|La Bastide-des-Jourdans ; Beaumont-de-Pertuis ; Grambois ; Vitrolles|
+Beaumes|an IV|an X|Aubignan ; Gigondas ; Lafare ; La Roque-Alric ; Suzette ; Vacqueyras ; *Urban|
+Bédarrides|an IV|an X|Bédarrides ; Courthézon ; Sorgues|
+Bollène|an IV|an X|Bollène|
+Bonnieux|an IV|an X|Bonnieux ; Buoux ; Lacoste ; Sivergues|
+Cadenet|an IV|17 brumaire an VI|Cadenet ; Lauris ; Lourmarin ; Mérindol ; Puget ; Puyvert ; Villelaure|
+Lauris|17 brumaire an VI|1er nivôse an VII|Cadenet ; Lauris ; Lourmarin ; Mérindol ; Puget ; Puyvert ; Villelaure|
+Cadenet|1er nivôse an VII|an X|Cadenet ; Lauris ; Lourmarin ; Mérindol ; Puget ; Puyvert ; Villelaure|
+Caderousse|an IV|an X|Caderousse ; Châteauneuf-du-Pape ; Piolenc|
+Cairanne|an IV|19 frimaire an VI|Buisson ; Cairanne ; Rasteau ; Roaix ; Sablet ; Saint-Roman-de-Malegarde ; Séguret|
+Séguret|19 frimaire an VI|an X|Buisson ; Cairanne ; Rasteau ; Roaix ; Sablet ; Saint-Roman-de-Malegarde ; Séguret|
+Camaret|an IV|an X|Camaret ; Jonquières ; Travaillan ; Violès|
+Caromb|an IV|an X|Bédoin ; Caromb ; Crillon ; Modène ; Saint-Hippolyte-le-Graveyron ; Saint-Pierre-de-Vassols|
+Carpentras|an IV|an X|Carpentras|
+Cavaillon|an IV|an X|Cavaillon|
+Cucuron|an IV|25 frimaire an VI|Ansouis ; Cabrières-d'Aigues ; Cucuron ; La Motte-d'Aigues ; Sannes ; Vaugines|
+Ansouis|25 frimaire an VI|an X|Ansouis ; Cabrières-d'Aigues ; Cucuron ; La Motte-d'Aigues ; Sannes ; Vaugines|Selon la notice 6 L des AD, retour du chef-lieu à Cucuron en fructidor an VI
+Gordes|an IV|an X|Les Beaumettes ; Gordes ; Goult ; Joucas ; Murs ; Saint-Pantaléon|
+L'Isle|an IV|an X|L'Isle|
+Lagnes|an IV|an X|Cabrières-d'Avignon ; Lagnes ; Saumanes ; Vaucluse|
+Malaucène|an IV|an X|Le Barroux ; Beaumont-du-Ventoux ; Brantes ; Entrechaux ; Malaucène ; Saint-Léger-du-Ventoux ; Savoillans|
+Malemort|an IV|an X|Malemort ; Méthamis ; Venasque|
+Mazan|an IV|an X|Blauvac ; Mazan|
+Ménerbes|an IV|an X|Ménerbes ; Oppède|
+Mondragon|an IV|an X|Lamotte ; Lapalud ; Mondragon ; Mornas|
+Monteux|an IV|an X|Entraigues ; Loriol ; Monteux ; Sarrians|
+Mormoiron|an IV|an X|Flassan ; Mormoiron ; Villes-sur-Auzon|
+Orange|an IV|an X|Orange|
+Pernes|an IV|an X|Le Beaucet ; Pernes ; La Roque-sur-Pernes ; Saint-Didier ; Velleron|
+Pertuis|an IV|an X|Pertuis|
+Robion|an IV|24 brumaire an VI|Cheval-Blanc ; Maubec ; Robion ; Les Taillades|
+Cheval-Blanc|24 brumaire an VI|thermidor an VI|Cheval-Blanc ; Maubec ; Robion ; Les Taillades|
+Robion|thermidor an VI|an X|Cheval-Blanc ; Maubec ; Robion ; Les Taillades|
+Saignon|an IV|an X|Auribeau ; Caseneuve ; Castellet ; Saignon|
+Saint-Martin-de-Castillon|an IV|an X|Gignac ; Rustrel ; Saint-Martin-de-Castillon ; Viens|
+Saint-Saturnin-lès-Apt|an IV|an X|Gargas ; Lioux ; Roussillon ; Saint-Saturnin-lès-Apt ; Villars|
+Saint-Saturnin-lès-Apt|9 messidor an VI|an X|Lagarde-d'Apt|
+Sault|an IV|an X|Aurel ; Monieux ; Saint-Christol ; Saint-Trinit ; Sault|
+Sault|an IV|9 messidor an VI|Lagarde-d'Apt|
+Sérignan|an IV|17 brumaire an VI|Lagarde-Paréol ; Sainte-Cécile ; Sérignan ; Uchaux|
+Sainte-Cécile|17 brumaire an VI|an X|Lagarde-Paréol ; Sainte-Cécile ; Sérignan ; Uchaux|
+Suze-la-Rousse|an IV|an VIII|Bouchet ; Rochegude ; Suze-la-Rousse ; Tulette|Canton rattaché à la Drôme en l'an VIII
+Le Thor|an IV|an X|Caumont ; Gadagne ; Jonquerettes ; Saint-Saturnin-lès-Avignon ; Le Thor ; *Thouzon ; Vedène|
+La Tour-d'Aigues|an IV|an X|La Bastidonne ; !Auribeau ; Peypin-d'Aigues ; Saint-Martin-de-la-Brasque ; La Tour-d'Aigues|L'annexe IV cite aussi Auribeau dans le canton de La Tour-d'Aigues : sans doute une coquille pour Mirabeau, absente des cantons de l'an IV
+Vaison|an IV|an X|Le Crestet ; Faucon ; Puyméras ; Saint-Marcellin-lès-Vaison ; Saint-Romain-en-Viennois ; Vaison ; Villedieu|
+Valréas|an IV|an X|Grillon ; Richerenches ; Valréas ; Visan|

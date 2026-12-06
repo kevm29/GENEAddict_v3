@@ -131,13 +131,17 @@ celui qui servait aux bureaux d'enregistrement), dans le même bloc que les bure
 - **Finistère (29)** : enregistrement (3 Q) avant et après 1941, d'après le tableau des localités (`ad29-3q-enregistrement.txt`),
   et hypothèques (4 Q) par canton d'après la carte d'avant 1927 — Quimperlé, puis Quimper après 1927 (`ad29-4q-hypotheques.txt`) ;
 - **Vaucluse (84)** : enregistrement (19 Q), transcrit des 8 pages du tableau des communes (`ad84-3q-enregistrement.txt`),
-  hypothèques avant 1927 (Apt, Avignon, Carpentras, Orange) et après 1927 (Avignon, Orange) d'après les deux cartes (`ad84-4q-hypotheques.txt`), et **municipalité de canton
-  (an IV-an VIII, série 6 L)** avec cotes, lieu de conservation et lien vers la notice (`ad84-6l-municipalites-canton.txt`).
+  hypothèques avant 1927 (Apt, Avignon, Carpentras, Orange) et après 1927 (Avignon, Orange) d'après les deux cartes (`ad84-4q-hypotheques.txt`), et lien vers la notice de la **municipalité de canton
+  (an IV-an VIII, série 6 L)** (`ad84-6l-municipalites-canton.txt`).
   Et le **district** (une seule rubrique de 1790 à l'an IV) (Apt, Orange, Tarascon / Orange, Forcalquier pour le comté de Sault, Nyons pour
   Saint-Marcellin-lès-Vaison, Vaucluse / Avignon, Ouvèze / Carpentras) d'après les pages « Composition des districts
   de 1790 à 1793 » (`ad84-districts-1790-1793.txt`), y compris les communes de l'Ouvèze aujourd'hui dans la Drôme.
   puis de 1793 à l'an IV (Apt, Avignon, Carpentras, Orange ; Montélimar ou Nyons pour les communes passées dans la Drôme,
   `ad84-districts-1793-an4.txt`) : districts successifs visibles, périodes et départements au survol.
+  Le **canton révolutionnaire** de 1790 à l'an X (annexes III et IV : chefs-lieux successifs visibles, périodes au survol,
+  lien vers la notice 6 L de la municipalité de canton ; `ad84-cantons-1790-an10.txt`), le **nom révolutionnaire** de
+  l'an II (`ad84-toponymes-revolutionnaires.txt`), la **création de la commune**, sa **suppression momentanée** et les
+  **localités réunies** (paroisses, fiefs, communes éphémères ; `ad84-communes-creations-reunions.txt`).
 
 Présentation commune : les bureaux s'affichent dans l'ordre, séparés par « / » ; au survol, les dates de chaque
 bureau, son historique et les remarques des AD propres à la commune (relues : sans les renvois à l'aide en ligne ou à la

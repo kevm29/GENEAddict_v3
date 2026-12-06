@@ -1,0 +1,24 @@
+# Vaucluse — « Toponymes révolutionnaires (an II) » (page fournie par Kévin le 06/12/2026, transcription).
+# Format : commune|nom révolutionnaire (« ou » = autre forme)
+Bédoin|Bédoin-l'Anéanti ou Bédoin-l'Infâme
+Cheval-Blanc|Blanc-Montagne
+Sainte-Cécile-les-Vignes|Cécile-la-Montagne
+Châteauneuf-du-Pape|Châteauneuf-Calcernier
+Saint-Léger-du-Ventoux|Combe-Léger
+Villedieu|Cote-Libre
+Saint-Trinit|Hauterni
+Saint-Hippolyte-le-Graveyron|Hippolyte-lès-Caromb
+Saint-Martin-de-Castillon|Luberon-la-Montagne
+Sarrians|Marat
+Saint-Marcellin-lès-Vaison|Marcellin-lès-Vaison ou Marcellin-sur-Ouvèze
+Saint-Christol|Montchristol
+Saint-Martin-de-la-Brasque|Mont-Libre
+Saint-Saturnin-lès-Apt|Mont-Saturnin
+Saint-Pantaléon|Pantaly
+Saint-Didier|Pierre-Blanche
+Saint-Pierre-de-Vassols|Pierre-de-Vassols ou Pierre-de-la-Montagne
+Puyméras|Puy-la-Montagne
+Crillon-le-Brave|Roc-Libre
+Saint-Romain-en-Viennois|Romain-sur-Lauzon
+Saint-Roman-de-Malegarde|Roman-Montagnard
+Saint-Saturnin-lès-Avignon|Saturnin

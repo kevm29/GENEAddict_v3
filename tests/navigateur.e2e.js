@@ -330,9 +330,16 @@ fs.mkdirSync(OUT, { recursive: true });
   await page.fill('[name=q]', 'Savoillan'); await page.waitForTimeout(400);
   const savo = await page.$eval('.table-communes tbody tr', (r) => r.innerText);
   ok(/Enregistrement \(19 Q\) : Malaucène \/ Vaison-la-Romaine \/ Carpentras\n/.test(savo) && /Hypothèques \(20-23 Q\) : Orange/.test(savo) &&
-    /Municipalité de canton : Malaucène · fiche\n/.test(savo) && !/6 L|AD84/.test(savo), 'Communes : enregistrement, hypothèques et municipalité de canton (84)');
+    /Canton révolutionnaire : Malaucène · fiche\n/.test(savo) && !/6 L|AD84/.test(savo), 'Communes : enregistrement, hypothèques et municipalité de canton (84)');
   await page.fill('[name=q]', 'Mondragon'); await page.waitForTimeout(400);
   ok(/District : Tarascon \/ Orange\n/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)), 'Communes : district (une seule rubrique, Tarascon / Orange)');
+  await page.fill('[name=q]', 'Lioux'); await page.waitForTimeout(400);
+  ok(/Localités réunies : Javon \/ Bezaure \/ Saint-Lambert \/ Vaumalle/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)), 'Communes : localités réunies (Lioux)');
+  await page.fill('[name=q]', 'Sarrians'); await page.waitForTimeout(400);
+  const sarr = await page.$eval('.table-communes tbody tr', (r) => r.innerText);
+  ok(/Nom révolutionnaire : Marat/.test(sarr) && /Canton révolutionnaire : Sarrians \/ Monteux/.test(sarr), 'Communes : nom révolutionnaire et cantons 1790-an X');
+  await page.fill('[name=q]', 'Bédoin'); await page.waitForTimeout(400);
+  ok(/Suppression momentanée : 9 prairial an II-4 pluviôse an III/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)), 'Communes : suppression momentanée (Bédoin)');
   await page.fill('[name=q]', 'Bonnieux'); await page.waitForTimeout(400);
   const bonn = await page.$eval('.table-communes tbody tr', (r) => r.innerText);
   ok(/District : Vaucluse \/ Avignon \/ Apt\n/.test(bonn) && (bonn.match(/District/g) || []).length === 1 && !/\(an IV|\(1790/.test(bonn),

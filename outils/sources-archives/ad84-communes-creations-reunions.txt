@@ -1,0 +1,85 @@
+# Vaucluse — « Communes » (pages fournies par Kévin le 06/12/2026, transcription) :
+#   I. Créations de communes ; II. Communes éphémères ; III. Suppression momentanée de communes ;
+#   IV. Réunion aux communes de paroisses, fiefs et territoires.
+# Formats (premier champ = type de ligne) :
+#   C|commune|situation sous l'Ancien Régime|date d'érection|remarques (« ¶ » entre deux)
+#   E|commune éphémère|situation ancienne|date d'érection|date de suppression|commune bénéficiaire
+#   S|commune|début|fin|remarque
+#   R|localité|situation sous l'Ancien Régime|commune bénéficiaire|date|remarque
+#
+# I. Communes du Comtat Venaissin créées par autorisation de l'Assemblée représentative du Comtat Venaissin
+#    en application de son arrêté du 24 juin 1790 sur les municipalités.
+C|Cheval-Blanc|Paroisse|arrêté du 22 juillet 1790|Source : archives communales
+C|Jonquerettes|Paroisse et fief|arrêté du 24 juin 1790|D'après les Annales patriotiques du Comté Venaissin
+C|Lamotte-du-Rhône|Paroisse et « territoire »|arrêté du 21 juillet 1790|D'après les Annales patriotiques du Comté Venaissin
+C|Loriol-du-Comtat|Paroisse et fief|1790|
+C|La Roque-Alric|Paroisse|après le 21 novembre 1790|
+C|Saint-Hippolyte-le-Graveyron|Fief|avant le 17 octobre 1790|
+C|Saint-Pierre-de-Vassols|Paroisse et fief|arrêté du 3 juillet 1790|D'après les Annales patriotiques du Comté Venaissin
+C|Solérieux|Fief du chapitre de Saint-Paul-Trois-Châteaux|1790|
+C|Travaillan|Fief de la baronnie de Sérignan|1790|La délibération municipale du 10 décembre 1791 annule une décision de réunion à Camaret
+# Thouzon (créée par arrêté du 15 novembre 1790, fief) et Urban (1790, fief) : voir les réunions ci-dessous.
+# Communes érigées par décision du département des Bouches-du-Rhône :
+C|Suzette|Paroisse, fief de la principauté d'Orange|arrêté du département des Bouches-du-Rhône du 24 avril 1792|Dépendait de Gigondas de 1790 à 1792 ¶ Source : AD de Vaucluse, 5 L 35
+# Communes érigées par décision du département de la Drôme :
+C|Saint-Marcellin-lès-Vaison|Paroisse de Vaison|décembre 1789|Enclave du Dauphiné dans le Comtat ; érigée par décision du département de la Drôme
+C|Flassan|Paroisse|1793|Dépendait de Mormoiron ; l'arrêté de l'Assemblée représentative du Comtat du 7 juillet 1790 confirme l'union de Flassan et de Mormoiron ¶ Les délibérations de la municipalité commencent le 2 août 1793 ¶ Érigée par décision du département de la Drôme
+#
+# II. Communes éphémères
+E|Boisset|Paroisse (Provence)|1790|arrêté du département des Bouches-du-Rhône du 7 juillet 1791|Saint-Martin-de-Castillon
+E|Castillon|Paroisse (Provence)|1790|arrêté du département des Bouches-du-Rhône du 7 juillet 1791|Saint-Martin-de-Castillon
+E|Croagnes|Paroisse (Comtat)|12 septembre 1790|arrêté du département des Bouches-du-Rhône du 28 juillet 1791|Saint-Saturnin-lès-Apt
+E|Meyrigues|Paroisse (Provence)|18 juillet 1790|arrêté du département des Bouches-du-Rhône du 7 juillet 1791|Viens
+E|Roquefure|Communauté (Provence)|1790|1er février 1792 (mesure effective en l'an VII seulement)|Apt
+E|Saint-Jean-de-Durfort|Paroisse (Provence)|22 août 1790 (confirmation par arrêté du département des Basses-Alpes, janvier 1792)|arrêté du département des Basses-Alpes du 5 mai 1792|Sault
+E|Morières|Paroisse (État pontifical d'Avignon)|arrêté du représentant du peuple du 26 messidor an II|arrêté du représentant du peuple du 3 fructidor an III|Avignon
+E|Thouzon|Fief|arrêté du 15 novembre 1790|ordonnance du 4 janvier 1815|Le Thor
+E|Urban|Fief|1790|ordonnance du 9 septembre 1811|Beaumes-de-Venise
+#
+# III. Suppression momentanée
+S|Bédoin|9 prairial an II|4 pluviôse an III|Supprimée par arrêté du représentant du peuple Maignet le 9 prairial an II et divisée entre Crillon, Le Barroux, Flassan et Mormoiron ; rétablie par arrêté du représentant du peuple Jean Debry le 4 pluviôse an III
+#
+# IV. Réunion aux communes de paroisses, fiefs et territoires
+# États pontificaux (l'arrêté de l'Assemblée représentative du Comtat Venaissin du 24 juin 1790, art. 4, réunit les fiefs
+# aux municipalités dans lesquelles ils se trouvent enclavés)
+R|Barbaras|Territoire|Bouchet|arrêté de l'Assemblée représentative du Comtat du 15/29 août 1790|
+R|Les Barrenques|Fief|Lamotte-du-Rhône|1790|
+R|Barry (Saint-Pierre-de-Sénos)|Paroisse|Bollène|1790|
+R|Bauzon (Saint-Blaise)|Paroisse|Bollène|1790|
+R|Chabrières|Fief des évêques de Vaison|Bollène|1790|
+R|Gigognan|Paroisse|Sorgues|1790|
+R|Javon|Fief et paroisse|Méthamis|1790|Puis réunie à Lioux après 1793
+R|Javon|Fief et paroisse|Lioux|après 1793|Auparavant réunie à Méthamis (1790)
+R|Montfavet|Paroisse|Avignon|1790|
+R|Morières|Paroisse|Avignon|1790, puis 3 fructidor an III|Commune éphémère entre-temps (26 messidor an II-3 fructidor an III)
+R|Les Paluds|Paroisse|Monteux|1790|
+R|Serres|Paroisse|Carpentras|1790|
+R|La Tour-de-Sabran|Fief|Robion|1790|
+R|Veaux|Paroisse|Malaucène|1790|
+R|Urban|Fief|Beaumes-de-Venise|ordonnance du 9 septembre 1811|Un arrêté de l'Assemblée représentative du 7 juillet 1790 avait ordonné la réunion d'Urban à Beaumes (mesure sans effet) ; Urban fut érigée en commune en 1790
+R|Thouzon|Fief|Le Thor|ordonnance du 4 janvier 1815|Commune érigée par arrêté du 15 novembre 1790
+# District d'Apt
+R|Bezaure|Paroisse|Lioux|arrêté du district d'Apt du 22 avril 1791|
+R|Boisset|Paroisse, puis commune|Saint-Martin-de-Castillon|arrêté du département des Bouches-du-Rhône du 7 juillet 1791|Commune en 1790
+R|Castillon|Paroisse, puis commune|Saint-Martin-de-Castillon|arrêté du département des Bouches-du-Rhône du 7 juillet 1791|Commune en 1790
+R|Croagnes|Paroisse du Comtat, puis commune|Saint-Saturnin-lès-Apt|arrêté du département des Bouches-du-Rhône du 28 juillet 1791|Commune le 12 septembre 1790
+R|Les Imberts|Paroisse|Gordes|1791|
+R|Meyrigues|Paroisse, puis commune|Viens|arrêté du département des Bouches-du-Rhône du 7 juillet 1791|Commune le 18 juillet 1790
+R|La Roche-d'Espeil|Fief|Buoux|arrêté du département des Bouches-du-Rhône du 4 novembre 1791|
+R|Roquefure|Communauté, puis commune|Apt|1er février 1792 (mesure effective en l'an VII seulement)|Commune en 1790
+R|Saint-Lambert|Paroisse|Lioux|arrêté du district d'Apt du 22 avril 1791|
+R|Saint-Véran|Paroisse|Goult|1790/1791|
+R|Vaumalle|Fief|Lioux|arrêté du département des Bouches-du-Rhône du 4 novembre 1791|
+# District d'Orange
+R|Causans|Fief de la principauté d'Orange et paroisse|Jonquières|1790|
+R|Châteauneuf-Redortier|Fief|Suzette|1792|
+R|Derboux|Fief de la principauté d'Orange et paroisse|Mondragon|délibération de la municipalité de Mondragon du 1er décembre 1790, sanctionnée par l'arrêté du département des Bouches-du-Rhône du 8 février 1793|
+R|Montmirail|Fief de la principauté d'Orange et paroisse de Vacqueyras|Gigondas|1790|
+R|Saint-André-des-Ramières|Fief de l'évêque d'Orange|Gigondas|1790|
+# District de Forcalquier
+R|Les Abeilles|Paroisse|Monieux|1790|
+R|Brouville|Paroisse|Sault|1790|
+R|Saint-Jean-de-Durfort|Paroisse, puis commune|Sault|arrêté du département des Basses-Alpes du 5 mai 1792|Commune le 22 août 1790 (confirmée par le département des Basses-Alpes en janvier 1792)
+R|Saint-Michel-de-Sicaude|Paroisse|Monieux|1790|
+R|Ventouret|Paroisse|Aurel|1790|
+R|Verdolier|Paroisse|Sault|1790|
