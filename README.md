@@ -136,6 +136,9 @@ celui qui servait aux bureaux d'enregistrement), dans le même bloc que les bure
   Et le **district de 1790-1793** (Apt, Orange, Tarascon / Orange, Forcalquier pour le comté de Sault, Nyons pour
   Saint-Marcellin-lès-Vaison, Vaucluse / Avignon, Ouvèze / Carpentras) d'après les pages « Composition des districts
   de 1790 à 1793 » (`ad84-districts-1790-1793.txt`), y compris les communes de l'Ouvèze aujourd'hui dans la Drôme.
+  Puis le **district de 1793 à l'an IV** (Apt, Avignon, Carpentras, Orange ; Montélimar ou Nyons pour les communes passées
+  dans la Drôme), avec au survol l'arrêté de Rovère et Poultier du 20 août 1793 et la situation avant 1793
+  (`ad84-districts-1793-an4.txt`).
 
 Présentation commune : les bureaux s'affichent dans l'ordre, séparés par « / » ; au survol, les dates de chaque
 bureau, son historique et les remarques des AD propres à la commune (relues : sans les renvois à l'aide en ligne ou à la

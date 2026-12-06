@@ -309,7 +309,19 @@ lignesSource('ad84-districts-1790-1793.txt').forEach(([district, descr, groupe, 
     ajoute(dep, c, ['District (1790-1793)', district, notes.filter(Boolean).join('\n')], nom);
   });
 });
-if (ad['26']) ad['26'].source = 'AD de Vaucluse, composition des districts de 1790 à 1793 (communes du district de l\'Ouvèze)';
+lignesSource('ad84-districts-1793-an4.txt').forEach(([district, brut, avant]) => {
+  const italique = brut.startsWith('*'), nom = brut.replace(/^\*/, '');
+  let dep = '84', c = codeDe('84', nom);
+  if (!c) { dep = '26'; c = codeDe('26', nom); }
+  if (!c) { if (!italique) introuvables.push('84 district 1793 ' + nom); return; }
+  const notes = /Drôme/.test(district)
+    ? ['Rattachée en 1793 au district de ' + district.replace(' (Drôme)', '') + ', département de la Drôme']
+    : ['Arrêté des représentants Rovère et Poultier du 20 août 1793 (département de Vaucluse créé par le décret du 25 juin 1793)'];
+  if (avant) notes.push(/^Partie/.test(avant) ? avant.split(' ; ').map((x) => x.charAt(0).toUpperCase() + x.slice(1)).join('\n') : 'Avant 1793 : ' + avant.charAt(0).toLowerCase() + avant.slice(1));
+  if (italique) notes.push(nom + ' : ' + ITALIQUE84.charAt(0).toLowerCase() + ITALIQUE84.slice(1) + (nom === 'Morières' ? ' (commune en 1870)' : ''));
+  ajoute(dep, c, ['District (1793-an IV)', district, notes.join('\n')], nom);
+});
+if (ad['26']) ad['26'].source = 'AD de Vaucluse, composition des districts de 1790 à 1793 et de 1793 à l\'an IV (communes passées depuis dans la Drôme)';
 
 // ---- Fusion des doublons : une seule ligne par rubrique et par commune ----
 // (communes issues de plusieurs localités du relevé : Carhaix + Plouguer, Pleslin + Trigavou, Plonéour + Lanvern…)

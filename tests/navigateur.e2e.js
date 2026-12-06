@@ -333,6 +333,8 @@ fs.mkdirSync(OUT, { recursive: true });
     /Municipalité de canton \(an IV-an VIII\) : Malaucène · fiche\n/.test(savo) && !/6 L|AD84/.test(savo), 'Communes : enregistrement, hypothèques et municipalité de canton (84)');
   await page.fill('[name=q]', 'Mondragon'); await page.waitForTimeout(400);
   ok(/District \(1790-1793\) : Tarascon \/ Orange/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)), 'Communes : district de 1790-1793 (Vaucluse)');
+  await page.fill('[name=q]', 'Bonnieux'); await page.waitForTimeout(400);
+  ok(/District \(1793-an IV\) : Apt/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)), 'Communes : district de 1793-an IV (Vaucluse)');
   await page.fill('[name=q]', 'Aubignan'); await page.waitForTimeout(400);
   ok(/Hypothèques \(20-23 Q\) : Carpentras \/ Orange\n/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)),
     'Communes : hypothèques du Vaucluse avant / après 1927');

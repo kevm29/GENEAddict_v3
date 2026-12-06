@@ -1,0 +1,171 @@
+# AD84 — « Composition des districts de 1793 à l'an IV (1796) » (pages fournies par Kévin le 06/12/2026, transcription ;
+# les « » » de la colonne « Situation avant 1793 » sont remplacés par la valeur qu'ils répètent).
+# L'arrêté des représentants du peuple Rovère et Poultier du 20 août 1793, pris à la suite du décret du 25 juin 1793 créant
+# le département de Vaucluse, modifia la composition des 4 districts du nouveau département.
+# Localités en italique dans la source (non communes ou communes éphémères) : marquées *.
+# Format : district 1793|commune|situation avant 1793
+Apt|Ansouis|District d'Apt
+Apt|Apt|District d'Apt
+Apt|Auribeau|District d'Apt
+Apt|La Bastide-des-Jourdans|District d'Apt
+Apt|La Bastidonne|District d'Apt
+Apt|Les Beaumettes|District d'Apt
+Apt|Beaumont-de-Pertuis|District d'Apt
+Apt|Bonnieux|District d'Avignon
+Apt|Buoux|District d'Apt
+Apt|Cabrières-d'Aigues|District d'Apt
+Apt|Cadenet|District d'Apt
+Apt|Caseneuve|District d'Apt
+Apt|Castellet|District d'Apt
+Apt|Cucuron|District d'Apt
+Apt|Gargas|District d'Apt
+Apt|Gignac|District d'Apt
+Apt|Gordes|District d'Apt
+Apt|Goult|District d'Apt
+Apt|Grambois|District d'Apt
+Apt|Joucas|District d'Apt
+Apt|Lacoste|District d'Apt
+Apt|Lauris|District d'Apt
+Apt|Lagarde-d'Apt|District d'Apt
+Apt|Lioux|District d'Apt
+Apt|Lourmarin|District d'Apt
+Apt|Ménerbes|District d'Avignon
+Apt|Mérindol|District d'Apt
+Apt|Mirabeau|District d'Apt
+Apt|La Motte-d'Aigues|District d'Apt
+Apt|Murs|District d'Apt
+Apt|Oppède|District d'Avignon
+Apt|Pertuis|District d'Apt
+Apt|Peypin-d'Aigues|District d'Apt
+Apt|Puget|District d'Apt
+Apt|Puyvert|District d'Apt
+Apt|*Roquefure|District d'Apt
+Apt|Roussillon|District d'Apt
+Apt|Rustrel|District d'Apt
+Apt|Saignon|District d'Apt
+Apt|Saint-Martin-de-Castillon|District d'Apt
+Apt|Saint-Martin-de-la-Brasque|District d'Apt
+Apt|Saint-Pantaléon|District d'Apt
+Apt|Saint-Saturnin-lès-Apt|District d'Apt
+Apt|Sannes|District d'Apt
+Apt|Sivergues|District d'Apt
+Apt|La Tour-d'Aigues|District d'Apt
+Apt|Vaugines|District d'Apt
+Apt|Viens|District d'Apt
+Apt|Villars|District d'Apt
+Apt|Villelaure|District d'Apt
+Apt|Vitrolles|District d'Apt
+Avignon|Avignon|District d'Avignon
+Avignon|Cabrières-d'Avignon|District d'Avignon
+Avignon|Caumont|District d'Avignon
+Avignon|Cavaillon|District d'Avignon
+Avignon|Cheval-Blanc|District d'Avignon
+Avignon|Entraigues|District d'Avignon
+Avignon|Gadagne|District d'Avignon
+Avignon|L'Isle|District d'Avignon
+Avignon|Jonquerettes|District d'Avignon
+Avignon|Lagnes|District d'Avignon
+Avignon|Maubec|District d'Avignon
+Avignon|*Morières|District d'Avignon
+Avignon|Robion|District d'Avignon
+Avignon|Saint-Saturnin-lès-Avignon|District d'Avignon
+Avignon|Saumanes|District d'Avignon
+Avignon|Sorgues|District d'Avignon
+Avignon|Les Taillades|District d'Avignon
+Avignon|Le Thor|District d'Avignon
+Avignon|*Thouzon|District d'Avignon
+Avignon|Vaucluse|District d'Avignon
+Avignon|Vedène|District d'Avignon
+Avignon|Velleron|District d'Avignon
+Carpentras|Aubignan|District de Carpentras
+Carpentras|Aurel|District de Forcalquier (Basses-Alpes)
+Carpentras|Le Barroux|District de Carpentras
+Carpentras|Le Beaucet|District d'Avignon
+Carpentras|Beaumes|District de Carpentras
+Carpentras|Beaumont-du-Ventoux|District de Carpentras
+Carpentras|Bédoin|District de Carpentras
+Carpentras|Blauvac|District de Carpentras
+Carpentras|Brantes|District de Carpentras
+Carpentras|Buisson|District de Carpentras
+Carpentras|Caromb|District de Carpentras
+Carpentras|Carpentras|District de Carpentras
+Carpentras|Crillon|District de Carpentras
+Carpentras|Le Crestet|District de Carpentras
+Carpentras|Entrechaux|District de Carpentras
+Carpentras|Faucon|District de Carpentras
+Carpentras|Flassan|District de Carpentras
+Carpentras|Gigondas|District d'Orange
+Carpentras|Lafare|District de Carpentras
+Carpentras|Loriol|District de Carpentras
+Carpentras|Malaucène|District de Carpentras
+Carpentras|Malemort|District de Carpentras
+Carpentras|Mazan|District de Carpentras
+Carpentras|Méthamis|District d'Avignon
+Carpentras|Modène|District de Carpentras
+Carpentras|Monieux|District de Forcalquier (Basses-Alpes)
+Carpentras|Monteux|District de Carpentras
+Carpentras|Mormoiron|District de Carpentras
+Carpentras|Pernes|District de Carpentras
+Carpentras|Puyméras|District de Carpentras
+Carpentras|Rasteau|District de Carpentras
+Carpentras|Roaix|District de Carpentras
+Carpentras|La Roque-Alric|District de Carpentras
+Carpentras|La Roque-sur-Pernes|District d'Avignon
+Carpentras|Sablet|District de Carpentras
+Carpentras|Saint-Christol|District de Forcalquier (Basses-Alpes)
+Carpentras|Saint-Didier|District d'Avignon
+Carpentras|Saint-Hippolyte|District de Carpentras
+Carpentras|Saint-Léger-du-Ventoux|District de Carpentras
+Carpentras|Saint-Marcellin-lès-Vaison|District de Nyons
+Carpentras|Saint-Pierre-de-Vassols|District de Carpentras
+Carpentras|Saint-Romain-en-Viennois|District de Carpentras
+Carpentras|Saint-Roman-de-Malegarde|District de Carpentras
+Carpentras|Saint-Trinit|District de Forcalquier (Basses-Alpes)
+Carpentras|Sarrians|District de Carpentras
+Carpentras|Sault|District de Forcalquier (Basses-Alpes)
+Carpentras|Savoillans|District de Carpentras
+Carpentras|Séguret|District de Carpentras
+Carpentras|Suzette|District d'Orange
+Carpentras|*Urban|District de Carpentras
+Carpentras|Vacqueyras|District de Carpentras
+Carpentras|Vaison|District de Carpentras
+Carpentras|Venasque|District d'Avignon
+Carpentras|Villedieu|District de Carpentras
+Carpentras|Villes|District de Carpentras
+Orange|Bédarrides|District d'Avignon
+Orange|Bollène|District de Carpentras
+Orange|Bouchet|District de Carpentras
+Orange|Caderousse|District d'Avignon
+Orange|Cairanne|District de Carpentras
+Orange|Camaret|District d'Avignon
+Orange|Châteauneuf-du-Pape|District d'Avignon
+Orange|Courthézon|District d'Orange
+Orange|Grillon|District de Carpentras
+Orange|Jonquières|District d'Orange
+Orange|Lagarde-Paréol|District de Carpentras
+Orange|Lamotte-du-Rhône|District d'Avignon
+Orange|Lapalud|District d'Avignon
+Orange|Mondragon|District d'Orange
+Orange|Mornas|District d'Avignon
+Orange|Orange|District d'Orange
+Orange|Piolenc|District d'Avignon
+Orange|Richerenches|District de Carpentras
+Orange|Rochegude|Partie comtadine : district de Carpentras ; partie française : district de Montélimar
+Orange|Sainte-Cécile|District de Carpentras
+Orange|Sérignan|District d'Avignon
+Orange|Suze-la-Rousse|District de Montélimar
+Orange|Travaillan|District d'Avignon
+Orange|Tulette|District de Montélimar
+Orange|Uchaux|District d'Avignon
+Orange|Valréas|District de Carpentras
+Orange|Violès|District d'Orange
+Orange|Visan|District de Carpentras
+# Note de la source : en 1793, les communes suivantes sont rattachées au district de Montélimar (Solérieux) et au district
+# de Nyons (Aubres, Eyroles, les Pilles, Rousset, Saint-Pantaléon-les-Vignes, Valouse) — départements de la Drôme.
+Montélimar (Drôme)|Solérieux|
+Nyons (Drôme)|Aubres|
+Nyons (Drôme)|Eyroles|
+Nyons (Drôme)|Les Pilles|
+Nyons (Drôme)|Rousset|
+Nyons (Drôme)|Saint-Pantaléon-les-Vignes|
+Nyons (Drôme)|Valouse|
