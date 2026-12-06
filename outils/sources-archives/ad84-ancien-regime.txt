@@ -1,0 +1,44 @@
+# Vaucluse — la région vauclusienne avant la Révolution : carte des AD de Vaucluse (série L, Guide des archives de Vaucluse,
+# 1985) fournie par Kévin le 06/12/2026, lue et vérifiée sur Internet pour les cas douteux (sources dans la remarque).
+# T|territoire|communes séparées par " ; "
+# N|commune|remarque (au survol)
+# Toute commune du Vaucluse non citée relève du Comtat Venaissin.
+T|État d'Avignon|Avignon ; Le Pontet ; Morières-lès-Avignon
+T|Fiefs « in Comitatu sed non de Comitatu »|Bédarrides ; Châteauneuf-du-Pape ; Châteauneuf-de-Gadagne ; Jonquerettes
+T|Principauté d'Orange|Orange ; Courthézon ; Jonquières ; Violès ; Gigondas ; Suzette
+T|Enclave dauphinoise|Saint-Marcellin-lès-Vaison
+T|Terres adjacentes de Provence (principauté de Mondragon)|Mondragon
+T|Terres adjacentes de Provence (comté de Sault)|Sault ; Aurel ; Monieux ; Saint-Trinit ; Lagarde-d'Apt
+T|Provence, viguerie d'Apt|Apt ; Gordes ; Murs ; Lioux ; Joucas ; Saint-Saturnin-lès-Apt ; Roussillon ; Gargas ; Villars ; Rustrel ; Gignac ; Viens ; Caseneuve ; Saignon ; Saint-Martin-de-Castillon ; Castellet ; Auribeau ; Buoux ; Sivergues ; Saint-Pantaléon ; Goult ; Beaumettes ; Lacoste ; Saint-Christol ; Mérindol ; Puget ; Puyvert ; Lauris ; Lourmarin ; Vaugines ; Cucuron ; Cadenet ; Villelaure ; Ansouis ; Sannes ; Cabrières-d'Aigues ; Peypin-d'Aigues ; La Motte-d'Aigues ; Saint-Martin-de-la-Brasque ; Grambois ; Vitrolles-en-Luberon
+T|Provence, viguerie d'Aix|Pertuis
+T|Provence, viguerie de Forcalquier|La Tour-d'Aigues ; La Bastide-des-Jourdans ; Beaumont-de-Pertuis ; Mirabeau ; La Bastidonne
+T|Dauphiné|Tulette
+T|Partagée entre le Comtat Venaissin et le Dauphiné|Rochegude ; Suze-la-Rousse ; Aubres
+T|Comtat Venaissin|Solérieux ; Bouchet ; Rousset-les-Vignes ; Saint-Pantaléon-les-Vignes ; Eyroles ; Les Pilles ; Valouse
+N|Le Pontet|Quartier d'Avignon jusqu'en 1925
+N|Morières-lès-Avignon|Quartier d'Avignon (commune en 1872)
+N|Bédarrides|Fief temporel de l'archevêque d'Avignon, dans le Comtat sans en faire partie
+N|Châteauneuf-du-Pape|Châteauneuf-Calcernier, fief temporel de l'archevêque d'Avignon, dans le Comtat sans en faire partie
+N|Sorgues|Gigognan (aujourd'hui dans Sorgues) était un fief de l'archevêque d'Avignon, dans le Comtat sans en faire partie
+N|Châteauneuf-de-Gadagne|Baronnie puis duché, « dans le Comtat mais pas du Comtat » depuis l'hommage de 1324
+N|Jonquerettes|Probable : la carte la marque comme fief, sous les mêmes seigneurs que Châteauneuf (Sabran, Simiane), sans source qui le confirme
+N|Suzette|En partie seulement (Châteauneuf-de-Redortier)
+N|Orange|Principauté réunie au royaume de France en 1713
+N|Mondragon|Derboux, aujourd'hui dans Mondragon, était une baronnie de la principauté d'Orange
+N|Bollène|Saint-Blaise, aujourd'hui dans Bollène, dépendait de la principauté d'Orange
+N|Caderousse|Duché (1663), l'un des cinq duchés du Comtat
+N|Bonnieux|Enclave du Comtat en Provence
+N|Valréas|Enclave du Comtat (enclave des Papes) en Dauphiné
+N|Grillon|Enclave du Comtat (enclave des Papes) en Dauphiné
+N|Richerenches|Enclave du Comtat (enclave des Papes) en Dauphiné
+N|Visan|Enclave du Comtat (enclave des Papes) en Dauphiné
+N|Rochegude|Seigneurie moitié en Dauphiné (élection de Montélimar), moitié dans le Comtat
+N|Suze-la-Rousse|Indivise entre le Comtat et le Dauphiné ; dépendance de la principauté d'Orange selon certaines listes
+N|Aubres|Indivise entre le Comtat et le Dauphiné
+N|Solérieux|Enclave du Comtat en Dauphiné (Saint-Raphaël)
+N|Eyroles|Enclave du Comtat en Dauphiné
+N|Les Pilles|Enclave du Comtat en Dauphiné
+N|Valouse|Paroisse du Comtat et du diocèse de Die, enclave en Dauphiné
+N|Rousset-les-Vignes|Comtat Venaissin, en Dauphiné
+N|Saint-Pantaléon-les-Vignes|Comtat Venaissin, en Dauphiné
+N|Bouchet|Comtat Venaissin, en Dauphiné

@@ -279,8 +279,8 @@ lignesSource('ad84-4q-hypotheques.txt').forEach(([periode, bureau, liste]) => {
   ajoute('84', c, av === ap ? ligneBureaux('Hypothèques (20-23 Q)', [[av, '']])
     : ligneBureaux('Hypothèques (20-23 Q)', [[av, 'jusqu\'en 1927'], [ap, 'depuis 1927']]));
 });
-const jusque = (f) => (/^\d/.test(f) ? 'jusqu\'au ' + f : /^an /.test(f) ? 'jusqu\'à l\'' + f : 'jusqu\'en ' + f);
-const depuis = (d) => (/^\d/.test(d) ? 'à partir du ' + d : /^an /.test(d) ? 'à partir de l\'' + d : 'à partir de ' + d);
+const jusque = (f) => (/^\d{4}$/.test(f) ? 'jusqu\'en ' + f : /^\d/.test(f) ? 'jusqu\'au ' + f : /^an /.test(f) ? 'jusqu\'à l\'' + f : 'jusqu\'en ' + f);
+const depuis = (d) => (/^\d{4}$/.test(d) ? 'à partir de ' + d : /^\d/.test(d) ? 'à partir du ' + d : /^an /.test(d) ? 'à partir de l\'' + d : 'à partir de ' + d);
 const enClair = (p) => p.map(([n, d, f]) => [n, d && f ? d + '-' + f : d ? depuis(d) : jusque(f)]);
 
 const MOIS_REP = ['vendémiaire', 'brumaire', 'frimaire', 'nivôse', 'pluviôse', 'ventôse', 'germinal', 'floréal', 'prairial', 'messidor', 'thermidor', 'fructidor'];
@@ -299,7 +299,7 @@ function cleDate(t) { // date révolutionnaire ou grégorienne → nombre (pour 
 }
 // Frise pour la carte du Vaucluse (onglet Communes) : par commune, [nom, début, fin] avec des dates numériques.
 // Deux périodes qui se touchent sans date connue (« Vaucluse » puis « Avignon ») sont réunies en « Vaucluse / Avignon ».
-const FRISE84 = { canton: {}, district: {}, libelles: {} };
+const FRISE84 = { canton: {}, district: {}, region: {}, libelles: {} };
 function frise84(mode, c, periodes) {
   const p = [];
   periodes.slice().sort((a, b) => (a[1] ? cleDate(a[1]) : cleDate(a[2]) - 0.001) - (b[1] ? cleDate(b[1]) : cleDate(b[2]) - 0.001)).forEach(([n, d, f]) => {
@@ -342,7 +342,7 @@ lignesSource('ad84-districts-1790-1793.txt').forEach(([district, descr, groupe, 
     d.periodes.push(...def.p.map((x) => x.slice()));
     d.deps.push(def.dep);
     if (def.note) d.notes.push(def.note);
-    if (!/^(États pontificaux|Enclave dauphinoise)$/.test(groupe)) d.notes.push(groupe.replace(/ \(moins .*\)$/, ''));
+    // le territoire d'Ancien Régime (groupe) est dans la rubrique « Ancien Régime »
     if (district === 'Nyons') d.notes.push('Enclave dauphinoise dans les États pontificaux, canton de Mollans');
     if (m[2] && nom !== 'Rochegude') d.notes.push(/^la page imprime/.test(m[2]) ? 'La source imprime « Cabrières-d\'Avignon » dans la viguerie d\'Apt ; le tableau de 1793 confirme Cabrières-d\'Aigues' : nom + ' : ' + m[2]);
     if (italique) d.notes.push(nom + ' ' + ITALIQUE84 + (nom === 'Morières' ? ' (commune en 1870)' : ''));
@@ -369,7 +369,7 @@ lignesSource('ad84-districts-1793-an4.txt').forEach(([district, brut, avant]) =>
 });
 Object.values(districts84).forEach((d) => {
   const deps = d.deps.filter((x, i) => d.deps.findIndex((y) => y.split(' (')[0] === x.split(' (')[0]) === i); // un département une fois
-  const l = ligneBureaux('District', enClair(fusionPeriodes(d.periodes)), ['Département : ' + deps.join(', ')].concat([...new Set(d.notes)]));
+  const l = ligneBureaux('District', enClair(fusionPeriodes(d.periodes)), [...new Set(d.notes)]); // départements : rubrique « Département »
   ajoute(d.dep, d.c, l);
   frise84('district', d.c, d.periodes);
 });
@@ -436,6 +436,56 @@ Object.values(reunies).forEach(({ dep, c, l }) => ajoute(dep, c, ['Localités r�
 
 if (ad['26']) ad['26'].source = '';
 
+// ---- Vaucluse : avant la Révolution (carte des AD, série L) et départements successifs (1790 → 1800) ----
+// Une rubrique « Ancien Régime » et une rubrique « Département » ; la carte (mode Région) part de l'Ancien Régime
+// puis suit les départements : Apt, Orange, Sault déjà français en 1790 ; Avignon et le Comtat réunis le 14 septembre 1791,
+// rattachés aux Bouches-du-Rhône (district de Vaucluse) et à la Drôme (district de l'Ouvèze) en mars 1792 ; département de
+// Vaucluse (décret du 25 juin 1793, districts du 20 août 1793) ; canton de Suze-la-Rousse rendu à la Drôme en l'an VIII (1800).
+{ const terr = {}, notesAR = {}, PAPAL = /Comtat|Avignon|in Comitatu/;
+  lignesSource('ad84-ancien-regime.txt').forEach((t) => {
+    if (t[0] === 'T') t[2].split(' ; ').forEach((nom) => { const [, c] = trouve8426(nom); if (!c) introuvables.push('84 Ancien Régime ' + nom); else terr[c] = t[1]; });
+    if (t[0] === 'N') { const [, c] = trouve8426(t[1]); if (!c) introuvables.push('84 Ancien Régime (note) ' + t[1]); else notesAR[c] = t[2]; }
+  });
+  const codes = new Set(Object.keys(FRISE84.district).concat(lignes.filter((l) => { const x = l.split('|'); return x[2] === '84' && !x[4]; }).map((l) => l.split('|')[0])));
+  const SUZE = ['Suze-la-Rousse', 'Tulette', 'Rochegude', 'Bouchet'].map((n) => trouve8426(n)[1]);
+  const PARENT = { [codeDe('84', 'Le Pontet')]: codeDe('84', 'Avignon'), [codeDe('84', 'Althen-des-Paluds')]: codeDe('84', 'Monteux') };
+  const K = (t) => +cleDate(t).toFixed(4), AOUT93 = K('20 août 1793'), OCT90 = K('13 octobre 1790');
+  const deps84 = {};
+  codes.forEach((c) => {
+    const t = terr[c] || 'Comtat Venaissin';
+    const p = [];
+    (districts84['84|' + c] || districts84['26|' + c] || districts84['84|' + PARENT[c]] || { periodes: [] }).periodes
+      .slice().sort((a, b) => (a[1] ? cleDate(a[1]) : cleDate(a[2]) - 0.001) - (b[1] ? cleDate(b[1]) : cleDate(b[2]) - 0.001))
+      .forEach(([n, d, f]) => {
+        const deb = d ? K(d) : null;
+        if (deb != null && deb >= AOUT93) { // département de Vaucluse ou Drôme
+          if (/Nyons|Montélimar/.test(n)) p.push(['Drôme', '20 août 1793', null]);
+          else if (SUZE.includes(c)) p.push(['Vaucluse', '20 août 1793', '1800'], ['Drôme', '1800', null]);
+          else p.push(['Vaucluse', '20 août 1793', null]);
+        } else if (n === 'Vaucluse' || n === 'Avignon' || n === 'Ouvèze' || n === 'Carpentras') { // districts de l'État réuni
+          if (p.some((x) => x[0] === 'États pontificaux')) return; // Vaucluse puis Avignon : déjà traité
+          p.push(['États pontificaux', '1790', '14 septembre 1791'], ['Avignon et Comtat réunis à la France', '14 septembre 1791', 'mars 1792'],
+            [n === 'Vaucluse' || n === 'Avignon' ? 'Bouches-du-Rhône' : 'Drôme', 'mars 1792', '20 août 1793']);
+        } else if (n === 'Orange' && (deb == null || deb < OCT90) && !/Provence/.test(t)) p.push(['Drôme', '1790', '13 octobre 1790'], ['Bouches-du-Rhône', '13 octobre 1790', '20 août 1793']);
+        else p.push([{ Apt: 'Bouches-du-Rhône', Tarascon: 'Bouches-du-Rhône', Orange: 'Bouches-du-Rhône', Forcalquier: 'Basses-Alpes', Nyons: 'Drôme', Montélimar: 'Drôme' }[n] || '?', d || '1790', f || '20 août 1793']);
+      });
+    if (!p.length) return;
+    const fus = fusionPeriodes(p);
+    if (fus.some((x) => x[0] === '?')) introuvables.push('84 département ? ' + c);
+    const [dep] = c.startsWith('26') ? ['26'] : ['84'];
+    // rubriques du tableau
+    const adj = t.match(/^Terres adjacentes de Provence \((.*)\)$/);
+    ajoute(dep, c, ['Ancien Régime', adj ? maj(adj[1]) : /^Fiefs/.test(t) ? 'Fief « dans le Comtat mais pas du Comtat »' : t,
+      [adj ? 'Terre adjacente de Provence' : /^Fiefs/.test(t) ? t : '', notesAR[c] || ''].filter(Boolean).join('\n')]);
+    const vrais = fus.filter((x) => !/États pontificaux|réunis/.test(x[0]));
+    const l = ligneBureaux('Département', enClair(fus));
+    ajoute(dep, c, ['Département', [...new Set(vrais.map((x) => x[0]))].join(' / '), l[2]]);
+    // frise de la carte (mode Région) : l'Ancien Régime, puis les départements successifs
+    FRISE84.region[c] = [[t, 1700, 1790]].concat(fus.map(([n, d, f]) => [n, K(d), f ? K(f) : 9998]));
+    fus.forEach(([, d]) => { FRISE84.libelles[K(d).toFixed(4)] = d; });
+  });
+  FRISE84.libelles['1700.0000'] = 'avant la Révolution';
+}
 // ---- Fusion des doublons : une seule ligne par rubrique et par commune ----
 // (communes issues de plusieurs localités du relevé : Carhaix + Plouguer, Pleslin + Trigavou, Plonéour + Lanvern…)
 const nomDe = {};
@@ -470,7 +520,7 @@ Object.values(ad).forEach(({ c: parCommune }) => Object.entries(parCommune).forE
     }).filter(Boolean);
     sortie[i] = [l[0], principale[1], communes.concat(blocs).join('\n'), principale[3]];
   });
-  const ORDRE = ['Canton', 'Création de la commune', 'Suppression momentanée', 'Localités réunies', 'District', 'Enregistrement', 'Hypothèques']; // ordre chronologique des rubriques
+  const ORDRE = ['Canton', 'Ancien Régime', 'Département', 'Création de la commune', 'Suppression momentanée', 'Localités réunies', 'District', 'Enregistrement', 'Hypothèques']; // ordre chronologique des rubriques
   const rang = (l) => ORDRE.findIndex((o) => l[0].startsWith(o));
   sortie.sort((a, b) => rang(a) - rang(b));
   parCommune[k] = sortie.map((l) => l.slice(0, l[3] ? 4 : 3));

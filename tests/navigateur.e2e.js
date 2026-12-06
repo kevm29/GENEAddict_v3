@@ -342,6 +342,10 @@ fs.mkdirSync(OUT, { recursive: true });
   await page.fill('[name=q]', 'Morières-lès-Avignon'); await page.waitForTimeout(400);
   ok(/Avignon-3/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)) &&
     /canton depuis 2015/.test(await page.$eval('.table-communes tbody tr .canton-2014 .survol', (e) => e.title)), 'Communes : canton depuis 2015 (84)');
+  await page.fill('[name=q]', 'Bédarrides'); await page.waitForTimeout(400);
+  const beda = await page.$eval('.table-communes tbody tr', (r) => r.innerText);
+  ok(/Ancien Régime : Fief « dans le Comtat mais pas du Comtat »/.test(beda) && /Département : Bouches-du-Rhône \/ Vaucluse\n/.test(beda) && !/District[^\n]*Département/.test(beda),
+    'Communes : Ancien Régime et département (84)');
   await page.fill('[name=q]', 'Bédoin'); await page.waitForTimeout(400);
   ok(/Suppression momentanée : 9 prairial an II-4 pluviôse an III/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)), 'Communes : suppression momentanée (Bédoin)');
   await page.fill('[name=q]', 'Bonnieux'); await page.waitForTimeout(400);
@@ -367,6 +371,12 @@ fs.mkdirSync(OUT, { recursive: true });
   ok(/^1790/.test(await page.$eval('.date-carte', (e) => e.textContent)) && /communes sans canton/.test(leg1790), 'Communes : barrette, Comtat sans canton en 1790');
   await page.click('input[value=district]'); await page.waitForTimeout(200);
   ok(/districts/.test(await page.$eval('.legende-communes', (e) => e.textContent)) && /mode=district/.test(page.url()), 'Communes : carte des districts, mémorisée dans l\'adresse');
+  await page.click('input[value=region]'); await page.waitForTimeout(200);
+  await page.evaluate(() => { const r = document.querySelector('.barrette'); r.value = 0; r.dispatchEvent(new Event('input')); });
+  ok(/^avant la Révolution/.test(await page.$eval('.date-carte', (e) => e.textContent)) && /1[0-9] territoires/.test(await page.$eval('.legende-communes', (e) => e.textContent)) &&
+    /Comtat Venaissin/.test(await page.$eval('.carte-communes .etiquettes', (e) => e.textContent)), 'Communes : carte Région, avant la Révolution');
+  await page.evaluate(() => { const r = document.querySelector('.barrette'); r.value = r.max; r.dispatchEvent(new Event('input')); });
+  ok(/^1800/.test(await page.$eval('.date-carte', (e) => e.textContent)) && /Vaucluse/.test(await page.$eval('.carte-communes .etiquettes', (e) => e.textContent)), 'Communes : carte Région, départements jusqu\'en 1800');
   await page.click('input[value=canton]');
   await page.evaluate(() => { const r = document.querySelector('.barrette'); r.value = r.max; r.dispatchEvent(new Event('input')); });
   ok(/depuis 2015/.test(await page.$eval('.date-carte', (e) => e.textContent)) && /1[67] cantons/.test(await page.$eval('.legende-communes', (e) => e.textContent)),

@@ -13,7 +13,16 @@
   var AVANT_2015 = 9999, DEPUIS_2015 = 10000;
   // couleurs franches mais assez sombres pour le texte clair, deux unités voisines n'ont jamais la même
   var PALETTE = ['#2f8f9d', '#b0673a', '#5f8f35', '#7f5aa3', '#b08a2e', '#3d68a8', '#a24b66', '#348f62', '#8a7a3a', '#5689c0'];
-  var MODES = { canton: 'Cantons', district: 'Districts' };
+  // couleurs fixes pour les territoires et départements (on compare d'un cran à l'autre) ; index dans PALETTE
+  var FIXES = { 'Vaucluse': 5, 'Bouches-du-Rhône': 1, 'Drôme': 3, 'Basses-Alpes': 2, 'États pontificaux': 4, 'Avignon et Comtat réunis à la France': 8,
+    'Comtat Venaissin': 4, 'État d\'Avignon': 5, 'Principauté d\'Orange': 6, 'Provence, viguerie d\'Apt': 2, 'Provence, viguerie d\'Aix': 1,
+    'Provence, viguerie de Forcalquier': 9, 'Dauphiné': 3 };
+  // étiquettes courtes sur la carte (le nom complet reste au survol)
+  var COURT = { 'Fiefs « in Comitatu sed non de Comitatu »': 'Fiefs « in Comitatu »', 'Partagée entre le Comtat Venaissin et le Dauphiné': 'Comtat / Dauphiné',
+    'Avignon et Comtat réunis à la France': 'Avignon et Comtat réunis' };
+  function court(u) { return COURT[u] || u.replace(/^Terres adjacentes de Provence \((.)(.*)\)$/, function (m, a, b) { return a.toUpperCase() + b; }).replace(/^Provence, v/, 'V'); }
+  var MODES = { region: 'Région', district: 'Districts', canton: 'Cantons' }; // dans l'ordre chronologique
+  var QUOI = { region: ['territoire', 'territoires'], district: ['district', 'districts'], canton: ['canton', 'cantons'] };
 
   function chargeContours(dep) {
     if (root.GA_CARTE_COMMUNES && root.GA_CARTE_COMMUNES[dep]) return Promise.resolve(root.GA_CARTE_COMMUNES[dep]);
@@ -42,7 +51,7 @@
     return l;
   }
 
-  function annee(v) { return v >= AVANT_2015 ? '' : /^\d{4}$/.test(String(v)) ? '' : ' (≈ ' + Math.floor(v) + ')'; }
+  function annee(v, lib) { return /\ban [IVX]+/.test(lib) ? ' (≈ ' + Math.floor(v) + ')' : ''; } // équivalence pour le calendrier républicain
 
   /* Unité (canton ou district) de chaque commune à la date v : { nom, debut, fin } ou null. */
   function uniteDe(frise, mode, code, v, donnees) {
@@ -58,7 +67,7 @@
       return { nom: c.ct.length > 1 ? c.nom + ' (' + c.ct.length + ' cantons)' : c.ct[0], liste: c.ct.join(' / '), avant2015: true };
     }
     var p = (frise[mode][code] || []).filter(function (x) { return x[1] <= v && v < x[2]; })[0];
-    return p ? { nom: p[0], debut: frise.libelles[cle(p[1])] || '', fin: frise.libelles[cle(p[2])] || finLib(p[2]) } : null;
+    return p ? { nom: p[0], debut: p[1] < 1790 ? '' : frise.libelles[cle(p[1])] || '', fin: p[2] >= 9998 ? 'aujourd’hui' : p[1] < 1790 ? '' : frise.libelles[cle(p[2])] || finLib(p[2]) } : null;
   }
   function finLib(v) { // fins qui ne sont le début d'aucune période (an X…)
     var an = Math.round(v - 1791 - 8.7 / 12), R = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
@@ -74,6 +83,7 @@
       Object.keys(voisins[u] || {}).forEach(function (w) { if (couleur[w] != null) pris[couleur[w]] = 1; });
       var h = 0;
       for (var i = 0; i < u.length; i++) h = (h * 31 + u.charCodeAt(i)) % 9973;
+      if (FIXES[u] != null) h = FIXES[u];
       for (var k = 0; k < PALETTE.length; k++) { var j = (h + k) % PALETTE.length; if (!pris[j]) { couleur[u] = j; break; } }
       if (couleur[u] == null) couleur[u] = h % PALETTE.length;
     });
@@ -139,7 +149,7 @@
       function dessine() {
         var cran = liste[etat.i], v = cran.v;
         barre.max = liste.length - 1; barre.value = etat.i;
-        dateEl.textContent = cran.lib + annee(v);
+        dateEl.textContent = cran.lib + annee(v, cran.lib);
         var unites = {}, de = {};
         carte.communes.forEach(function (c) {
           var u = uniteDe(frise, etat.mode, c.code, v, donnees);
@@ -151,14 +161,14 @@
           var u = de[c.code];
           if (u) c.v.forEach(function (w) { var x = de[w]; if (x && x.nom !== u.nom) (voisins[u.nom] = voisins[u.nom] || {})[x.nom] = 1; });
         });
-        var couleur = colore(unites, voisins), quoi = etat.mode === 'canton' ? 'canton' : 'district';
+        var couleur = colore(unites, voisins), quoi = QUOI[etat.mode][0];
         Array.prototype.forEach.call(fonds.children, function (p) {
           var c = parCode[p.dataset.code], u = de[c.code];
           p.style.fill = u ? PALETTE[couleur[u.nom]] : '';
           p.classList.toggle('sans', !u);
           p.querySelector('title').textContent = c.nom + ' — ' + (u
             ? (u.recent ? 'canton depuis 2015 : ' + u.liste : u.avant2015 ? 'canton d’avant la réforme de 2015 : ' + u.liste
-              : quoi + ' ' + (/^[AEIOUYÉÈ]/i.test(u.nom) ? 'd’' : 'de ') + u.nom + (u.debut || u.fin ? ' (' + (u.debut || '?') + ' – ' + (u.fin || '?') + ')' : ''))
+              : (etat.mode === 'region' ? u.nom : quoi + ' ' + (/^[AEIOUYÉÈ]/i.test(u.nom) ? 'd’' : 'de ') + u.nom) + (u.debut || u.fin ? ' (' + (u.debut || '?') + ' – ' + (u.fin || '?') + ')' : ''))
             : 'pas de ' + quoi + ' relevé à cette date');
         });
         // étiquettes : nom de l'unité au chef-lieu (ou à la plus grande commune de l'unité), noms des communes
@@ -171,7 +181,7 @@
           }
           var ici = chef || unites[u].slice().sort(function (a, b) { return b.r - a.r; })[0];
           if (chef) t += '<circle class="pt-chef" cx="' + chef.lx + '" cy="' + chef.ly + '"/>';
-          t += '<text class="etiq-unite" data-x="' + ici.lx + '" data-y="' + ici.ly + '">' + esc(u) + '</text>';
+          t += '<text class="etiq-unite" data-x="' + ici.lx + '" data-y="' + ici.ly + '">' + esc(court(u)) + '</text>';
           unites[u].forEach(function (c) { if (c !== ici) t += '<text class="etiq-commune" data-x="' + c.lx + '" data-y="' + c.ly + '" data-r="' + c.r + '">' + esc(c.nom) + '</text>'; });
         });
         carte.communes.forEach(function (c) { if (!de[c.code]) t += '<text class="etiq-commune" data-x="' + c.lx + '" data-y="' + c.ly + '" data-r="' + c.r + '">' + esc(c.nom) + '</text>'; });
@@ -180,11 +190,13 @@
         liseres.innerHTML = ch ? '<path class="lisere choisi" d="' + ch.path + '"/>' : '';
         place();
         var n = Object.keys(unites).length, sans = carte.communes.filter(function (c) { return !de[c.code]; }).length;
-        legende.innerHTML = '<span>' + n + ' ' + quoi + (n > 1 ? 's' : '') + '</span>' +
+        legende.innerHTML = '<span>' + n + ' ' + QUOI[etat.mode][n > 1 ? 1 : 0] + '</span>' +
           (sans ? '<span><i class="leg leg-sans"></i>' + sans + ' commune' + (sans > 1 ? 's' : '') + ' sans ' + quoi + ' relevé à cette date</span>' : '') +
           '<span>Cliquez une commune pour l’afficher dans le tableau</span>' +
-          '<span class="credit">Contours : IGN Admin Express (Licence ouverte) · ' + (etat.mode === 'canton'
-            ? 'cantons : AD de Vaucluse (1790-an X), INSEE (avant 2015), carte des cantons de 2015' : 'districts : AD de Vaucluse (1790-an IV)') + '</span>';
+          '<span class="credit">Contours : IGN Admin Express (Licence ouverte) · ' + ({
+            canton: 'cantons : AD de Vaucluse (1790-an X), INSEE (avant 2015), carte des cantons de 2015',
+            district: 'districts : AD de Vaucluse (1790-an IV)',
+            region: 'avant la Révolution : carte des AD de Vaucluse (série L) ; départements : AD de Vaucluse (création le 25 juin 1793, districts du 20 août 1793)' })[etat.mode] + '</span>';
         if (opts.memorise) opts.memorise({ mode: etat.mode, date: cran.lib });
       }
 
