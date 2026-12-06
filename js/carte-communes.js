@@ -1,14 +1,14 @@
-/* GENEAddict — carte des communes d'un département (onglet Communes), pour l'instant le Vaucluse.
+/* GENEAddict — carte des communes d'un département (onglet Communes) : Vaucluse, Côtes-d'Armor, Finistère.
  *
  * Les communes sont colorées par canton ou par district à la date choisie sur la barrette : on voit la carte
- * telle qu'elle était, par exemple, en l'an III. Dernier cran (cantons) : les cantons d'avant la réforme de 2015.
- * Contours : data/carte-84.js (outils/carte-communes.py) ; périodes : frise de data/communes.js (outils/communes.js).
+ * telle qu'elle était, par exemple, en l'an III. Dernier cran (cantons) : les cantons depuis la réforme de 2015.
+ * Contours : data/carte-<dep>.js (outils/carte-communes.py) ; périodes : frise de data/communes.js (outils/communes.js).
  * Même style, même zoom et même déplacement que la carte des départements de l'onglet Archives (GA_CARTE_UI.zoomable). */
 (function (root) {
   'use strict';
 
   var esc = function (s) { return root.GA_UI.esc(s); };
-  var VERSION_CARTE = '2026-12-06a';
+  var VERSION_CARTE = '2026-12-06b';
   var CHARGEES = {};
   var AVANT_2015 = 9999, DEPUIS_2015 = 10000;
   // couleurs franches mais assez sombres pour le texte clair, deux unités voisines n'ont jamais la même
@@ -22,6 +22,12 @@
     'Avignon et Comtat réunis à la France': 'Avignon et Comtat réunis' };
   function court(u) { return COURT[u] || u.replace(/^Terres adjacentes de Provence \((.)(.*)\)$/, function (m, a, b) { return a.toUpperCase() + b; }).replace(/^Provence, v/, 'V'); }
   var MODES = { region: 'Région', district: 'Districts', canton: 'Cantons' }; // dans l'ordre chronologique
+  var SOURCES = { // crédit des périodes, par département et par mode
+    '84': { canton: 'cantons : AD de Vaucluse (1790-an X), Wikipédia (an X-2015), carte des cantons de 2015',
+      district: 'districts : AD de Vaucluse (1790-an IV)',
+      region: 'avant la Révolution : carte des AD de Vaucluse (série L) ; départements : AD de Vaucluse (création le 25 juin 1793, districts du 20 août 1793)' },
+    '22': { canton: 'cantons : Wikipédia, infobretagne (an X-2015), INSEE (2014), Wikipédia (depuis 2015)' },
+    '29': { canton: 'cantons : Wikipédia, FranceArchives (an X-2015), INSEE (2014), Wikipédia (depuis 2015)' } };
   var QUOI = { region: ['territoire', 'territoires'], district: ['district', 'districts'], canton: ['canton', 'cantons'] };
 
   function chargeContours(dep) {
@@ -104,7 +110,8 @@
     frise.ct2015 = frise.ct2015 || donnees.ad[opts.dep].ct2015;
     conteneur.innerHTML = '<div class="vide discret">Chargement de la carte…</div>';
     chargeContours(opts.dep).then(function (carte) {
-      var etat = { mode: MODES[opts.mode] ? opts.mode : 'canton', choisi: opts.choisi || '' };
+      var modes = Object.keys(MODES).filter(function (m) { return frise[m]; }); // modes relevés pour ce département
+      var etat = { mode: modes.indexOf(opts.mode) >= 0 ? opts.mode : 'canton', choisi: opts.choisi || '' };
       var liste = crans(frise, etat.mode);
       var i0 = liste.findIndex(function (c) { return c.lib === opts.date; });
       etat.i = i0 >= 0 ? i0 : Math.max(0, liste.findIndex(function (c) { return c.lib === 'an III'; }));
@@ -113,7 +120,7 @@
 
       conteneur.innerHTML =
         '<div class="carte-communes-outils">' +
-        '<span class="choix-mode">' + Object.keys(MODES).map(function (m) {
+        '<span class="choix-mode"' + (modes.length > 1 ? '' : ' hidden') + '>' + modes.map(function (m) {
           return '<label><input type="radio" name="mode-carte" value="' + m + '"' + (m === etat.mode ? ' checked' : '') + '> ' + MODES[m] + '</label>';
         }).join('') + '</span>' +
         '<button type="button" class="btn-icone" data-pas="-1" title="Date précédente">◀</button>' +
@@ -157,7 +164,7 @@
         barre.max = liste.length - 1; barre.value = etat.i;
         dateEl.textContent = cran.lib + annee(v, cran.lib);
         // mars-septembre 1791 : districts créés par l'Assemblée électorale de Vaucluse, avant la réunion à la France
-        if (etat.mode === 'district' && v < 1791.7) dateEl.textContent += v < 1791 ? '' : ' · districts des États réunis d’Avignon et du Comtat, pas encore français';
+        if (opts.dep === '84' && etat.mode === 'district' && v < 1791.7) dateEl.textContent += v < 1791 ? '' : ' · districts des États réunis d’Avignon et du Comtat, pas encore français';
         var unites = {}, de = {};
         carte.communes.forEach(function (c) {
           var u = uniteDe(frise, etat.mode, c.code, v, donnees);
@@ -184,7 +191,7 @@
         Object.keys(unites).forEach(function (u) {
           var morceaux = u.split(' / '), chef = null;
           for (var k = morceaux.length - 1; k >= 0 && !chef; k--) {
-            var m = parNom[norm(morceaux[k].replace(/-(\d+|Nord|Sud|Est|Ouest|Centre)$/, ''))];
+            var m = parNom[norm(morceaux[k].replace(/ \(.*\)$/, '').replace(/-(\d+|Nord|Sud|Est|Ouest|Centre)$/, ''))];
             if (m && unites[u].indexOf(m) >= 0) chef = m;
           }
           var ici = chef || unites[u].slice().sort(function (a, b) { return b.r - a.r; })[0];
@@ -202,10 +209,7 @@
         legende.innerHTML = '<span>' + n + ' ' + QUOI[etat.mode][n > 1 ? 1 : 0] + '</span>' +
           (sans ? '<span><i class="leg leg-sans"></i>' + sans + ' commune' + (sans > 1 ? 's' : '') + ' sans ' + quoi + ' relevé à cette date</span>' : '') +
           '<span>Cliquez une commune pour l’afficher dans le tableau</span>' +
-          '<span class="credit">Contours : IGN Admin Express (Licence ouverte) · ' + ({
-            canton: 'cantons : AD de Vaucluse (1790-an X), INSEE (avant 2015), carte des cantons de 2015',
-            district: 'districts : AD de Vaucluse (1790-an IV)',
-            region: 'avant la Révolution : carte des AD de Vaucluse (série L) ; départements : AD de Vaucluse (création le 25 juin 1793, districts du 20 août 1793)' })[etat.mode] + '</span>';
+          '<span class="credit">Contours : IGN Admin Express (Licence ouverte) · ' + ((SOURCES[opts.dep] || {})[etat.mode] || '') + '</span>';
         if (opts.memorise) opts.memorise({ mode: etat.mode, date: cran.lib });
       }
 

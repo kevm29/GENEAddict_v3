@@ -393,8 +393,21 @@ fs.mkdirSync(OUT, { recursive: true });
   await page.dispatchEvent('.carte-communes .commune[data-code="' + sarrCode + '"]', 'click'); await page.waitForTimeout(300);
   ok(await page.inputValue('[name=q]') === 'Sarrians' && /Sarrians/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)) &&
     await page.$('.carte-communes .lisere.choisi'), 'Communes : clic sur la carte → commune dans le tableau');
-  await page.selectOption('[name=dep]', '29'); await page.waitForTimeout(300);
-  ok(await page.$eval('.panneau-carte-communes', (e) => e.hidden), 'Communes : carte masquée pour un autre département');
+  // cartes du Finistère et des Côtes-d'Armor : cantons de l'an X à aujourd'hui (pas de mode Région ni Districts)
+  await page.fill('[name=q]', ''); await page.selectOption('[name=dep]', '29'); await page.waitForSelector('.carte-communes .commune[data-code="29019"]');
+  const leg29 = async () => (await page.$eval('.date-carte', (e) => e.textContent)) + ' | ' + (await page.$eval('.legende-communes', (e) => e.textContent));
+  ok(/^7 brumaire an X .* 43 cantons/.test(await leg29()) && await page.$eval('.choix-mode', (e) => e.hidden) &&
+    (await page.$$('.carte-communes .commune')).length > 250 && !(await page.$('.carte-communes .commune.sans')), 'Communes : carte du Finistère, 43 cantons en l\'an X');
+  await page.evaluate(() => { const r = document.querySelector('.barrette'); r.value = r.max; r.dispatchEvent(new Event('input')); });
+  ok(/^depuis 2015 .* 27 cantons/.test(await leg29()), 'Communes : Finistère, 27 cantons depuis 2015');
+  await page.click('[data-pas="-1"]');
+  ok(/^27 février 1991 .* 54 cantons/.test(await leg29()) && /Brest \(10 cantons\)/.test(await page.$eval('.carte-communes .etiquettes', (e) => e.textContent)), 'Communes : Finistère, 54 cantons en 1991 (Brest en dix)');
+  await page.selectOption('[name=dep]', '22'); await page.waitForSelector('.carte-communes .commune[data-code="22278"]');
+  ok(/^an X .* 47 cantons/.test(await leg29()), 'Communes : carte des Côtes-d\'Armor, 47 cantons en l\'an X');
+  await page.evaluate(() => { const r = document.querySelector('.barrette'); r.value = 1; r.dispatchEvent(new Event('input')); });
+  ok(/^22 août 1821 .* 48 cantons/.test(await leg29()) && /Étables/.test(await page.$eval('.carte-communes .etiquettes', (e) => e.textContent)), 'Communes : Côtes-d\'Armor, canton d\'Étables en 1821');
+  await page.selectOption('[name=dep]', '01'); await page.waitForTimeout(300);
+  ok(await page.$eval('.panneau-carte-communes', (e) => e.hidden), 'Communes : carte masquée pour un département sans carte');
   await page.selectOption('[name=dep]', ''); await page.waitForTimeout(200);
   await page.fill('[name=q]', 'Bothoa'); await page.waitForTimeout(400);
   ok(/Saint-Nicolas-du-Pélem/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)), 'Communes : commune disparue avant 1943 citée par les AD 22');

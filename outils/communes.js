@@ -299,8 +299,11 @@ function cleDate(t) { // date révolutionnaire ou grégorienne → nombre (pour 
 }
 // Frise pour la carte du Vaucluse (onglet Communes) : par commune, [nom, début, fin] avec des dates numériques.
 // Deux périodes qui se touchent sans date connue (« Vaucluse » puis « Avignon ») sont réunies en « Vaucluse / Avignon ».
-const FRISE84 = { canton: {}, district: {}, region: {}, libelles: {} };
-function frise84(mode, c, periodes) {
+const FRISES = {}; // par département
+const nouvelleFrise = () => ({ canton: {}, district: {}, region: {}, libelles: {} });
+const FRISE84 = (FRISES['84'] = nouvelleFrise());
+function frise84(mode, c, periodes, dep = '84') {
+  const F = (FRISES[dep] = FRISES[dep] || nouvelleFrise());
   const p = [];
   periodes.slice().sort((a, b) => (a[1] ? cleDate(a[1]) : cleDate(a[2]) - 0.001) - (b[1] ? cleDate(b[1]) : cleDate(b[2]) - 0.001)).forEach(([n, d, f]) => {
     const prec = p[p.length - 1];
@@ -310,9 +313,9 @@ function frise84(mode, c, periodes) {
   p.forEach((x, i) => { // bornes inconnues : début 1790, fin à la période suivante ou à l'an IV
     if (x.d == null) x.d = i ? p[i - 1].f : '1790';
     if (x.f == null) x.f = p[i + 1] ? p[i + 1].d : 'an IV';
-    FRISE84.libelles[cleDate(x.d).toFixed(4)] = x.d;
+    F.libelles[cleDate(x.d).toFixed(4)] = x.d;
   });
-  FRISE84[mode][c] = p.map((x) => [x.n, +cleDate(x.d).toFixed(4), +cleDate(x.f).toFixed(4)]);
+  F[mode][c] = p.map((x) => [x.n, +cleDate(x.d).toFixed(4), +cleDate(x.f).toFixed(4)]);
 }
 
 // ---- Vaucluse : districts de 1790 à l'an IV (pages « Composition des districts » fournies par Kévin) ----
@@ -541,6 +544,7 @@ function cantonsHistoire(dep, fichier) {
     }));
     const tout = ren.concat(p).sort((a, b) => cleDate(a[1]) - cleDate(b[1]) || cleDate(a[2]) - cleDate(b[2]));
     ajoute(dep, c, ligneBureaux('Canton', enClair(fusionPeriodes(tout)), [...new Set(notes[c] || [])]));
+    frise84('canton', c, tout, dep); // carte du département
   });
 }
 cantonsHistoire('22', 'ad22-cantons-histoire.txt');
@@ -585,7 +589,10 @@ Object.values(ad).forEach(({ c: parCommune }) => Object.entries(parCommune).forE
   parCommune[k] = sortie.map((l) => l.slice(0, l[3] ? 4 : 3));
 }));
 
-ad['84'].frise = FRISE84;
+Object.entries(FRISES).forEach(([dep, F]) => { // modes sans données retirés
+  ['canton', 'district', 'region'].forEach((m) => { if (!Object.keys(F[m]).length) delete F[m]; });
+  ad[dep].frise = F;
+});
 // ---- Cantons depuis la réforme de 2015 : 84 (carte fournie par Kévin), 22 et 29 (Wikipédia) ----
 // Remarque « Commune : … » rattachée à cette commune seulement (partage d'Avignon, de Brest, de Quimper…).
 function cantons2015(dep, fichier) {

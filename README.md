@@ -163,6 +163,13 @@ communes créées plus tard) restent grises. Un clic sur une commune l'affiche d
 (Licence ouverte), via france-geojson, avec les 11 communes de la Drôme passées par les districts et cantons du Vaucluse
 (`outils/carte-communes.py` → `data/carte-84.js`) ; les périodes viennent de la « frise » produite par `outils/communes.js`.
 
+**Cartes des Côtes-d'Armor et du Finistère** : même icône avec le 22 ou le 29, en mode Cantons seulement (pas encore de
+districts) : 22 → an X (47 cantons), 22 août 1821 (Étables), 1836, 1881, 1957 (changements de nom), 20 janvier 1982
+(Saint-Brieuc en six : 52 cantons), depuis 2015 (27) ; 29 → 7 brumaire an X (43), an XI, 1829, 1924, 23 juillet 1973,
+15 janvier 1982, 22 janvier 1985, 27 février 1991 (54), depuis 2015 (27). Les communes fusionnées depuis la date des
+contours sont réunies dans la commune actuelle : `python3 outils/carte-communes.py <france-geojson> 22 data/carte-22.js`
+(idem 29 et 84 ; lancer après `outils/communes.js`, qui fournit la liste des communes).
+
 Présentation commune : les bureaux s'affichent dans l'ordre, séparés par « / » ; au survol, les dates de chaque
 bureau, son historique et les remarques des AD propres à la commune (relues : sans les renvois à l'aide en ligne ou à la
 salle de lecture des AD). Pour les municipalités de canton : le canton, avec au survol les cotes, le lieu de conservation

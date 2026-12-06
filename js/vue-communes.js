@@ -13,7 +13,7 @@
       .replace(/\bste\b/g, 'sainte').replace(/\bst\b/g, 'saint').replace(/\s+/g, ' ').trim();
   }
 
-  var VERSION_DONNEES = '2026-12-06q';
+  var VERSION_DONNEES = '2026-12-06r';
 
   /* Ancien format (data/communes.js d'avant le 05/12/2026 : Côtes-d'Armor seulement, champ ad22). */
   function adDepuisAncien(a) {
@@ -173,7 +173,7 @@
       '<select name="dep"><option value="">Tous les départements</option></select>' +
       '<label class="case-am"><input type="checkbox" name="am"' + (route.params.am ? ' checked' : '') + '> avec archives communales</label>' +
       '<label class="case-am" title="Communes fusionnées, absorbées ou renommées depuis 1943 (INSEE)"><input type="checkbox" name="anc"' + (route.params.anc === '0' ? '' : ' checked') + '> communes disparues</label>' +
-      '<button type="button" class="btn-icone btn-carte-communes" hidden title="Carte des cantons et des districts à une date choisie">' + root.GA_CARTE_COMMUNES_UI.ICONE + '</button></div>' +
+      '<button type="button" class="btn-icone btn-carte-communes" hidden title="Carte des communes à une date choisie (cantons, districts…)">' + root.GA_CARTE_COMMUNES_UI.ICONE + '</button></div>' +
       '<div class="carte panneau-carte-communes" hidden></div>' +
       '<div class="resultats-communes"><div class="carte vide">Chargement de la liste des communes…</div></div>';
     var champ = U.$('[name=q]', racine), sel = U.$('[name=dep]', racine), caseAM = U.$('[name=am]', racine), caseAnc = U.$('[name=anc]', racine);
