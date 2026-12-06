@@ -293,14 +293,18 @@ fs.mkdirSync(OUT, { recursive: true });
   // Côtes-d'Armor : canton d'avant 2015 et bureaux 3 Q / 4 Q (annexes des AD 22)
   await page.fill('[name=q]', 'Allineuc'); await page.waitForTimeout(400);
   const alli = await page.$eval('.table-communes tbody tr', (r) => r.innerText);
-  ok(/Canton : Uzel/.test(alli) && /Enregistrement \(3 Q\) : Uzel \/ Loudéac/.test(alli) && /Hypothèques \(4 Q\) : Loudéac/.test(alli),
+  ok(/Cantons? : Uzel/.test(alli) && /Enregistrement \(3 Q\) : Uzel \/ Loudéac/.test(alli) && /Hypothèques \(4 Q\) : Loudéac/.test(alli),
     'Communes : canton de 2014 et bureaux d\'enregistrement / hypothèques (22)');
   ok(!(await page.$('.table-communes th[data-tri=insee]')) && !/INSEE/.test(await page.$eval('.table-communes thead', (e) => e.innerText)), 'Communes : pas de colonne INSEE');
   ok(!(await page.$('.table-communes th[data-tri=canton]')), 'Communes : le canton est dans le bloc des bureaux, plus en colonne');
+  await page.fill('[name=q]', 'Plomelin'); await page.waitForTimeout(400);
+  ok(/Cantons : Quimper \/ Quimper-1 \/ Quimper-3/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)), 'Communes : cantons du Finistère de l\'an X à aujourd\'hui (29)');
+  await page.fill('[name=q]', 'Plédran'); await page.waitForTimeout(400);
+  ok(/Cantons : Saint-Brieuc-Sud \/ Ploufragan\n/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)), 'Communes : cantons des Côtes-d\'Armor, 1982 et 2015 (22)');
   await page.fill('[name=q]', 'Argol'); await page.waitForTimeout(400);
   const argol = await page.$eval('.table-communes tbody tr', (r) => r.innerText);
   await page.fill('[name=q]', 'Allineuc'); await page.waitForTimeout(400);
-  ok(!(await page.$('.bureaux-ad details')) && /bureau/i.test(await page.$eval('.bureaux-ad span.survol', (e) => e.title)),
+  ok(!(await page.$('.bureaux-ad details')) && (await page.$$eval('.bureaux-ad span.survol', (l) => l.map((e) => e.title))).some((t) => /bureau/i.test(t)),
     'Communes : observations des AD au survol du lieu');
   await page.fill('[name=q]', 'Brest'); await page.selectOption('[name=dep]', '29').catch(() => {}); await page.waitForTimeout(400);
   const brest29 = await page.$eval('.table-communes tbody tr', (r) => r.innerText);

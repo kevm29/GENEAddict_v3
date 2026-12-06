@@ -1,0 +1,33 @@
+# Côtes-d'Armor — cantons de l'an X à 2015 (avant le canton INSEE de 2014, qui termine chaque ligne jusqu'en 2015).
+# Sources : https://fr.wikipedia.org/wiki/Liste_des_cantons_des_Côtes-d'Armor (donnée par Kévin le 06/12/2026) et articles des cantons ;
+# infobretagne.com (cantons d'Étables-sur-Mer, Lanvollon, Plouha, Saint-Brieuc) ; Geneawiki (canton de Ploufragan).
+# DEBUT|date de départ des cantons (an X, 1801)
+# N|canton de 2014|ancien nom|date du changement de nom (ou du transfert de chef-lieu)|remarque
+# C|commune|canton|début|fin|remarque   (périodes avant le canton de 2014 ; celui-ci prend la suite à la dernière fin)
+DEBUT|an X
+N|Caulnes|Saint-Jouan-de-l'Isle|1881|chef-lieu transféré de Saint-Jouan-de-l'Isle à Caulnes en 1881 (1882 selon l'article du canton)
+N|Mûr-de-Bretagne|Mur|1957|
+N|Saint-Nicolas-du-Pélem|Bothoa|1836|
+# 1821 (ordonnance du 22 août) : canton d'Étables créé aux dépens de Lanvollon (Étables, d'où Binic est détaché la même année), Châtelaudren (Lantic) et Plouha (Plourhan, Saint-Quay, Tréveneuc)
+C|Binic-Étables-sur-Mer|Lanvollon|an X|22 août 1821|Binic détaché d'Étables en 1821
+C|Lantic|Châtelaudren|an X|22 août 1821|
+C|Plourhan|Plouha|an X|22 août 1821|
+C|Saint-Quay-Portrieux|Plouha|an X|22 août 1821|
+C|Tréveneuc|Plouha|an X|22 août 1821|
+# 1982 (décret du 20 janvier) : cantons de Saint-Brieuc-Ouest, Plérin, Ploufragan et Langueux détachés de Saint-Brieuc-Nord et -Sud.
+# Saint-Brieuc-Nord comprend depuis l'an X La Méaugon, Plérin, Ploufragan, Pordic, Saint-Brieuc et Trémuson (infobretagne) ;
+# les autres communes des nouveaux cantons venaient donc de Saint-Brieuc-Sud (déduit).
+C|Saint-Brieuc|Saint-Brieuc-Nord|an X|20 janvier 1982|
+C|Saint-Brieuc|Saint-Brieuc-Sud|an X|20 janvier 1982|Saint-Brieuc-Sud s'appelait auparavant Saint-Brieuc-Midi
+C|Plérin|Saint-Brieuc-Nord|an X|20 janvier 1982|
+C|Pordic|Saint-Brieuc-Nord|an X|20 janvier 1982|
+C|Trémuson|Saint-Brieuc-Nord|an X|20 janvier 1982|
+C|La Méaugon|Saint-Brieuc-Nord|an X|20 janvier 1982|
+C|Ploufragan|Saint-Brieuc-Nord|an X|20 janvier 1982|
+C|Plédran|Saint-Brieuc-Sud|an X|20 janvier 1982|déduit : commune du nouveau canton de Ploufragan absente de Saint-Brieuc-Nord
+C|Saint-Donan|Saint-Brieuc-Sud|an X|20 janvier 1982|déduit : commune du nouveau canton de Ploufragan absente de Saint-Brieuc-Nord
+C|Saint-Julien|Saint-Brieuc-Sud|an X|20 janvier 1982|déduit : commune du nouveau canton de Ploufragan absente de Saint-Brieuc-Nord
+C|Langueux|Saint-Brieuc-Sud|an X|20 janvier 1982|déduit : canton de Langueux détaché de Saint-Brieuc-Nord et -Sud
+C|Trégueux|Saint-Brieuc-Sud|an X|20 janvier 1982|déduit : canton de Langueux détaché de Saint-Brieuc-Nord et -Sud
+C|Hillion|Saint-Brieuc-Sud|an X|20 janvier 1982|déduit : canton de Langueux détaché de Saint-Brieuc-Nord et -Sud
+C|Yffiniac|Saint-Brieuc-Sud|an X|20 janvier 1982|déduit : canton de Langueux détaché de Saint-Brieuc-Nord et -Sud

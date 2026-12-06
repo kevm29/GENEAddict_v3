@@ -13,7 +13,7 @@
       .replace(/\bste\b/g, 'sainte').replace(/\bst\b/g, 'saint').replace(/\s+/g, ' ').trim();
   }
 
-  var VERSION_DONNEES = '2026-12-06p';
+  var VERSION_DONNEES = '2026-12-06q';
 
   /* Ancien format (data/communes.js d'avant le 05/12/2026 : Côtes-d'Armor seulement, champ ad22). */
   function adDepuisAncien(a) {

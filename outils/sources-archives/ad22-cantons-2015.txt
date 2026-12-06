@@ -1,0 +1,29 @@
+# Côtes-d'Armor — cantons depuis 2015 (décret n° 2014-168 du 17 février 2014, 27 cantons), d'après
+# https://fr.wikipedia.org/wiki/Liste_des_cantons_des_Côtes-d'Armor (communes actuelles). canton|communes|remarque
+Bégard|Bégard ; Berhet ; Brélidy ; Caouënnec-Lanvézéac ; Cavan ; Coatascorn ; Kermoroc'h ; Landebaëron ; Mantallot ; Pédernec ; Ploëzal ; Plouëc-du-Trieux ; Pluzunet ; Pontrieux ; Prat ; Quemper-Guézennec ; Quemperven ; Runan ; Saint-Clet ; Saint-Laurent ; Squiffiec ; Tonquédec ; Trégonneau|
+Broons|Broons ; Caulnes ; La Chapelle-Blanche ; Éréac ; Gomené ; Guenroc ; Guitté ; Illifaut ; Lanrelas ; Laurenan ; Loscouët-sur-Meu ; Mégrit ; Merdrignac ; Mérillac ; Plumaudan ; Plumaugat ; Rouillac ; Saint-Jouan-de-l'Isle ; Saint-Launeuc ; Saint-Maden ; Saint-Vran ; Sévignac ; Trédias ; Trémeur ; Trémorel ; Yvignac-la-Tour|
+Callac|Belle-Isle-en-Terre ; Bourbriac ; Bulat-Pestivien ; Calanhel ; Callac ; Carnoët ; La Chapelle-Neuve ; Coadout ; Duault ; Gurunhuel ; Kerien ; Kerpert ; Loc-Envel ; Lohuec ; Louargat ; Maël-Pestivien ; Magoar ; Moustéru ; Plésidy ; Plougonver ; Plourac'h ; Plusquellec ; Pont-Melvez ; Saint-Adrien ; Saint-Nicodème ; Saint-Servais ; Senven-Léhart ; Tréglamus|
+Dinan|Aucaleuc ; Dinan ; Quévert ; Trélivan ; Vildé-Guingalan|
+Guingamp|Goudelin ; Grâces ; Guingamp ; Le Merzer ; Pabu ; Plouisy ; Ploumagoar ; Pommerit-le-Vicomte ; Saint-Agathon|
+Lamballe-Armor|Andel ; Coëtmieux ; Hénansal ; Lamballe-Armor ; Landéhen ; La Malhoure ; Noyal ; Pommeret ; Quintenic ; Saint-Rieul|Lamballe-Armor : partagée entre les cantons de Lamballe-Armor et de Pléneuf-Val-André
+Lannion|Lannion ; Ploulec'h ; Rospez|
+Lanvallay|Bobital ; Brusvily ; Calorguen ; Les Champs-Géraux ; Évran ; Le Hinglé ; Lanvallay ; Pleudihen-sur-Rance ; Plouasne ; Le Quiou ; Saint-André-des-Eaux ; Saint-Carné ; Saint-Hélen ; Saint-Judoce ; Saint-Juvat ; Tréfumel ; Trévron|
+Loudéac|Le Cambout ; La Chèze ; Coëtlogon ; Loudéac ; Plémet ; Plumieux ; La Prénessaye ; Saint-Barnabé ; Saint-Étienne-du-Gué-de-l'Isle ; Saint-Maudan|
+Guerlédan|Allineuc ; Caurel ; Corlay ; Gausson ; Grâce-Uzel ; Le Haut-Corlay ; Hémonstoir ; Merléac ; La Motte ; Guerlédan ; Plouguenast-Langast ; Plussulien ; Le Quillio ; Saint-Caradec ; Saint-Connec ; Saint-Gilles-Vieux-Marché ; Saint-Hervé ; Saint-Martin-des-Prés ; Saint-Mayeux ; Saint-Thélo ; Trévé ; Uzel|
+Paimpol|Île-de-Bréhat ; Kerfot ; Lanleff ; Lanloup ; Paimpol ; Pléhédel ; Ploubazlanec ; Plouézec ; Plourivo ; Yvias|
+Perros-Guirec|Kermaria-Sulard ; Louannec ; Perros-Guirec ; Pleumeur-Bodou ; Saint-Quay-Perros ; Trébeurden ; Trégastel ; Trélévern ; Trévou-Tréguignec|
+Plaintel|Le Bodéo ; Hénon ; Moncontour ; Plaintel ; Plémy ; Plœuc-L'Hermitage ; Quessoy ; Saint-Carreuc ; Trédaniel|
+Plancoët|Bourseul ; Corseul ; Créhen ; Landébia ; La Landec ; Languédias ; Languenan ; Plancoët ; Plélan-le-Petit ; Pléven ; Plorec-sur-Arguenon ; Pluduno ; Saint-Jacut-de-la-Mer ; Saint-Lormel ; Saint-Maudez ; Saint-Méloir-des-Bois ; Saint-Michel-de-Plélan ; Trébédan|
+Plélo|Boqueho ; Bringolo ; Châtelaudren-Plouagat ; Cohiniac ; Le Fœil ; La Harmoye ; Lanfains ; Lanrodec ; Le Leslay ; Plaine-Haute ; Plélo ; Plerneuf ; Plouvara ; Quintin ; Saint-Bihy ; Saint-Brandan ; Saint-Fiacre ; Saint-Gildas ; Saint-Jean-Kerdaniel ; Saint-Péver ; Trégomeur ; Le Vieux-Bourg|
+Plénée-Jugon|Bréhand ; Jugon-les-Lacs ; Le Mené ; Penguily ; Plédéliac ; Plénée-Jugon ; Plestan ; Saint-Glen ; Saint-Trimoël ; Tramain ; Trébry|
+Pléneuf-Val-André|La Bouillie ; Erquy ; Fréhel ; Hénanbihen ; Lamballe-Armor ; Matignon ; Pléboulle ; Pléneuf-Val-André ; Plévenon ; Plurien ; Ruca ; Saint-Alban ; Saint-Cast-le-Guildo ; Saint-Denoual ; Saint-Pôtan|
+Plérin|Plérin ; Pordic ; Trémuson|
+Pleslin-Trigavou|Beaussais-sur-Mer ; Lancieux ; Langrolay-sur-Rance ; Pleslin-Trigavou ; Plouër-sur-Rance ; Saint-Samson-sur-Rance ; Taden ; Tréméreuc ; La Vicomté-sur-Rance|
+Plestin-les-Grèves|Lanvellec ; Loguivy-Plougras ; Plestin-les-Grèves ; Plouaret ; Ploubezre ; Plougras ; Ploumilliau ; Plounérin ; Plounévez-Moëdec ; Plouzélambre ; Plufur ; Saint-Michel-en-Grève ; Trédrez-Locquémeau ; Tréduder ; Trégrom ; Trémel ; Le Vieux-Marché|
+Ploufragan|La Méaugon ; Plédran ; Ploufragan ; Saint-Donan ; Saint-Julien|
+Plouha|Binic-Étables-sur-Mer ; Le Faouët ; Gommenec'h ; Lannebert ; Lantic ; Lanvollon ; Pléguien ; Plouha ; Plourhan ; Pludual ; Saint-Gilles-les-Bois ; Saint-Quay-Portrieux ; Tréguidel ; Tréméven ; Tressignaux ; Tréveneuc ; Trévérec|
+Rostrenen|Canihuel ; Glomel ; Gouarec ; Kergrist-Moëlou ; Laniscat ; Lanrivain ; Lescouët-Gouarec ; Locarn ; Maël-Carhaix ; Mellionnec ; Le Moustoir ; Paule ; Perret ; Peumerit-Quintin ; Plélauff ; Plévin ; Plouguernével ; Plounévez-Quintin ; Rostrenen ; Saint-Connan ; Saint-Gelven ; Saint-Gilles-Pligeaux ; Saint-Igeaux ; Saint-Nicolas-du-Pélem ; Sainte-Tréphine ; Trébrivan ; Treffrin ; Trémargat ; Tréogan|
+Saint-Brieuc-1|Saint-Brieuc|Saint-Brieuc-1 : partie ouest de Saint-Brieuc
+Saint-Brieuc-2|Saint-Brieuc|Saint-Brieuc-2 : reste de Saint-Brieuc
+Trégueux|Hillion ; Langueux ; Trégueux ; Yffiniac|
+Tréguier|Camlez ; Coatréven ; Kerbors ; Langoat ; Lanmérin ; Lanmodez ; Lézardrieux ; Minihy-Tréguier ; Penvénan ; Pleubian ; Pleudaniel ; Pleumeur-Gautier ; Plougrescant ; Plouguiel ; La Roche-Jaudy ; Trédarzec ; Tréguier ; Trézény ; Troguéry|

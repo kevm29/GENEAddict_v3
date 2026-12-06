@@ -1,0 +1,29 @@
+# Finistère — cantons depuis 2015 (décret n° 2014-151 du 13 février 2014, 27 cantons), d'après
+# https://fr.wikipedia.org/wiki/Liste_des_cantons_du_Finistère (communes actuelles). canton|communes|remarque
+Brest-1|Brest|Brest : partagée entre Brest-1 à Brest-5
+Brest-2|Brest|
+Brest-3|Brest ; Plouzané|
+Brest-4|Brest ; Bohars ; Gouesnou ; Guilers|
+Brest-5|Brest|
+Briec|Briec ; Châteauneuf-du-Faou ; Le Cloître-Pleyben ; Coray ; Edern ; Gouézec ; Landrévarzec ; Landudal ; Langolen ; Lannédern ; Laz ; Lennon ; Leuhan ; Lothey ; Pleyben ; Saint-Goazec ; Saint-Thois ; Trégourez|
+Carhaix-Plouguer|Berrien ; Bolazec ; Botmeur ; Brasparts ; Brennilis ; Carhaix-Plouguer ; Cléden-Poher ; Collorec ; La Feuillée ; Huelgoat ; Kergloff ; Landeleau ; Lopérec ; Loqueffret ; Motreff ; Plonévez-du-Faou ; Plounévézel ; Plouyé ; Poullaouen ; Saint-Hernin ; Saint-Rivoal ; Scrignac ; Spézet|
+Concarneau|Concarneau ; Elliant ; Melgven ; Rosporden ; Saint-Yvi ; Tourc'h|
+Crozon|Argol ; Camaret-sur-Mer ; Cast ; Châteaulin ; Crozon ; Dinéault ; Landévennec ; Lanvéoc ; Ploéven ; Plomodiern ; Plonévez-Porzay ; Port-Launay ; Quéménéven ; Roscanvel ; Saint-Coulitz ; Saint-Nic ; Telgruc-sur-Mer ; Trégarvan|
+Douarnenez|Audierne ; Beuzec-Cap-Sizun ; Cléden-Cap-Sizun ; Confort-Meilars ; Douarnenez ; Goulien ; Île-de-Sein ; Le Juch ; Kerlaz ; Mahalon ; Plogoff ; Plouhinec ; Pont-Croix ; Pouldergat ; Poullan-sur-Mer ; Primelin|
+Fouesnant|Bénodet ; Clohars-Fouesnant ; Ergué-Gabéric ; La Forêt-Fouesnant ; Fouesnant ; Gouesnach ; Pleuven ; Saint-Évarzec|
+Guipavas|Guipavas ; Plougastel-Daoulas ; Le Relecq-Kerhuon|
+Landerneau|La Forest-Landerneau ; Landerneau ; Lanneuffret ; Pencran ; Plouédern ; La Roche-Maurice ; Saint-Divy ; Saint-Thonan ; Trémaouézan|
+Landivisiau|Bodilis ; Commana ; Guiclan ; Guimiliau ; Lampaul-Guimiliau ; Landivisiau ; Loc-Éguiner ; Locmélar ; Plougar ; Plougourvest ; Plounéventer ; Plouvorn ; Plouzévédé ; Saint-Derrien ; Saint-Sauveur ; Saint-Servais ; Saint-Vougay ; Sizun ; Trézilidé|
+Lesneven|Le Drennec ; Le Folgoët ; Goulven ; Guissény ; Kerlouan ; Kernilis ; Kernouës ; Lanarvily ; Lesneven ; Loc-Brévalaire ; Ploudaniel ; Plouguerneau ; Plouider ; Plounéour-Brignogan-Plages ; Saint-Frégant ; Saint-Méen ; Trégarantec|
+Moëlan-sur-Mer|Bannalec ; Moëlan-sur-Mer ; Névez ; Pont-Aven ; Riec-sur-Bélon ; Scaër ; Trégunc ; Le Trévoux|
+Morlaix|Carantec ; Henvic ; Locquénolé ; Morlaix ; Pleyber-Christ ; Plounéour-Ménez ; Saint-Martin-des-Champs ; Saint-Thégonnec Loc-Eguiner ; Sainte-Sève ; Taulé|
+Plabennec|Bourg-Blanc ; Coat-Méal ; Kersaint-Plabennec ; Lampaul-Ploudalmézeau ; Landéda ; Landunvez ; Lannilis ; Plabennec ; Ploudalmézeau ; Plouguin ; Plouvien ; Saint-Pabu ; Tréglonou|
+Plonéour-Lanvern|Combrit ; Gourlizon ; Guiler-sur-Goyen ; Île-Tudy ; Landudec ; Peumerit ; Plogastel-Saint-Germain ; Plomeur ; Plonéour-Lanvern ; Plovan ; Plozévet ; Pouldreuzic ; Saint-Jean-Trolimon ; Tréguennec ; Tréméoc ; Tréogat|
+Plouigneau|Botsorhel ; Le Cloître-Saint-Thégonnec ; Garlan ; Guerlesquin ; Guimaëc ; Lanmeur ; Lannéanou ; Locquirec ; Plouégat-Guérand ; Plouégat-Moysan ; Plouezoc'h ; Plougasnou ; Plougonven ; Plouigneau ; Plourin-lès-Morlaix ; Saint-Jean-du-Doigt|
+Pont-de-Buis-lès-Quimerc'h|Daoulas ; Dirinon ; Le Faou ; Hanvec ; L'Hôpital-Camfrout ; Irvillac ; Logonna-Daoulas ; Loperhet ; La Martyre ; Ploudiry ; Pont-de-Buis-lès-Quimerc'h ; Rosnoën ; Saint-Éloy ; Saint-Ségal ; Saint-Urbain ; Tréflévénez ; Le Tréhou|
+Pont-l'Abbé|Guilvinec ; Loctudy ; Penmarc'h ; Plobannalec-Lesconil ; Pont-l'Abbé ; Treffiagat|
+Quimper-1|Quimper ; Guengat ; Locronan ; Plogonnec ; Plomelin ; Plonéis ; Pluguffan|Quimper : partagée entre Quimper-1 et Quimper-2
+Quimper-2|Quimper|
+Quimperlé|Arzano ; Baye ; Clohars-Carnoët ; Guilligomarc'h ; Locunolé ; Mellac ; Querrien ; Quimperlé ; Rédéné ; Saint-Thurien ; Tréméven|
+Saint-Pol-de-Léon|Cléder ; Île-de-Batz ; Lanhouarneau ; Mespaul ; Plouénan ; Plouescat ; Plougoulm ; Plounévez-Lochrist ; Roscoff ; Saint-Pol-de-Léon ; Santec ; Sibiril ; Tréflaouénan ; Tréflez|
+Saint-Renan|Brélès ; Le Conquet ; Île-Molène ; Lampaul-Plouarzel ; Lanildut ; Lanrivoaré ; Locmaria-Plouzané ; Milizac-Guipronvel ; Ouessant ; Plouarzel ; Plougonvelin ; Ploumoguer ; Plourin-Ploudalmézeau ; Porspoder ; Saint-Renan ; Trébabu ; Tréouergat|

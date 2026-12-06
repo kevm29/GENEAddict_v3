@@ -1,0 +1,48 @@
+# Finistère — cantons de l'an X à 2015 (avant le canton INSEE de 2014, qui termine chaque ligne jusqu'en 2015).
+# Sources : https://fr.wikipedia.org/wiki/Liste_des_cantons_du_Finistère (donnée par Kévin le 06/12/2026) et articles des cantons et communes
+# (Brest, Quimper, Guipavas, Guilvinec, Briec…) ; FranceArchives (notaires du canton de Brest : composition de l'an X) ;
+# décret n° 91-211 du 27 février 1991 (Légifrance). Découpage initial : 7 brumaire an X (29 octobre 1801 ; « an IX » sur Wikipédia).
+# Formats : voir ad22-cantons-histoire.txt. « Brest (canton non précisé) » : décrets de 1973 et 1985 non lisibles en ligne (scans du JO).
+DEBUT|7 brumaire an X
+N|Lannilis|Plouguerneau|3 brumaire an XI|
+N|Plouigneau|Le Ponthou|29 avril 1829|
+# Brest : an X-1973 trois cantons (centre ; Saint-Martin, Lambézellec, Saint-Marc, Bohars, Gouesnou, Guilers ; Recouvrance, Saint-Pierre-Quilbignon),
+# 1973-1985 Brest-1 à -7, 1985-1991 Brest-1 à -8, puis les dix cantons de 1991 (INSEE 2014).
+C|Brest|Brest-1|7 brumaire an X|27 février 1991|
+C|Brest|Brest-2|7 brumaire an X|27 février 1991|
+C|Brest|Brest-3|7 brumaire an X|27 février 1991|
+C|Brest|Brest-4|23 juillet 1973|27 février 1991|
+C|Brest|Brest-5|23 juillet 1973|27 février 1991|
+C|Brest|Brest-6|23 juillet 1973|27 février 1991|
+C|Brest|Brest-7|23 juillet 1973|27 février 1991|
+C|Brest|Brest-8|22 janvier 1985|27 février 1991|
+C|Bohars|Brest-2|7 brumaire an X|23 juillet 1973|
+C|Bohars|Brest (canton non précisé)|23 juillet 1973|27 février 1991|Brest-4, -6, -7 ou -8 de 1973 à 1991 (décrets non lisibles en ligne)
+C|Gouesnou|Brest-2|7 brumaire an X|23 juillet 1973|
+C|Gouesnou|Brest (canton non précisé)|23 juillet 1973|27 février 1991|Brest-4, -6, -7 ou -8 de 1973 à 1991 (décrets non lisibles en ligne)
+C|Guilers|Brest-2|7 brumaire an X|23 juillet 1973|
+C|Guilers|Brest-1|23 juillet 1973|22 janvier 1985|
+C|Guilers|Brest (canton non précisé)|22 janvier 1985|27 février 1991|Brest-I ne garde que Plouzané en 1985 (décret non lisible en ligne)
+C|Plouzané|Saint-Renan|7 brumaire an X|23 juillet 1973|
+C|Plouzané|Brest-1|23 juillet 1973|27 février 1991|
+C|Guipavas|Landerneau|7 brumaire an X|23 juillet 1973|
+C|Guipavas|Brest-7|23 juillet 1973|22 janvier 1985|
+C|Le Relecq-Kerhuon|Landerneau|7 brumaire an X|23 juillet 1973|commune détachée de Guipavas en 1896
+C|Le Relecq-Kerhuon|Brest-7|23 juillet 1973|22 janvier 1985|
+# Quimper : un canton (Quimper, Ergué-Gabéric, Plomelin, Pluguffan) jusqu'en 1973, Quimper-1 et -2 de 1973 à 1985, puis Quimper-1, -2, -3
+C|Quimper|Quimper|7 brumaire an X|23 juillet 1973|Kerfeunteun, Ergué-Armel et Penhars réunis à Quimper en 1960
+C|Quimper|Quimper-1|23 juillet 1973|22 janvier 1985|
+C|Quimper|Quimper-2|23 juillet 1973|22 janvier 1985|
+C|Ergué-Gabéric|Quimper|7 brumaire an X|23 juillet 1973|
+C|Plomelin|Quimper|7 brumaire an X|23 juillet 1973|
+C|Plomelin|Quimper-1|23 juillet 1973|22 janvier 1985|
+C|Pluguffan|Quimper|7 brumaire an X|23 juillet 1973|
+C|Pluguffan|Quimper-1|23 juillet 1973|22 janvier 1985|
+# 1982 (décret du 15 janvier) : canton du Guilvinec détaché de Pont-l'Abbé
+C|Guilvinec|Pont-l'Abbé|7 brumaire an X|15 janvier 1982|
+C|Loctudy|Pont-l'Abbé|7 brumaire an X|15 janvier 1982|
+C|Penmarch|Pont-l'Abbé|7 brumaire an X|15 janvier 1982|
+C|Plobannalec-Lesconil|Pont-l'Abbé|7 brumaire an X|15 janvier 1982|
+C|Treffiagat|Pont-l'Abbé|7 brumaire an X|15 janvier 1982|
+# 1924 : Edern passe du canton de Pleyben à celui de Briec
+C|Edern|Pleyben|7 brumaire an X|1924|

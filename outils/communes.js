@@ -87,7 +87,7 @@ lignes.sort((a, b) => { const x = a.split('|'), y = b.split('|'); return x[1].lo
 
 // ---- Cantons de 2014 (avant la réforme de 2015) : table des noms + index dans chaque ligne (8e champ) ----
 const ct14 = {};
-lignesSource('insee-cantons-2014.txt').forEach(([code, cts]) => { if (cts) ct14[code] = cts.split(' / '); });
+lignesSource('insee-cantons-2014.txt').forEach(([code, cts]) => { if (cts) ct14[code] = cts.split(' / ').map((n) => n.replace(/^Quimper (\d)(?:er|e) Canton$/, 'Quimper-$1')); }); // Quimper : noms d'usage
 const cantons = [], idxCanton = {};
 const indexDe = (nom) => (nom in idxCanton ? idxCanton[nom] : (idxCanton[nom] = cantons.push(nom) - 1));
 let sansCanton = 0;
@@ -511,6 +511,40 @@ if (ad['26']) ad['26'].source = '';
   });
   FRISE84.libelles['1700.0000'] = 'avant la Révolution';
 }
+// ---- Côtes-d'Armor et Finistère : cantons de l'an X à 2015 (Wikipédia, infobretagne, FranceArchives) ----
+// Le canton INSEE de 2014 prolonge chaque ligne jusqu'en 2015 ; changements de nom (N) et périodes antérieures (C).
+function cantonsHistoire(dep, fichier) {
+  let debut = 'an X';
+  const noms = [], expl = {}, notes = {};
+  lignesSource(fichier).forEach((t) => {
+    if (t[0] === 'DEBUT') debut = t[1];
+    else if (t[0] === 'N') noms.push(t.slice(1));
+    else if (t[0] === 'C') {
+      const c = codeDe(dep, t[1]);
+      if (!c) { introuvables.push(dep + ' canton (histoire) ' + t[1]); return; }
+      (expl[c] = expl[c] || []).push([t[2], t[3], t[4]]);
+      if (t[5]) (notes[c] = notes[c] || []).push(t[5]);
+    }
+  });
+  lignes.forEach((l) => {
+    const t = l.split('|');
+    if (t[2] !== dep || t[4] || !ct14[t[0]]) return;
+    const c = t[0], en2014 = ct14[c], p = (expl[c] || []).map((x) => x.slice());
+    const fin = p.length ? p.reduce((m, x) => (cleDate(x[2]) > cleDate(m) ? x[2] : m), p[0][2]) : debut;
+    en2014.forEach((n) => { // prolonge le même canton, sinon nouvelle période jusqu'en 2015
+      const meme = p.find((x) => x[0] === n && x[2] === fin);
+      if (meme) meme[2] = '2015'; else p.push([n, fin, '2015']);
+    });
+    const ren = [];
+    p.forEach((x) => noms.forEach(([n, ancien, date, rem]) => { // ancien nom du canton avant la date
+      if (x[0] === n && cleDate(x[1]) < cleDate(date)) { ren.push([ancien, x[1], date]); x[1] = date; if (rem) (notes[c] = notes[c] || []).push(rem); }
+    }));
+    const tout = ren.concat(p).sort((a, b) => cleDate(a[1]) - cleDate(b[1]) || cleDate(a[2]) - cleDate(b[2]));
+    ajoute(dep, c, ligneBureaux('Canton', enClair(fusionPeriodes(tout)), [...new Set(notes[c] || [])]));
+  });
+}
+cantonsHistoire('22', 'ad22-cantons-histoire.txt');
+cantonsHistoire('29', 'ad29-cantons-histoire.txt');
 // ---- Fusion des doublons : une seule ligne par rubrique et par commune ----
 // (communes issues de plusieurs localités du relevé : Carhaix + Plouguer, Pleslin + Trigavou, Plonéour + Lanvern…)
 const nomDe = {};
@@ -552,19 +586,24 @@ Object.values(ad).forEach(({ c: parCommune }) => Object.entries(parCommune).forE
 }));
 
 ad['84'].frise = FRISE84;
-// ---- Vaucluse : cantons depuis la réforme de 2015 (carte des 17 cantons fournie par Kévin) ----
-{ const ct = {}, vues = {};
-  lignesSource('ad84-cantons-2015.txt').forEach(([canton, liste, rem]) => liste.split(' ; ').forEach((nom) => {
-    const c = codeDe('84', nom);
-    if (!c) { introuvables.push('84 canton 2015 ' + nom); return; }
+// ---- Cantons depuis la réforme de 2015 : 84 (carte fournie par Kévin), 22 et 29 (Wikipédia) ----
+// Remarque « Commune : … » rattachée à cette commune seulement (partage d'Avignon, de Brest, de Quimper…).
+function cantons2015(dep, fichier) {
+  const ct = {}, vues = {};
+  lignesSource(fichier).forEach(([canton, liste, rem]) => liste.split(' ; ').forEach((nom) => {
+    const c = codeDe(dep, nom);
+    if (!c) { introuvables.push(dep + ' canton 2015 ' + nom); return; }
     (ct[c] = ct[c] || { n: [], r: [] }).n.push(canton);
-    if (rem && nom === 'Avignon') ct[c].r.push(rem); // remarques sur le partage d'Avignon
+    if (rem && rem.startsWith(nom + ' : ') || rem && rem.startsWith(canton + ' : ') && nom === rem.split(' : ')[0].replace(/-\d+$/, '')) ct[c].r.push(rem);
     vues[c] = 1;
   }));
-  const manquent = lignes.filter((l) => { const t = l.split('|'); return t[2] === '84' && !t[4] && !vues[t[0]]; });
-  if (manquent.length) introuvables.push('84 sans canton 2015 : ' + manquent.map((l) => l.split('|')[1]).join(', '));
-  ad['84'].ct2015 = Object.fromEntries(Object.entries(ct).map(([c, o]) => [c, o.r.length ? [o.n, o.r] : [o.n]]));
+  const manquent = lignes.filter((l) => { const t = l.split('|'); return t[2] === dep && !t[4] && !vues[t[0]]; });
+  if (manquent.length) introuvables.push(dep + ' sans canton 2015 : ' + manquent.map((l) => l.split('|')[1]).join(', '));
+  (ad[dep] = ad[dep] || { c: {} }).ct2015 = Object.fromEntries(Object.entries(ct).map(([c, o]) => [c, o.r.length ? [o.n, [...new Set(o.r)]] : [o.n]]));
 }
+cantons2015('84', 'ad84-cantons-2015.txt');
+cantons2015('22', 'ad22-cantons-2015.txt');
+cantons2015('29', 'ad29-cantons-2015.txt');
 ad['84'].source = 'AD de Vaucluse : tableau des communes (bureaux de l\'enregistrement), carte des bureaux des hypothèques, état des fonds 6 L (municipalités de canton)';
 console.log('Bureaux AD : ' + Object.keys(ad).map((d) => d + ' → ' + Object.keys(ad[d].c).length + ' communes').join(', ') +
   ' ; 29 : ' + sansObjet29 + ' paroisses supprimées ignorées' + (introuvables.length ? '\n  introuvables : ' + introuvables.join(', ') : ''));

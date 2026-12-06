@@ -149,6 +149,9 @@ celui qui servait aux bureaux d'enregistrement), dans le même bloc que les bure
   successif (Bouches-du-Rhône, Drôme, Basses-Alpes, puis Vaucluse le 20 août 1793 ; canton de Suze-la-Rousse rendu à la Drôme en 1800).
   Les **cantons de l'an X** (arrêté du 7 frimaire an X, 22 cantons, `ad84-cantons-1801.txt` d'après Wikipédia) prolongent
   ceux de la Révolution jusqu'en 2015 (Avignon : Nord et Sud, puis Est et Ouest en 1973 ; contrôlés sur les cantons INSEE de 2014).
+  **Côtes-d'Armor et Finistère** : la ligne « Canton » part aussi de l'an X (`ad22-cantons-histoire.txt`, `ad29-cantons-histoire.txt` :
+  changements de nom, Étables 1821, Saint-Brieuc 1982, Brest 1973-1985-1991, Quimper 1973-1985, Guilvinec 1982, Edern 1924 ;
+  le canton INSEE de 2014 termine chaque ligne) et finit par le canton depuis 2015 (`ad22-cantons-2015.txt`, `ad29-cantons-2015.txt`).
   Les **cantons depuis 2015** (17 cantons, `ad84-cantons-2015.txt`, partage d'Avignon au survol) terminent la ligne « Canton ».
 
 **Carte du Vaucluse** : avec le département 84 choisi, l'icône de carte (après « communes disparues ») ouvre la carte
