@@ -121,7 +121,9 @@ const nomAD = (s) => { // « Bouillie (La) » → « La Bouillie », « Bréhat 
 const ALIAS = {
   22: { 'chams geraux': 'champs geraux', 'gommene': 'gomene', 'saint ygeaux': 'saint igeaux', 'loscoet sur meu': 'loscouet sur meu', 'pestivien': 'bulat pestivien' },
   29: { 'plouegat guerrand': 'plouegat guerand', 'plourin': 'plourin les morlaix', 'plourin ploudalmezeau': 'plourin' },
-  84: { 'vaucluse': 'fontaine de vaucluse', 'castellet': 'castellet en luberon', 'savoillans': 'savoillan' }
+  84: { 'vaucluse': 'fontaine de vaucluse', 'castellet': 'castellet en luberon', 'savoillans': 'savoillan', 'saumanes': 'saumane de vaucluse',
+    'beaumes': 'beaumes de venise', 'morieres': 'morieres les avignon' },
+  26: { 'rousset': 'rousset les vignes' }
 };
 const codeDe = (dep, nom) => {
   const m = cle[dep] || {}, act = actuelle[dep] || {};
@@ -292,6 +294,23 @@ lignesSource('ad84-6l-municipalites-canton.txt').forEach(([canton, liste, cotes,
       'https://earchives.vaucluse.fr/archives/show/FRAD084_egf_de-' + id]);
   });
 });
+// Vaucluse : districts de 1790 à 1793 (pages « Composition des districts » fournies par Kévin).
+// Une partie du district de l'Ouvèze est aujourd'hui dans la Drôme (Aubres, Bouchet, Les Pilles, Rochegude…).
+const ITALIQUE84 = 'Localité qui n\'avait pas le statut de commune ou fut commune éphémère';
+lignesSource('ad84-districts-1790-1793.txt').forEach(([district, descr, groupe, liste]) => {
+  liste.split(' ; ').forEach((brut) => {
+    const italique = brut.startsWith('*'), m = brut.replace(/^\*/, '').match(/^(.*?)(?: \((.*)\))?$/), nom = m[1];
+    let dep = '84', c = codeDe('84', nom);
+    if (!c) { dep = '26'; c = codeDe('26', nom); }
+    if (!c) { if (!italique) introuvables.push('84 district ' + nom); return; } // hameau ou ancienne paroisse sans commune
+    const notes = descr.split(' ¶ ').concat([groupe !== 'États pontificaux' && groupe !== 'Enclave dauphinoise' ? groupe : '']);
+    if (m[2]) notes.push(nom + ' : ' + m[2]);
+    if (italique) notes.push(nom + ' : ' + ITALIQUE84.charAt(0).toLowerCase() + ITALIQUE84.slice(1) + (nom === 'Morières' ? ' (commune en 1870)' : ''));
+    ajoute(dep, c, ['District (1790-1793)', district, notes.filter(Boolean).join('\n')], nom);
+  });
+});
+if (ad['26']) ad['26'].source = 'AD de Vaucluse, composition des districts de 1790 à 1793 (communes du district de l\'Ouvèze)';
+
 // ---- Fusion des doublons : une seule ligne par rubrique et par commune ----
 // (communes issues de plusieurs localités du relevé : Carhaix + Plouguer, Pleslin + Trigavou, Plonéour + Lanvern…)
 const nomDe = {};

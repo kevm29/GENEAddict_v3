@@ -133,6 +133,9 @@ celui qui servait aux bureaux d'enregistrement), dans le même bloc que les bure
 - **Vaucluse (84)** : enregistrement (19 Q), transcrit des 8 pages du tableau des communes (`ad84-3q-enregistrement.txt`),
   hypothèques avant 1927 (Apt, Avignon, Carpentras, Orange) et après 1927 (Avignon, Orange) d'après les deux cartes (`ad84-4q-hypotheques.txt`), et **municipalité de canton
   (an IV-an VIII, série 6 L)** avec cotes, lieu de conservation et lien vers la notice (`ad84-6l-municipalites-canton.txt`).
+  Et le **district de 1790-1793** (Apt, Orange, Tarascon / Orange, Forcalquier pour le comté de Sault, Nyons pour
+  Saint-Marcellin-lès-Vaison, Vaucluse / Avignon, Ouvèze / Carpentras) d'après les pages « Composition des districts
+  de 1790 à 1793 » (`ad84-districts-1790-1793.txt`), y compris les communes de l'Ouvèze aujourd'hui dans la Drôme.
 
 Présentation commune : les bureaux s'affichent dans l'ordre, séparés par « / » ; au survol, les dates de chaque
 bureau, son historique et les remarques des AD propres à la commune (relues : sans les renvois à l'aide en ligne ou à la

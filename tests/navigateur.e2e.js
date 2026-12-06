@@ -331,6 +331,8 @@ fs.mkdirSync(OUT, { recursive: true });
   const savo = await page.$eval('.table-communes tbody tr', (r) => r.innerText);
   ok(/Enregistrement \(19 Q\) : Malaucène \/ Vaison-la-Romaine \/ Carpentras\n/.test(savo) && /Hypothèques \(20-23 Q\) : Orange/.test(savo) &&
     /Municipalité de canton \(an IV-an VIII\) : Malaucène · fiche\n/.test(savo) && !/6 L|AD84/.test(savo), 'Communes : enregistrement, hypothèques et municipalité de canton (84)');
+  await page.fill('[name=q]', 'Mondragon'); await page.waitForTimeout(400);
+  ok(/District \(1790-1793\) : Tarascon \/ Orange/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)), 'Communes : district de 1790-1793 (Vaucluse)');
   await page.fill('[name=q]', 'Aubignan'); await page.waitForTimeout(400);
   ok(/Hypothèques \(20-23 Q\) : Carpentras \/ Orange\n/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)),
     'Communes : hypothèques du Vaucluse avant / après 1927');
