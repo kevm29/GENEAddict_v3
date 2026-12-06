@@ -391,6 +391,31 @@ lignesSource('ad84-cantons-1790-an10.txt').forEach(([chef, debut, fin, liste, re
 // Mirabeau : absente des cantons de l'an IV (voir la remarque d'Auribeau)
 { const c = codeDe('84', 'Mirabeau'), o = cantonsRev['84|' + c];
   if (o) o.notes.push('Absente des cantons de l\'an IV ; l\'annexe IV cite « Auribeau » dans le canton de La Tour-d\'Aigues, sans doute pour Mirabeau'); }
+// ---- Vaucluse : cantons de l'an X (arrêté du 7 frimaire an X) jusqu'en 2015 (Wikipédia, liste des cantons de Vaucluse) ----
+// Ils prolongent les cantons de la Révolution ; Avignon : Nord / Sud jusqu'au redécoupage de 1973 (Morières passe à Avignon-Est),
+// Le Pontet (commune en 1925) dans Avignon-Nord. Contrôle : chaque canton doit être celui d'avant 2015 (INSEE), sauf Avignon.
+{ const de = {}, codes84 = lignes.filter((l) => { const t = l.split('|'); return t[2] === '84' && !t[4]; }).map((l) => l.split('|')[0]);
+  let reste = null;
+  lignesSource('ad84-cantons-1801.txt').forEach(([ct, liste]) => {
+    if (liste === '*') { reste = ct; return; }
+    liste.split(' ; ').forEach((nom) => { const c = codeDe('84', nom); if (!c) introuvables.push('84 canton an X ' + nom); else (de[c] = de[c] || []).push(ct); });
+  });
+  const AVIGNON = codeDe('84', 'Avignon'), MORIERES = codeDe('84', 'Morières-lès-Avignon'), PONTET = codeDe('84', 'Le Pontet');
+  codes84.forEach((c) => {
+    const cts = de[c] || [reste], k = '84|' + c, o = (cantonsRev[k] = cantonsRev[k] || { dep: '84', c, periodes: [], notes: [] });
+    const en2014 = (cantonsDe[c] || []).map((x) => x.replace(/^Canton (de |d'|de la |du |des )?/i, ''));
+    if (c === AVIGNON) { // Nord et Sud continuent (limites changées), Est et Ouest créés en 1973
+      cts.forEach((ct) => o.periodes.push([ct, '7 frimaire an X', '2015']));
+      o.periodes.push(['Avignon-Est', '1973', '2015'], ['Avignon-Ouest', '1973', '2015']);
+      o.notes.push('1973 : Avignon redécoupé en quatre cantons (Nord, Sud, Est, Ouest)');
+    } else if (c === MORIERES) o.periodes.push(['Avignon-Nord', '7 frimaire an X', '1973'], ['Avignon-Est', '1973', '2015']);
+    else if (c === PONTET) { o.periodes.push([cts[0], '7 frimaire an X', '2015']); o.notes.push('Quartier d\'Avignon (canton d\'Avignon-Nord) jusqu\'en 1925'); }
+    else {
+      cts.forEach((ct) => o.periodes.push([ct, '7 frimaire an X', '2015']));
+      if (cts.join(' / ') !== en2014.join(' / ')) introuvables.push('84 canton an X ≠ 2014 : ' + c + ' ' + cts.join('/') + ' ≠ ' + en2014.join('/'));
+    }
+  });
+}
 Object.values(cantonsRev).forEach((o) => {
   o.periodes.sort((a, b) => cleDate(a[1]) - cleDate(b[1]) || cleDate(a[2]) - cleDate(b[2]));
   // rubrique « Canton » : l'affichage la réunit au canton d'avant 2015 (une seule ligne Canton par commune)
@@ -439,7 +464,7 @@ if (ad['26']) ad['26'].source = '';
 // ---- Vaucluse : avant la Révolution (carte des AD, série L) et départements successifs (1790 → 1800) ----
 // Une rubrique « Ancien Régime » et une rubrique « Département » ; la carte (mode Région) part de l'Ancien Régime
 // puis suit les départements : Apt, Orange, Sault déjà français en 1790 ; Avignon et le Comtat réunis le 14 septembre 1791,
-// rattachés aux Bouches-du-Rhône (district de Vaucluse) et à la Drôme (district de l'Ouvèze) en mars 1792 ; département de
+// rattachés aux Bouches-du-Rhône (district de Vaucluse) et à la Drôme (district de l'Ouvèze) le 28 mars 1792 ; département de
 // Vaucluse (décret du 25 juin 1793, districts du 20 août 1793) ; canton de Suze-la-Rousse rendu à la Drôme en l'an VIII (1800).
 { const terr = {}, notesAR = {}, PAPAL = /Comtat|Avignon|in Comitatu/;
   lignesSource('ad84-ancien-regime.txt').forEach((t) => {
@@ -464,8 +489,8 @@ if (ad['26']) ad['26'].source = '';
           else p.push(['Vaucluse', '20 août 1793', null]);
         } else if (n === 'Vaucluse' || n === 'Avignon' || n === 'Ouvèze' || n === 'Carpentras') { // districts de l'État réuni
           if (p.some((x) => x[0] === 'États pontificaux')) return; // Vaucluse puis Avignon : déjà traité
-          p.push(['États pontificaux', '1790', '14 septembre 1791'], ['Avignon et Comtat réunis à la France', '14 septembre 1791', 'mars 1792'],
-            [n === 'Vaucluse' || n === 'Avignon' ? 'Bouches-du-Rhône' : 'Drôme', 'mars 1792', '20 août 1793']);
+          p.push(['États pontificaux', '1790', '14 septembre 1791'], ['Avignon et Comtat réunis à la France', '14 septembre 1791', '28 mars 1792'],
+            [n === 'Vaucluse' || n === 'Avignon' ? 'Bouches-du-Rhône' : 'Drôme', '28 mars 1792', '20 août 1793']);
         } else if (n === 'Orange' && (deb == null || deb < OCT90) && !/Provence/.test(t)) p.push(['Drôme', '1790', '13 octobre 1790'], ['Bouches-du-Rhône', '13 octobre 1790', '20 août 1793']);
         else p.push([{ Apt: 'Bouches-du-Rhône', Tarascon: 'Bouches-du-Rhône', Orange: 'Bouches-du-Rhône', Forcalquier: 'Basses-Alpes', Nyons: 'Drôme', Montélimar: 'Drôme' }[n] || '?', d || '1790', f || '20 août 1793']);
       });

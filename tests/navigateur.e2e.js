@@ -382,7 +382,9 @@ fs.mkdirSync(OUT, { recursive: true });
   ok(/depuis 2015/.test(await page.$eval('.date-carte', (e) => e.textContent)) && /1[67] cantons/.test(await page.$eval('.legende-communes', (e) => e.textContent)),
     'Communes : dernier cran, cantons depuis 2015');
   await page.click('[data-pas="-1"]');
-  ok(/avant 2015/.test(await page.$eval('.date-carte', (e) => e.textContent)), 'Communes : avant-dernier cran, cantons d\'avant 2015');
+  ok(/^1973/.test(await page.$eval('.date-carte', (e) => e.textContent)) && /2[24] cantons/.test(await page.$eval('.legende-communes', (e) => e.textContent)), 'Communes : avant-dernier cran, cantons de 1973 à 2015');
+  await page.click('[data-pas="-1"]');
+  ok(/^7 frimaire an X/.test(await page.$eval('.date-carte', (e) => e.textContent)), 'Communes : cantons de l\'an X sur la barrette');
   const sarrCode = await page.evaluate(() => window.GA_CARTE_COMMUNES['84'].communes.find((c) => c.nom === 'Sarrians').code);
   await page.dispatchEvent('.carte-communes .commune[data-code="' + sarrCode + '"]', 'click'); await page.waitForTimeout(300);
   ok(await page.inputValue('[name=q]') === 'Sarrians' && /Sarrians/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)) &&

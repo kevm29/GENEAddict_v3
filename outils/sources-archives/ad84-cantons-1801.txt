@@ -1,0 +1,29 @@
+# Vaucluse — cantons de l'an X (arrêté du 7 frimaire an X, 28 novembre 1801 ; loi du 8 pluviôse an IX) jusqu'en 2015,
+# d'après https://fr.wikipedia.org/wiki/Liste_des_cantons_de_Vaucluse (donnée par Kévin le 06/12/2026).
+# Noms de cantons sous leur forme moderne (Beaumes → Beaumes-de-Venise, Pernes → Pernes-les-Fontaines, L'Isle → L'Isle-sur-la-Sorgue).
+# Communes fractionnées : Avignon (Nord / Sud), Carpentras (Nord / Sud), Orange (Est / Ouest).
+# 1973 (décret n° 73-772 du 2 août 1973) : Avignon redécoupé en Avignon-Nord, -Sud, -Est, -Ouest ; Morières passe dans Avignon-Est.
+# Bollène : communes non données par la page, déduites (communes du Vaucluse non citées ailleurs, vérifiées sur le canton de 2014).
+# canton|communes séparées par " ; " (* = toutes les communes non citées)
+Apt|Apt ; Auribeau ; Caseneuve ; Castellet-en-Luberon ; Gargas ; Gignac ; Lagarde-d'Apt ; Rustrel ; Saignon ; Saint-Martin-de-Castillon ; Saint-Saturnin-lès-Apt ; Viens ; Villars
+Bonnieux|Bonnieux ; Buoux ; Lacoste ; Ménerbes ; Oppède ; Sivergues
+Cadenet|Cadenet ; Cucuron ; Lauris ; Lourmarin ; Mérindol ; Puget ; Puyvert ; Vaugines ; Villelaure
+Gordes|Gordes ; Beaumettes ; Goult ; Joucas ; Lioux ; Murs ; Roussillon ; Saint-Pantaléon
+Pertuis|Pertuis ; Ansouis ; La Bastide-des-Jourdans ; La Bastidonne ; Beaumont-de-Pertuis ; Cabrières-d'Aigues ; Grambois ; Mirabeau ; La Motte-d'Aigues ; Peypin-d'Aigues ; Saint-Martin-de-la-Brasque ; Sannes ; La Tour-d'Aigues ; Vitrolles-en-Luberon
+Avignon-Nord|Avignon ; Morières-lès-Avignon ; Le Pontet
+Avignon-Sud|Avignon
+Bédarrides|Bédarrides ; Courthézon ; Sorgues ; Vedène
+Cavaillon|Cavaillon ; Caumont-sur-Durance ; Cheval-Blanc ; Maubec ; Robion ; Taillades
+L'Isle-sur-la-Sorgue|L'Isle-sur-la-Sorgue ; Cabrières-d'Avignon ; Châteauneuf-de-Gadagne ; Jonquerettes ; Lagnes ; Saint-Saturnin-lès-Avignon ; Saumane-de-Vaucluse ; Le Thor ; Fontaine-de-Vaucluse
+Carpentras-Nord|Aubignan ; Caromb ; Carpentras ; Loriol-du-Comtat ; Saint-Hippolyte-le-Graveyron ; Sarrians
+Carpentras-Sud|Althen-des-Paluds ; Carpentras ; Entraigues-sur-la-Sorgue ; Mazan ; Monteux
+Mormoiron|Bédoin ; Blauvac ; Crillon-le-Brave ; Flassan ; Malemort-du-Comtat ; Méthamis ; Modène ; Mormoiron ; Saint-Pierre-de-Vassols ; Villes-sur-Auzon
+Pernes-les-Fontaines|Le Beaucet ; Pernes-les-Fontaines ; La Roque-sur-Pernes ; Saint-Didier ; Velleron ; Venasque
+Sault|Aurel ; Monieux ; Saint-Christol ; Saint-Trinit ; Sault
+Beaumes-de-Venise|Beaumes-de-Venise ; Gigondas ; Lafare ; La Roque-Alric ; Sablet ; Suzette ; Vacqueyras
+Orange-Est|Orange ; Camaret-sur-Aigues ; Jonquières ; Sérignan-du-Comtat ; Travaillan ; Uchaux ; Violès
+Orange-Ouest|Orange ; Caderousse ; Châteauneuf-du-Pape ; Piolenc
+Malaucène|Le Barroux ; Beaumont-du-Ventoux ; Brantes ; Entrechaux ; Malaucène ; Saint-Léger-du-Ventoux ; Savoillan
+Vaison-la-Romaine|Buisson ; Cairanne ; Crestet ; Faucon ; Puyméras ; Rasteau ; Roaix ; Saint-Marcellin-lès-Vaison ; Saint-Romain-en-Viennois ; Saint-Roman-de-Malegarde ; Séguret ; Vaison-la-Romaine ; Villedieu
+Valréas|Valréas ; Grillon ; Richerenches ; Visan
+Bollène|*

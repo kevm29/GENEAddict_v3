@@ -13,7 +13,7 @@
       .replace(/\bste\b/g, 'sainte').replace(/\bst\b/g, 'saint').replace(/\s+/g, ' ').trim();
   }
 
-  var VERSION_DONNEES = '2026-12-06o';
+  var VERSION_DONNEES = '2026-12-06p';
 
   /* Ancien format (data/communes.js d'avant le 05/12/2026 : Côtes-d'Armor seulement, champ ad22). */
   function adDepuisAncien(a) {
@@ -87,8 +87,9 @@
     var ct15 = src && src.ct2015 && src.ct2015[c.code]; // canton depuis la réforme de 2015 (s'il est relevé)
     if (c.ct.length || rev || ct15) {
       var noms = rev ? rev[1].split(' / ') : [], survol = rev && rev[2] ? rev[2].split('\n') : [];
-      if (c.ct.length) {
-        if (!(c.ct.length === 1 && noms[noms.length - 1] === c.ct[0])) noms = noms.concat(c.ct);
+      // canton d'avant 2015 : déjà au bout de la ligne quand elle est suivie jusqu'en 2015 (Vaucluse, cantons de l'an X)
+      if (c.ct.length && !c.ct.every(function (n) { return noms.indexOf(n) >= 0; })) {
+        noms = noms.concat(c.ct);
         survol.push(c.ct.join(' / ') + ' : canton d’avant la réforme de 2015');
       }
       if (ct15) {

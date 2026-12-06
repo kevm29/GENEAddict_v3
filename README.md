@@ -147,11 +147,13 @@ celui qui servait aux bureaux d'enregistrement), dans le même bloc que les bure
   Comtat Venaissin, État d'Avignon, fiefs « in Comitatu sed non de Comitatu », principauté d'Orange, terres adjacentes,
   vigueries d'Apt, d'Aix et de Forcalquier, Dauphiné ; cas douteux vérifiés et précisés au survol) et le **département**
   successif (Bouches-du-Rhône, Drôme, Basses-Alpes, puis Vaucluse le 20 août 1793 ; canton de Suze-la-Rousse rendu à la Drôme en 1800).
+  Les **cantons de l'an X** (arrêté du 7 frimaire an X, 22 cantons, `ad84-cantons-1801.txt` d'après Wikipédia) prolongent
+  ceux de la Révolution jusqu'en 2015 (Avignon : Nord et Sud, puis Est et Ouest en 1973 ; contrôlés sur les cantons INSEE de 2014).
   Les **cantons depuis 2015** (17 cantons, `ad84-cantons-2015.txt`, partage d'Avignon au survol) terminent la ligne « Canton ».
 
 **Carte du Vaucluse** : avec le département 84 choisi, l'icône de carte (après « communes disparues ») ouvre la carte
 des communes, au même style et avec le même zoom que la carte de l'onglet Archives. On choisit **Région** (avant la Révolution, puis les départements successifs jusqu'en 1800), **Districts** ou **Cantons**
-et une date sur la barrette (1790, 1791, an II, an III, an IV, an VI…, puis « avant 2015 » et « depuis 2015 » pour les cantons) : chaque commune
+et une date sur la barrette (1790, 1791, an II, an III, an IV, an VI…, puis 7 frimaire an X, 1973 et « depuis 2015 » pour les cantons) : chaque commune
 prend la couleur de son canton ou district à cette date (deux voisins n'ont jamais la même), le chef-lieu est nommé,
 le survol donne la période ; les communes sans canton ou district relevé à cette date (Comtat et Avignon avant 1791,
 communes créées plus tard) restent grises. Un clic sur une commune l'affiche dans le tableau. Contours : IGN Admin Express

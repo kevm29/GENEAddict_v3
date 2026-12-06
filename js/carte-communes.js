@@ -46,7 +46,8 @@
     Object.keys(frise[mode]).forEach(function (c) { frise[mode][c].forEach(function (p) { vus[cle(p[1])] = +p[1]; }); });
     var l = Object.keys(vus).map(function (k) { return vus[k]; }).sort(function (a, b) { return a - b; })
       .map(function (v) { return { v: v, lib: frise.libelles[cle(v)] || String(Math.floor(v)) }; });
-    if (mode === 'canton') l.push({ v: AVANT_2015, lib: 'avant 2015' });
+    var jusqua2015 = Object.keys(frise[mode]).some(function (c) { return frise[mode][c].some(function (p) { return p[2] >= 2015 && p[2] < 9998; }); });
+    if (mode === 'canton' && !jusqua2015) l.push({ v: AVANT_2015, lib: 'avant 2015' }); // inutile quand la frise va déjà jusqu'en 2015
     if (mode === 'canton' && frise.ct2015) l.push({ v: DEPUIS_2015, lib: 'depuis 2015' });
     return l;
   }
@@ -66,7 +67,12 @@
       if (!c || !c.ct.length) return null; // commune partagée entre plusieurs cantons : une unité à elle seule
       return { nom: c.ct.length > 1 ? c.nom + ' (' + c.ct.length + ' cantons)' : c.ct[0], liste: c.ct.join(' / '), avant2015: true };
     }
-    var p = (frise[mode][code] || []).filter(function (x) { return x[1] <= v && v < x[2]; })[0];
+    var ps = (frise[mode][code] || []).filter(function (x) { return x[1] <= v && v < x[2]; }), p = ps[0];
+    if (ps.length > 1) { // commune partagée entre plusieurs cantons (Avignon, Carpentras, Orange) : une unité à elle seule
+      var nomC = (donnees.parCode[code] || {}).nom || code;
+      return { nom: nomC + ' (' + ps.length + ' ' + QUOI[mode][1] + ')', liste: ps.map(function (x) { return x[0]; }).join(' / '), avant2015: true, partage: true,
+        debut: frise.libelles[cle(p[1])] || '', fin: p[2] >= 9998 ? 'aujourd’hui' : frise.libelles[cle(p[2])] || finLib(p[2]) };
+    }
     return p ? { nom: p[0], debut: p[1] < 1790 ? '' : frise.libelles[cle(p[1])] || '', fin: p[2] >= 9998 ? 'aujourd’hui' : p[1] < 1790 ? '' : frise.libelles[cle(p[2])] || finLib(p[2]) } : null;
   }
   function finLib(v) { // fins qui ne sont le début d'aucune période (an X…)
@@ -150,6 +156,8 @@
         var cran = liste[etat.i], v = cran.v;
         barre.max = liste.length - 1; barre.value = etat.i;
         dateEl.textContent = cran.lib + annee(v, cran.lib);
+        // mars-septembre 1791 : districts créés par l'Assemblée électorale de Vaucluse, avant la réunion à la France
+        if (etat.mode === 'district' && v < 1791.7) dateEl.textContent += v < 1791 ? '' : ' · districts des États réunis d’Avignon et du Comtat, pas encore français';
         var unites = {}, de = {};
         carte.communes.forEach(function (c) {
           var u = uniteDe(frise, etat.mode, c.code, v, donnees);
@@ -167,7 +175,7 @@
           p.style.fill = u ? PALETTE[couleur[u.nom]] : '';
           p.classList.toggle('sans', !u);
           p.querySelector('title').textContent = c.nom + ' — ' + (u
-            ? (u.recent ? 'canton depuis 2015 : ' + u.liste : u.avant2015 ? 'canton d’avant la réforme de 2015 : ' + u.liste
+            ? (u.recent ? 'canton depuis 2015 : ' + u.liste : u.partage ? 'cantons ' + u.liste + ' (' + u.debut + ' – ' + u.fin + ')' : u.avant2015 ? 'canton d’avant la réforme de 2015 : ' + u.liste
               : (etat.mode === 'region' ? u.nom : quoi + ' ' + (/^[AEIOUYÉÈ]/i.test(u.nom) ? 'd’' : 'de ') + u.nom) + (u.debut || u.fin ? ' (' + (u.debut || '?') + ' – ' + (u.fin || '?') + ')' : ''))
             : 'pas de ' + quoi + ' relevé à cette date');
         });
@@ -189,7 +197,8 @@
         var ch = etat.choisi && parNom[norm(etat.choisi)];
         liseres.innerHTML = ch ? '<path class="lisere choisi" d="' + ch.path + '"/>' : '';
         place();
-        var n = Object.keys(unites).length, sans = carte.communes.filter(function (c) { return !de[c.code]; }).length;
+        var vrais = {}; Object.keys(de).forEach(function (k) { var u = de[k]; if (u) (u.liste ? u.liste.split(' / ') : [u.nom]).forEach(function (x) { vrais[x] = 1; }); });
+        var n = Object.keys(vrais).length, sans = carte.communes.filter(function (c) { return !de[c.code]; }).length;
         legende.innerHTML = '<span>' + n + ' ' + QUOI[etat.mode][n > 1 ? 1 : 0] + '</span>' +
           (sans ? '<span><i class="leg leg-sans"></i>' + sans + ' commune' + (sans > 1 ? 's' : '') + ' sans ' + quoi + ' relevé à cette date</span>' : '') +
           '<span>Cliquez une commune pour l’afficher dans le tableau</span>' +
