@@ -93,7 +93,12 @@ const indexDe = (nom) => (nom in idxCanton ? idxCanton[nom] : (idxCanton[nom] = 
 let sansCanton = 0;
 for (let i = 0; i < lignes.length; i++) {
   const t = lignes[i].split('|');
-  const cts = ct14[t[0]] || (t[5] && ct14[t[5]]);
+  // Arrondissements municipaux : à Paris, le canton n° N = le N-ième arrondissement ; à Lyon et Marseille, les cantons
+  // ne suivent pas les arrondissements : on n'en affiche aucun plutôt que la liste de toute la ville.
+  let cts;
+  if (t[4] === 'R' && t[5] === '75056') { const n = +t[0].slice(3); cts = [`Paris ${n}${n === 1 ? 'er' : 'e'} canton`]; }
+  else if (t[4] === 'R') cts = null;
+  else cts = ct14[t[0]] || (t[5] && ct14[t[5]]);
   if (!cts) sansCanton++;
   lignes[i] += '|' + (cts ? cts.map(indexDe).join('+') : '');
 }
