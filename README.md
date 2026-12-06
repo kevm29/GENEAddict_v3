@@ -113,14 +113,14 @@ nécessite `npm install`).
 ## Communes
 
 L'onglet **Communes** liste les ~37 000 communes (et communes déléguées, associées, arrondissements)
-du Code officiel géographique : département, codes postaux, code INSEE. Pour chacune : les
+du Code officiel géographique : département, codes postaux. Pour chacune : les
 **Archives départementales** et, quand il existe, le **service d'archives communal ou intercommunal**
 (site, courriel, fiche FranceArchives) avec ce qui est consultable en ligne. Recherche par nom,
-code postal ou INSEE, filtre par département, case « avec archives communales ».
+code postal (ou code INSEE), filtre par département, case « avec archives communales ».
 
 Les **communes disparues ou renommées depuis 1943** (≈ 1 700, ex. Lambézellec → Brest, Paramé → Saint-Malo)
 sont aussi trouvables, marquées « ancienne » : année de disparition, commune actuelle, et ses archives.
-Une case permet de les masquer. Un clic sur un en-tête (Commune, Département, Code postal, INSEE)
+Une case permet de les masquer. Un clic sur un en-tête (Commune, Département, Code postal)
 trie A→Z, un second clic Z→A, un troisième revient à l'ordre de pertinence.
 
 Chaque commune affiche son **canton** (celui d'avant la réforme de 2015) (INSEE, COG 2014 : le découpage hérité pour l'essentiel de 1801,
@@ -133,6 +133,11 @@ celui qui servait aux bureaux d'enregistrement), dans le même bloc que les bure
 - **Vaucluse (84)** : enregistrement (19 Q), transcrit des 8 pages du tableau des communes (`ad84-3q-enregistrement.txt`),
   hypothèques avant 1927 (Apt, Avignon, Carpentras, Orange) et après 1927 (Avignon, Orange) d'après les deux cartes (`ad84-4q-hypotheques.txt`), et **municipalité de canton
   (an IV-an VIII, série 6 L)** avec cotes, lieu de conservation et lien vers la notice (`ad84-6l-municipalites-canton.txt`).
+
+Présentation commune : les bureaux s'affichent dans l'ordre, séparés par « / » ; au survol, les dates de chaque
+bureau, son historique et les remarques des AD propres à la commune (relues : sans les renvois à l'aide en ligne ou à la
+salle de lecture des AD). Pour les municipalités de canton : le canton, avec au survol les cotes, le lieu de conservation
+et les communes du canton.
 
 Ces fichiers sont dans `outils/sources-archives/` ; pour un autre département, il suffit d'ajouter un fichier du même
 genre et quelques lignes dans `outils/communes.js` (fonction `ajoute`).

@@ -138,13 +138,77 @@ const compte = (dep, lib) => Object.values((ad[dep] || { c: {} }).c).filter((l) 
 const cantonsDe = {};
 lignes.forEach((l) => { const t = l.split('|'); cantonsDe[t[0] || 'n:' + t[1]] = t[7] ? t[7].split('+').map((i) => cantons[+i]) : []; });
 
+// ---- Mise en forme commune à tous les départements ----
+// Visible : les bureaux dans l'ordre, séparés par « / » (deux périodes de suite dans le même bureau = un seul nom).
+// Au survol : une ligne par bureau avec ses dates, puis les remarques propres à la commune.
+const ouvert = (d) => d.replace(/^(.+?)-…$/, 'depuis $1'); // « 1956-… » → « depuis 1956 »
+const fusionDates = (a, b) => { // « 1793-1940 » + « 1941-juillet 1959 » → « 1793-juillet 1959 »
+  const x = a.match(/^(.+)-(\d{4})$/), y = b.match(/^(?:\D*)?(\d{4})-(.+)$/);
+  return x && y && +y[1] - +x[2] <= 1 ? x[1] + '-' + y[2] : a + ', ' + b;
+};
+function ligneBureaux(lib, periodes, remarques) { // periodes : [[bureau, dates?]]
+  const groupes = [];
+  periodes.forEach(([b, d]) => {
+    const g = groupes[groupes.length - 1];
+    if (g && g[0] === b) g[1] = g[1] && d ? fusionDates(g[1], d) : g[1] || d;
+    else groupes.push([b, d || '']);
+  });
+  const survol = groupes.filter((g) => g[1]).map((g) => g[0] + ' : ' + ouvert(g[1]));
+  return [lib, groupes.map((g) => g[0]).join(' / '), survol.concat(remarques || []).filter(Boolean).join('\n')];
+}
+// Remarques : on retire ce qui renvoie à l'aide en ligne ou à la salle de lecture des AD (sans objet ici).
+const HORS_SUJET = /consultez|classeur|salle de lecture|aide en ligne|Trucs et astuces/i;
+const curation = (phrases) => phrases.map((p) => p.trim().replace(/\s+/g, ' ').replace(/\.$/, '')
+  .replace(/([a-zéX\d]) (Avant|En 1\d{3}|Voir)\b/g, '$1. $2').replace(/^./, (x) => x.toUpperCase()))
+  .filter((p) => p && p.length > 3 && !HORS_SUJET.test(p) && !/voir aussi$/i.test(p));
+
 // Côtes-d'Armor (22) : annexes des inventaires 3 Q et 4 Q
 const E3 = 'Enregistrement (3 Q)', H4 = 'Hypothèques (4 Q)';
+// Historique de chaque bureau, établi d'après les observations de l'annexe 2 (identiques pour toutes les communes d'un bureau).
+const HIST22 = {
+  'Belle-Isle-en-Terre': '1791-1969', 'Binic': '1842-1969', 'Bourbriac': 'ouvert en 1791, au moins jusqu\'en 1941',
+  'Broons': '1791-1969 (reçoit Caulnes en 1934)', 'Bégard': '1875-1944, puis rattaché à Guingamp rural',
+  'Guingamp rural': 'supprimé en 1953', 'Callac': '1791-1969', 'Caulnes': '1881-1934, puis rattaché à Broons',
+  'Châtelaudren': '1791-1954, puis rattaché à Saint-Brieuc', 'Collinée': '1881-1925, puis rattaché à Moncontour (ou Merdrignac)',
+  'Corlay': '1791-1969', 'Dinan': '1791-1969', 'Évran': '1842-1969', 'Gouarec': '1863-1927, puis rattaché à Rostrenen',
+  'Guingamp': '1791-1969', 'Jugon-les-Lacs': '1791-1969', 'Lamballe': '1791-1969', 'Lannion': '1791-1969',
+  'Lanvollon': '1791-1969', 'Loudéac': '1791-1969', 'Lézardrieux': '1810, rattaché à Paimpol au XXe siècle',
+  'Matignon': '1791-1969', 'Merdrignac': '1791-1969', 'Moncontour': '1791-1969', 'Paimpol': '1791-1969',
+  'Perros-Guirec': '1881-1969', 'Plancoët': '1791-1969', 'Plestin-les-Grèves': '1791-1969', 'Ploeuc-sur-Lié': '1881-1969',
+  'Plouaret': '1886-1969', 'Ploubalay': 'vers 1877, au moins jusqu\'en 1915', 'Plouguenast': '1881-1969', 'Plouha': '1887-1969',
+  'Plumaudan': '1791-1810', 'Pontrieux': '1791-1969', 'Quintin': '1791-1969', 'La Roche-Derrien': '1878-1969',
+  'Rostrenen': '1791-1969', 'Saint-Brieuc': '1791-1969', 'Saint-Nicolas-du-Pélem': '1791-1925/1926, puis rattaché à Corlay',
+  'Tréguier': '1791-1969', 'Uzel': '1791-1954, puis rattaché à Loudéac', 'Le Vieux-Marché': '1791-1886, remplacé par Plouaret'
+};
+const nomBureau22 = (b) => nomAD(b.replace(/\/rural$/, ' rural')).replace('Roche-Derrein', 'Roche-Derrien').replace('Ploeuc-sur Lié', 'Ploeuc-sur-Lié')
+  .replace('Jugon-les-lacs', 'Jugon-les-Lacs').replace('Moncoutour', 'Moncontour');
+// Phrases des observations qui décrivent l'histoire d'un bureau (reprises par HIST22) : retirées des remarques.
+const HISTOIRE_BUREAU = /^(Le|Les) [Bb]ureaux? (d|du )|^Selon (notre documentation|les dates extrêmes)|^Il s'est maintenu/;
 lignesSource('ad22-3q-enregistrement.txt').forEach(([nom, arr, canton, bureaux, obs]) => {
   const c = codeDe('22', nom);
   if (!c) { introuvables.push('22 3Q ' + nom); return; }
-  const note = (nom.includes(' ¶ ') ? nom.split(' ¶ ').slice(1).join(' ') + '. ' : '') + (obs || '');
-  ajoute('22', c, [E3, bureaux.split(' ¶ ').join(' / ').replace(/,? ?\/ (\d{4})/g, ' $1').replace(/ +/g, ' ').replace(/, \//g, ' /'), note]);
+  const remarques = [], periodes = [], cellules = [];
+  bureaux.split(' ¶ ').forEach((x) => { if (/^\d/.test(x) && cellules.length) cellules[cellules.length - 1] += ' ' + x; else cellules.push(x); });
+  cellules.forEach((x) => {
+    if (/^Voir/i.test(x)) { remarques.push(x.replace(/^Voir/i, 'Voir')); return; }
+    const m = x.match(/^(.*?),? (à partir de|jusqu'en|avant|après) (.+)$/), b = m ? m[1].replace(/,$/, '') : x;
+    if (/^Inconnu$/i.test(b)) { periodes.push(['inconnu', '']); return; }
+    const n = nomBureau22(b);
+    periodes.push([n, '']);
+    const quand = m ? ' (pour cette commune ' + m[2] + ' ' + m[3].replace(/^de /, '') + ')' : '';
+    if (HIST22[n] || quand) periodes[periodes.length - 1][1] = 'bureau ' + (HIST22[n] || '?') + quand;
+  });
+  // Guingamp rural, rattachement de Bégard : on ajoute sa ligne s'il suit Bégard
+  const phrases = (nom.includes(' ¶ ') ? nom.split(' ¶ ').slice(1) : []).concat((obs || '').replace(/Le Bureau/g, 'Le bureau')
+    .split(/ (?=Le [Bb]ureau|Les bureaux|Selon|Bureau|Il s|Après|Voir|La commune|Mais|Cette commune|Commune |Dont |En 1974|Depuis|Kerfot|L'ancienne|Le Vieux-Marché|Binic a)/));
+  curation(phrases).forEach((p) => {
+    if (HISTOIRE_BUREAU.test(p)) return;
+    remarques.push(p.replace('cellse', 'celles').replace('Sainte-Uriellea', 'Sainte-Urielle a').replace("l'ancien-chef-lieu", "l'ancien chef-lieu")
+      .replace(/^Bureau de ([^ ]+) (à partir de|après) /, 'Bureau de $1 $2 '));
+  });
+  const l = ligneBureaux(E3, periodes, [...new Set(remarques)]);
+  l[1] = l[1].replace(/\bbureau \?/g, '');
+  ajoute('22', c, l);
 });
 const hyp22 = {};
 lignesSource('ad22-4q-hypotheques.txt').forEach(([bureau, liste]) => {
@@ -152,42 +216,46 @@ lignesSource('ad22-4q-hypotheques.txt').forEach(([bureau, liste]) => {
     const c = codeDe('22', nom.replace(/^Pludino$/, 'Pluduno').replace(/^Lanvally$/, 'Lanvallay').replace(/^Yffignac$/, 'Yffiniac')
       .replace(/^Ploubalzannec$/, 'Ploubazlanec').replace(/^Trébivan$/, 'Trébrivan').replace(/^Rouilla,c$/, 'Rouillac'));
     if (!c) { introuvables.push('22 4Q ' + nom); return; }
-    hyp22[c] = hyp22[c] && hyp22[c] !== bureau ? hyp22[c] + ' / ' + bureau : bureau;
+    (hyp22[c] = hyp22[c] || []).includes(bureau) || hyp22[c].push(bureau);
   });
 });
-Object.entries(hyp22).forEach(([c, b]) => ajoute('22', c, [H4, b]));
-ad['22'].source = 'AD des Côtes-d\'Armor, annexes des inventaires 3 Q (enregistrement, 1791-1969) et 4 Q (hypothèques)';
+Object.entries(hyp22).forEach(([c, b]) => ajoute('22', c, ligneBureaux(H4, b.map((x) => [x, '']),
+  b.length > 1 ? ['Commune citée dans les listes de deux bureaux'] : [])));
+ad['22'].source = 'AD des Côtes-d\'Armor, annexes des inventaires 3 Q (enregistrement, 1791-1969) et 4 Q (hypothèques). ' +
+  'Selon les AD, la liste est fiable pour 1791-1824 et indicative ensuite.';
 
 // Finistère (29) : tableau des localités (3 Q) et carte des hypothèques avant 1927 (par canton)
 let sansObjet29 = 0;
-lignesSource('ad29-3q-enregistrement.txt').forEach(([loc, avant, apres]) => { // eslint-disable-line prefer-const
+const periodes29 = (cell) => (cell || '').split(' ; ').map((x) => x.trim().replace(/^-/, '')).filter((x) => x && !/^Sans objet/i.test(x))
+  .map((x) => { const m = x.match(/^(.*?) ?\(([^)]*)\)$/); return [(m ? m[1] : x).replace(/ \/ /g, '–').replace(/ \*$/, '').replace(/ tous bureaux$/, ' (tous bureaux)'), m ? m[2] : '']; });
+lignesSource('ad29-3q-enregistrement.txt').forEach(([loc, avant, apres]) => {
   const m = loc.match(/^(.*?) \((.*)\)$/), nom = (m ? m[1] : loc).split(' ou ')[0];
-  let note = m ? m[2] : '';
-  const renvoi = (apres || '').match(/^(.*?)\. \* (.*)$/); // note de bas de tableau (« * Pour plus de détails… ») → au survol
-  if (renvoi) { apres = renvoi[1]; note = (note ? note + '. ' : '') + '* ' + renvoi[2]; }
-  if ((/^Sans objet/i.test(apres || '') && /supprim/i.test(note)) || /autre dénomination de/.test(note)) { sansObjet29++; return; } // paroisse supprimée en 1790-1793
+  const note = m ? m[2] : '';
+  apres = (apres || '').replace(/\. \* .*$/, ''); // renvoi de bas de tableau vers l'aide en ligne : retiré
+  if ((/^Sans objet/i.test(apres) && /supprim/i.test(note)) || /autre dénomination de/.test(note)) { sansObjet29++; return; } // paroisse supprimée en 1790-1793
   const c = codeDe('29', nom);
   if (!c) { introuvables.push('29 3Q ' + loc); return; }
-  const parts = [];
-  if (avant && !/^Sans objet/i.test(avant)) parts.push(avant);
-  if (apres && !/^Sans objet/i.test(apres)) parts.push(apres);
-  ajoute('29', c, [E3, parts.join(' ; ').replace(/ ; /g, ' / '), note]);
+  ajoute('29', c, ligneBureaux(E3, periodes29(avant).concat(periodes29(apres)), curation(note.split(/\. /))));
 });
 const bureau29 = {};
 lignesSource('ad29-4q-hypotheques.txt').forEach(([bureau, liste]) => liste.split(' ; ').forEach((ct) => { bureau29[ct] = bureau; }));
 const hyp29 = (ct) => bureau29[ct] || (/^Brest-/.test(ct) && bureau29['Brest-*']);
+const codes29 = new Set(Object.values(cle['29']));
 Object.entries(cantonsDe).forEach(([c, cts]) => {
-  if (!(c in (cle['29'] && Object.fromEntries(Object.values(cle['29']).map((x) => [x, 1]))))) return;
+  if (!codes29.has(c)) return;
   const b = [...new Set(cts.map(hyp29).filter(Boolean))];
-  if (b.length) ajoute('29', c, [H4, b.join(' / ')]);
+  if (!b.length) return;
+  if (/^Quimperlé/.test(b[0])) ajoute('29', c, ligneBureaux(H4, [['Quimperlé', 'jusqu\'en 1927'], ['Quimper', 'depuis 1927']],
+    ['En 1927, la suppression de l\'arrondissement de Quimperlé rattache son bureau à celui de Quimper']));
+  else ajoute('29', c, ligneBureaux(H4, b.map((x) => [x, ''])));
 });
 ad['29'].source = 'AD du Finistère, aides à la recherche : tableau des localités (enregistrement) et carte des bureaux des hypothèques avant 1927';
 
-// Vaucluse (84) : tableau des communes (enregistrement), carte des hypothèques, municipalités de canton (6 L)
+// Vaucluse (84) : tableau des communes (enregistrement), cartes des hypothèques, municipalités de canton (6 L)
 lignesSource('ad84-3q-enregistrement.txt').forEach(([nom, bureaux]) => {
   const c = codeDe('84', nom);
   if (!c) { introuvables.push('84 enr ' + nom); return; }
-  ajoute('84', c, ['Enregistrement (19 Q)', bureaux.replace(/ ; /g, ' / ')]);
+  ajoute('84', c, ligneBureaux('Enregistrement (19 Q)', bureaux.split(' ; ').map((x) => { const m = x.match(/^(.*?) \((.*)\)$/); return [m[1], m[2]]; })));
 });
 const hyp84 = { 'avant 1927': {}, 'après 1927': {} }, defaut84 = {};
 lignesSource('ad84-4q-hypotheques.txt').forEach(([periode, bureau, liste]) => {
@@ -196,15 +264,25 @@ lignesSource('ad84-4q-hypotheques.txt').forEach(([periode, bureau, liste]) => {
 });
 Object.values(cle['84']).filter((c) => !c.startsWith('n:')).forEach((c) => {
   const av = hyp84['avant 1927'][c] || defaut84['avant 1927'], ap = hyp84['après 1927'][c] || defaut84['après 1927'];
-  ajoute('84', c, ['Hypothèques (20-23 Q)', av === ap ? av : av + ' (avant 1927) / ' + ap + ' (après 1927)']);
+  ajoute('84', c, av === ap ? ligneBureaux('Hypothèques (20-23 Q)', [[av, '']], ['Même bureau avant et après 1927'])
+    : ligneBureaux('Hypothèques (20-23 Q)', [[av, 'jusqu\'en 1927'], [ap, 'depuis 1927']]));
 });
+// « AD84 6 L 109 ; AC Caromb » + « AD Vaucluse ; Mairie de Caromb » → « AD de Vaucluse (6 L 109) ; mairie de Caromb »
+const elision = (n) => (/^[AEIOUYÉÈÂÎ]/.test(n) ? "d'" : 'de ') + n;
+function ouFonds84(cotes, lieu) {
+  const ad = cotes.split(' ; ').filter((x) => !/^AC /.test(x)).map((x) => x.replace(/^AD84 /, ''));
+  const commune = lieu.split(' ; ').filter((x) => !/^AD /.test(x))
+    .map((x) => x.replace(/^AM (.*)$/, (m, n) => 'archives municipales ' + elision(n)).replace(/^Mairie /, 'mairie ').replace(/^mairie de la tour/i, 'mairie de la Tour'));
+  return (ad.length ? ['AD de Vaucluse (' + ad.join(', ') + ')'] : []).concat(commune).join(' ; ');
+}
 lignesSource('ad84-6l-municipalites-canton.txt').forEach(([canton, liste, cotes, lieu, rem, id]) => {
   liste.split(', ').forEach((nom) => {
     if (/^(Montfavet|Thouzon|Urban)$/.test(nom)) return; // quartier, hameau ou ancienne commune absente du COG
     const c = codeDe('84', nom);
     if (!c) { introuvables.push('84 6L ' + nom); return; }
-    ajoute('84', c, ['Municipalité de canton (an IV-an VIII)', canton + ' — ' + cotes,
-      (rem ? rem + '. ' : '') + 'Communes : ' + liste + '. Conservation : ' + lieu + '.', 'https://earchives.vaucluse.fr/archives/show/FRAD084_egf_de-' + id]);
+    ajoute('84', c, ['Municipalité de canton (an IV-an VIII)', canton,
+      ['Fonds conservé : ' + ouFonds84(cotes, lieu), 'Communes du canton : ' + liste].concat(rem ? [rem.charAt(0).toUpperCase() + rem.slice(1)] : []).join('\n'),
+      'https://earchives.vaucluse.fr/archives/show/FRAD084_egf_de-' + id]);
   });
 });
 ad['84'].source = 'AD de Vaucluse : tableau des communes (bureaux de l\'enregistrement), carte des bureaux des hypothèques, état des fonds 6 L (municipalités de canton)';

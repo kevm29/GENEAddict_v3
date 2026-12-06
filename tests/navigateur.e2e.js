@@ -284,17 +284,18 @@ fs.mkdirSync(OUT, { recursive: true });
   await page.goto(APP + '#/communes'); await page.waitForSelector('.table-communes', { timeout: 20000 });
   await page.fill('[name=q]', '29200'); await page.waitForTimeout(400);
   const brest = await page.$eval('.table-communes tbody tr', (r) => r.innerText);
-  ok(/Brest/.test(brest) && /29019/.test(brest) && /Brest métropole/.test(brest) && /En ligne/.test(brest) && /Archives départementales \(29\)/.test(brest),
+  ok(/Brest/.test(brest) && !/29019/.test(brest) && /Brest métropole/.test(brest) && /En ligne/.test(brest) && /Archives départementales \(29\)/.test(brest),
     'Communes : recherche par code postal, archives municipales et AD');
   await page.fill('[name=q]', 'Lambézellec'); await page.waitForTimeout(400);
   const lamb = await page.$eval('.table-communes tbody tr', (r) => r.innerText);
-  ok(/Lambézellec/.test(lamb) && /disparue en 1945/.test(lamb) && /Brest/.test(lamb) && /29096/.test(lamb) && /Brest métropole/.test(lamb),
+  ok(/Lambézellec/.test(lamb) && /disparue en 1945/.test(lamb) && /Brest/.test(lamb) && /Brest métropole/.test(lamb),
     'Communes : ancienne commune (INSEE depuis 1943) rattachée à la commune actuelle, avec ses archives');
   // Côtes-d'Armor : canton d'avant 2015 et bureaux 3 Q / 4 Q (annexes des AD 22)
   await page.fill('[name=q]', 'Allineuc'); await page.waitForTimeout(400);
   const alli = await page.$eval('.table-communes tbody tr', (r) => r.innerText);
   ok(/Canton : Uzel/.test(alli) && /Enregistrement \(3 Q\) : Uzel \/ Loudéac/.test(alli) && /Hypothèques \(4 Q\) : Loudéac/.test(alli),
     'Communes : canton de 2014 et bureaux d\'enregistrement / hypothèques (22)');
+  ok(!(await page.$('.table-communes th[data-tri=insee]')) && !/INSEE/.test(await page.$eval('.table-communes thead', (e) => e.innerText)), 'Communes : pas de colonne INSEE');
   ok(!(await page.$('.table-communes th[data-tri=canton]')), 'Communes : le canton est dans le bloc des bureaux, plus en colonne');
   await page.fill('[name=q]', 'Argol'); await page.waitForTimeout(400);
   const argol = await page.$eval('.table-communes tbody tr', (r) => r.innerText);
@@ -310,16 +311,17 @@ fs.mkdirSync(OUT, { recursive: true });
   ok(await page.$('.table-communes tbody tr a[href*="landerneau.bzh/archives-et-patrimoines"]') !== null, 'Communes : site des archives de Landerneau');
   await page.selectOption('[name=dep]', '').catch(() => {});
   await page.fill('[name=q]', 'Argol'); await page.waitForTimeout(400);
-  ok(/Canton : Crozon/.test(argol) && /Enregistrement \(3 Q\) : Crozon \(1793-1940\)/.test(argol) && /Hypothèques \(4 Q\) : Châteaulin/.test(argol),
+  ok(/Canton : Crozon/.test(argol) && /Enregistrement \(3 Q\) : Crozon \/ Châteaulin\n/.test(argol) && /Hypothèques \(4 Q\) : Châteaulin/.test(argol),
     'Communes : bureaux 3 Q / 4 Q du Finistère');
   await page.fill('[name=q]', 'Arzano'); await page.waitForTimeout(400);
-  ok(/Quimperlé \(jusqu'en 1927, puis Quimper\)/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)), 'Communes : Quimperlé rattaché à Quimper après 1927');
+  ok(/Hypothèques \(4 Q\) : Quimperlé \/ Quimper\n/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)) &&
+    /1927/.test(await page.$$eval('.bureaux-ad .survol', (l) => l.map((e) => e.title).join(' '))), 'Communes : Quimperlé / Quimper, 1927 au survol');
   await page.fill('[name=q]', 'Savoillan'); await page.waitForTimeout(400);
   const savo = await page.$eval('.table-communes tbody tr', (r) => r.innerText);
-  ok(/Enregistrement \(19 Q\) : Malaucène \(an II-1942\)/.test(savo) && /Hypothèques \(20-23 Q\) : Orange/.test(savo) &&
-    /Municipalité de canton \(an IV-an VIII\) : Malaucène — AD84 6 L 110/.test(savo), 'Communes : enregistrement, hypothèques et municipalité de canton (84)');
+  ok(/Enregistrement \(19 Q\) : Malaucène \/ Vaison-la-Romaine \/ Carpentras\n/.test(savo) && /Hypothèques \(20-23 Q\) : Orange/.test(savo) &&
+    /Municipalité de canton \(an IV-an VIII\) : Malaucène · fiche\n/.test(savo) && !/6 L|AD84/.test(savo), 'Communes : enregistrement, hypothèques et municipalité de canton (84)');
   await page.fill('[name=q]', 'Aubignan'); await page.waitForTimeout(400);
-  ok(/Hypothèques \(20-23 Q\) : Carpentras \(avant 1927\) \/ Orange \(après 1927\)/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)),
+  ok(/Hypothèques \(20-23 Q\) : Carpentras \/ Orange\n/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)),
     'Communes : hypothèques du Vaucluse avant / après 1927');
   await page.fill('[name=q]', 'Bothoa'); await page.waitForTimeout(400);
   ok(/Saint-Nicolas-du-Pélem/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)), 'Communes : commune disparue avant 1943 citée par les AD 22');

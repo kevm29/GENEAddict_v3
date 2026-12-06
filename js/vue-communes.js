@@ -13,7 +13,7 @@
       .replace(/\bste\b/g, 'sainte').replace(/\bst\b/g, 'saint').replace(/\s+/g, ' ').trim();
   }
 
-  var VERSION_DONNEES = '2026-12-06b';
+  var VERSION_DONNEES = '2026-12-06c';
 
   /* Ancien format (data/communes.js d'avant le 05/12/2026 : Côtes-d'Armor seulement, champ ad22). */
   function adDepuisAncien(a) {
@@ -140,7 +140,6 @@
       (sorte ? '<small class="discret">' + sorte + (parent ? esc(parent.nom) : '') + '</small>' : '') + '</td>' +
       '<td><span class="num-dep">' + esc(c.dep) + '</span> ' + esc(donnees.deps[c.dep] || '') + '</td>' +
       '<td class="mono" title="' + esc(cp.join(', ')) + '">' + esc(cpTexte) + '</td>' +
-      '<td class="mono discret"' + (c.type === 'X' ? ' title="Ancien code INSEE"' : '') + '>' + esc(c.code) + '</td>' +
       '<td class="cell-archives">' + celluleArchives(c) + '</td></tr>';
   }
 
@@ -149,13 +148,12 @@
   var COLONNES = {
     nom: { lib: 'Commune', f: function (c) { return c.nom; } },
     dep: { lib: 'Département', f: function (c) { return c.dep; } },
-    cp: { lib: 'Code postal', f: cpDe },
-    insee: { lib: 'INSEE', f: function (c) { return c.code; } }
+    cp: { lib: 'Code postal', f: cpDe }
   };
 
   function rendu(racine, route) {
     racine.innerHTML = '<div class="titre-vue"><h1>Communes</h1></div>' +
-      '<div class="carte barre-communes"><input type="search" name="q" placeholder="Nom de commune, code postal ou code INSEE…" autocomplete="off" value="' + esc(route.params.q || '') + '">' +
+      '<div class="carte barre-communes"><input type="search" name="q" placeholder="Nom de commune ou code postal…" autocomplete="off" value="' + esc(route.params.q || '') + '">' +
       '<select name="dep"><option value="">Tous les départements</option></select>' +
       '<label class="case-am"><input type="checkbox" name="am"' + (route.params.am ? ' checked' : '') + '> avec archives communales</label>' +
       '<label class="case-am" title="Communes fusionnées, absorbées ou renommées depuis 1943 (INSEE)"><input type="checkbox" name="anc"' + (route.params.anc === '0' ? '' : ' checked') + '> communes disparues</label></div>' +
