@@ -10,7 +10,7 @@
   'use strict';
 
   var esc = function (s) { return root.GA_UI.esc(s); };
-  var VERSION_CARTE = '2026-12-07a';
+  var VERSION_CARTE = '2026-12-07b';
   var CHARGEES = {};
   var AVANT_2015 = 9999, DEPUIS_2015 = 10000, AUJOURDHUI = 10001;
   // couleurs franches mais assez sombres pour le texte clair, deux unités voisines n'ont jamais la même
@@ -164,15 +164,15 @@
       }).join('');
 
       function place() { // étiquettes : chefs-lieux toujours, noms de communes quand ils tiennent
-        var fsU = 11 / echelle, fsC = 8 / echelle;
+        var fsU = 12.5 / echelle, fsC = 10.5 / echelle; // tailles à l'écran (px), quel que soit le zoom
         Array.prototype.forEach.call(etiqs.querySelectorAll('text'), function (t) {
           var x = +t.dataset.x, y = +t.dataset.y;
           if (t.classList.contains('etiq-unite')) {
-            t.setAttribute('font-size', fsU.toFixed(2)); t.setAttribute('x', x); t.setAttribute('y', (y - fsU * 0.45).toFixed(2));
+            t.setAttribute('font-size', fsU.toFixed(2)); t.setAttribute('stroke-width', (3.2 / echelle).toFixed(3)); t.setAttribute('x', x); t.setAttribute('y', (y - fsU * 0.45).toFixed(2));
           } else {
-            var tient = root.GA_CARTE_UI.largeurTexte(t.textContent, fsC) <= 2.3 * +t.dataset.r && fsC * 1.2 <= 2 * +t.dataset.r;
+            var tient = root.GA_CARTE_UI.largeurTexte(t.textContent, fsC) <= 2.6 * +t.dataset.r && fsC * 1.1 <= 2 * +t.dataset.r;
             t.style.display = tient ? '' : 'none';
-            t.setAttribute('font-size', fsC.toFixed(2)); t.setAttribute('x', x); t.setAttribute('y', (y + fsC * 0.35).toFixed(2));
+            t.setAttribute('font-size', fsC.toFixed(2)); t.setAttribute('stroke-width', (2.6 / echelle).toFixed(3)); t.setAttribute('x', x); t.setAttribute('y', (y + fsC * 0.35).toFixed(2));
           }
         });
         Array.prototype.forEach.call(etiqs.querySelectorAll('circle'), function (c) { c.setAttribute('r', (2.2 / echelle).toFixed(2)); });

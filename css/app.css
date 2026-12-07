@@ -242,7 +242,7 @@ details summary { cursor: pointer; color: var(--discret); }
 .lisere.choisi { stroke: var(--texte); stroke-width: 5; }
 .dep[data-centre=""] { cursor: default; }
 .etiq { pointer-events: none; }
-.etiq text { text-anchor: middle; fill: #fffefb; paint-order: stroke; stroke: rgba(8, 35, 46, .85); stroke-width: .35px; stroke-linejoin: round; font-family: var(--police); }
+.etiq text { text-anchor: middle; fill: #fffefb; paint-order: stroke; stroke: rgba(8, 35, 46, .9); stroke-width: .35px; stroke-linejoin: round; font-family: var(--police); }
 .etiq-num { font-weight: 700; }
 .etiq-nom { font-weight: 500; opacity: .92; }
 .zoom { position: absolute; right: 6px; top: 6px; display: flex; flex-direction: column; gap: 4px; }
@@ -491,9 +491,9 @@ details summary { cursor: pointer; color: var(--discret); }
 .carte-communes .commune:hover { fill: var(--bleu) !important; }
 .carte-communes .lisere.choisi { stroke-width: 3; }
 .carte-communes .etiquettes { pointer-events: none; }
-.carte-communes text { text-anchor: middle; fill: #fffefb; paint-order: stroke; stroke: rgba(8, 35, 46, .85); stroke-linejoin: round; font-family: var(--police); }
-.carte-communes .etiq-unite { font-weight: 700; stroke-width: .45px; }
-.carte-communes .etiq-commune { opacity: .85; stroke-width: .3px; }
+.carte-communes text { text-anchor: middle; fill: #fffefb; paint-order: stroke; stroke: rgba(8, 35, 46, .9); stroke-linejoin: round; font-family: var(--police); }
+.carte-communes .etiq-unite { font-weight: 700; }
+.carte-communes .etiq-commune { font-weight: 600; }
 .carte-communes .pt-chef { fill: #fffefb; stroke: rgba(8, 35, 46, .85); stroke-width: .6; vector-effect: non-scaling-stroke; }
 .legende-communes .leg-sans { background: #2a4652; }
 .legende-communes .credit { margin-left: auto; font-size: .76rem; }
