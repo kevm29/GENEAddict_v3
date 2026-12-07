@@ -163,12 +163,23 @@ communes créées plus tard) restent grises. Un clic sur une commune l'affiche d
 (Licence ouverte), via france-geojson, avec les 11 communes de la Drôme passées par les districts et cantons du Vaucluse
 (`outils/carte-communes.py` → `data/carte-84.js`) ; les périodes viennent de la « frise » produite par `outils/communes.js`.
 
-**Cartes des Côtes-d'Armor et du Finistère** : même icône avec le 22 ou le 29, en mode Cantons seulement (pas encore de
-districts) : 22 → an X (47 cantons), 22 août 1821 (Étables), 1836, 1881, 1957 (changements de nom), 20 janvier 1982
-(Saint-Brieuc en six : 52 cantons), depuis 2015 (27) ; 29 → 7 brumaire an X (43), an XI, 1829, 1924, 23 juillet 1973,
-15 janvier 1982, 22 janvier 1985, 27 février 1991 (54), depuis 2015 (27). Les communes fusionnées depuis la date des
-contours sont réunies dans la commune actuelle : `python3 outils/carte-communes.py <france-geojson> 22 data/carte-22.js`
-(idem 29 et 84 ; lancer après `outils/communes.js`, qui fournit la liste des communes).
+**Cartes des Côtes-d'Armor et du Finistère** : cantons de l'an X à aujourd'hui : 22 → an X (47 cantons), 22 août 1821
+(Étables), 1836, 1881, 1957 (changements de nom), 20 janvier 1982 (Saint-Brieuc en six : 52 cantons), depuis 2015 (27) ;
+29 → 7 brumaire an X (43), an XI, 1829, 1924, 23 juillet 1973, 15 janvier 1982, 22 janvier 1985, 27 février 1991 (54),
+depuis 2015 (27).
+
+**Tous les départements** (101, outre-mer compris) ont leur carte : modes **Communes** (communes actuelles, nom et code
+postal au survol), **Cantons** (« avant 2015 » d'après l'INSEE 2014, « depuis 2015 » par croisement des contours des
+communes et des cantons IGN) et **Arrondissements** (actuels, Code officiel géographique), plus les modes datés là où ils
+ont été relevés (84, 22, 29). Seuls les modes qui ont des données sont proposés, la barrette disparaît s'il n'y a qu'une date.
+Le croisement des cantons de 2015 garde le canton qui couvre le plus la commune et, pour une commune partagée, ceux dont une
+bonne part est dans la commune (ou qui portent son nom : Lille-2) ; noms remis à jour (Guerlédan, Lamballe-Armor) ; îles
+hors des contours simplifiés : canton le plus proche ; métropole de Lyon et Paris : pas de canton. Contrôle : identique aux
+listes relevées du 22, du 29 et du 84 (772 communes, Brest, Quimper, Saint-Brieuc et Avignon compris).
+Construction : `node outils/communes.js …` puis
+`python3 outils/carte-communes.py <france-geojson> <@etalab/decoupage-administratif/data> [dep…]` → `data/carte-<dep>.js`
+et `data/cartes.js` (liste des départements). Les communes fusionnées depuis la date des contours (~2018) sont réunies dans
+la commune actuelle ; 7 communes rétablies depuis n'ont pas de contour.
 
 Présentation commune : les bureaux s'affichent dans l'ordre, séparés par « / » ; au survol, les dates de chaque
 bureau, son historique et les remarques des AD propres à la commune (relues : sans les renvois à l'aide en ligne ou à la

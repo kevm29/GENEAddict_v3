@@ -396,7 +396,7 @@ fs.mkdirSync(OUT, { recursive: true });
   // cartes du Finistère et des Côtes-d'Armor : cantons de l'an X à aujourd'hui (pas de mode Région ni Districts)
   await page.fill('[name=q]', ''); await page.selectOption('[name=dep]', '29'); await page.waitForSelector('.carte-communes .commune[data-code="29019"]');
   const leg29 = async () => (await page.$eval('.date-carte', (e) => e.textContent)) + ' | ' + (await page.$eval('.legende-communes', (e) => e.textContent));
-  ok(/^7 brumaire an X .* 43 cantons/.test(await leg29()) && await page.$eval('.choix-mode', (e) => e.hidden) &&
+  ok(/^7 brumaire an X .* 43 cantons/.test(await leg29()) && !/Districts|Région/.test(await page.$eval('.choix-mode', (e) => e.textContent)) &&
     (await page.$$('.carte-communes .commune')).length > 250 && !(await page.$('.carte-communes .commune.sans')), 'Communes : carte du Finistère, 43 cantons en l\'an X');
   await page.evaluate(() => { const r = document.querySelector('.barrette'); r.value = r.max; r.dispatchEvent(new Event('input')); });
   ok(/^depuis 2015 .* 27 cantons/.test(await leg29()), 'Communes : Finistère, 27 cantons depuis 2015');
@@ -406,8 +406,17 @@ fs.mkdirSync(OUT, { recursive: true });
   ok(/^an X .* 47 cantons/.test(await leg29()), 'Communes : carte des Côtes-d\'Armor, 47 cantons en l\'an X');
   await page.evaluate(() => { const r = document.querySelector('.barrette'); r.value = 1; r.dispatchEvent(new Event('input')); });
   ok(/^22 août 1821 .* 48 cantons/.test(await leg29()) && /Étables/.test(await page.$eval('.carte-communes .etiquettes', (e) => e.textContent)), 'Communes : Côtes-d\'Armor, canton d\'Étables en 1821');
-  await page.selectOption('[name=dep]', '01'); await page.waitForTimeout(300);
-  ok(await page.$eval('.panneau-carte-communes', (e) => e.hidden), 'Communes : carte masquée pour un département sans carte');
+  // les autres départements : communes, cantons d'avant 2015 et depuis 2015 (croisement des contours), arrondissements
+  await page.selectOption('[name=dep]', '01'); await page.waitForSelector('.carte-communes .commune[data-code="01053"]');
+  ok(/^avant 2015 .* 43 cantons/.test(await leg29()) && /Communes.*Cantons.*Arrondissements/.test(await page.$eval('.choix-mode', (e) => e.textContent)), 'Communes : carte de l\'Ain, 43 cantons avant 2015');
+  await page.click('[data-pas="1"]');
+  ok(/^depuis 2015 .* 23 cantons/.test(await leg29()), 'Communes : Ain, 23 cantons depuis 2015 (contours croisés)');
+  await page.click('input[value=arrondissement]'); await page.waitForTimeout(200);
+  ok(/4 arrondissements/.test(await leg29()) && await page.$eval('.barrette', (e) => e.hidden), 'Communes : Ain, arrondissements actuels (sans barrette)');
+  await page.click('input[value=commune]'); await page.waitForTimeout(200);
+  ok(/39\d communes/.test(await leg29()), 'Communes : Ain, mode Communes');
+  await page.selectOption('[name=dep]', ''); await page.waitForTimeout(300);
+  ok(await page.$eval('.panneau-carte-communes', (e) => e.hidden) && await page.$eval('.btn-carte-communes', (b) => b.hidden), 'Communes : pas de carte sans département choisi');
   await page.selectOption('[name=dep]', ''); await page.waitForTimeout(200);
   await page.fill('[name=q]', 'Bothoa'); await page.waitForTimeout(400);
   ok(/Saint-Nicolas-du-Pélem/.test(await page.$eval('.table-communes tbody tr', (r) => r.innerText)), 'Communes : commune disparue avant 1943 citée par les AD 22');
