@@ -181,6 +181,20 @@ Construction : `node outils/communes.js …` puis
 et `data/cartes.js` (liste des départements). Les communes fusionnées depuis la date des contours (~2018) sont réunies dans
 la commune actuelle ; 7 communes rétablies depuis n'ont pas de contour.
 
+**Paris** (75) : la carte montre les **80 quartiers administratifs** (mode Quartiers), les **20 arrondissements**, et
+**Avant 1860** : les 12 anciens arrondissements et leurs 48 quartiers (1795-1859, atlas Vasserot), la zone annexée le
+1er janvier 1860 en gris. Sous la carte, **recherche des voies** par nom actuel ou ancien : voies actuelles (6 626 :
+arrondissements, quartiers, historique, origine du nom, dénomination), noms disparus (9 110, avec « Actuellement… »),
+et voies actuelles dont l'historique cite l'ancien nom cherché (« faubourg Saint-Marceau » → rue Mouffetard). Les voies
+actuelles citées dans un historique sont cliquables ; la carte surligne les quartiers de la voie et place un point.
+Un clic sur un quartier liste ses voies. Données : Ville de Paris, opendata.paris.fr (ODbL) — `arrondissements`,
+`quartier_paris` (export GeoJSON), `denominations-emprises-voies-actuelles` et `denominations-des-voies-caduques`
+(export JSON, colonnes typo_min, arrdt, quartier, historique, orig, denomination, date_arret, siecle, geo_point_2d /
+date_voie_ancienne) ; avant 1860 : ALPAGE, A.-L. Bethe 2015 (https://purl.stanford.edu/ry227xq8127, ODbL), export
+GeoJSON du service ArcGIS `VasserotQuartiers_1790to1860` (couche 1). Construction :
+`python3 outils/carte-paris.py <dossier des 5 fichiers>` → `data/carte-75.js` et `data/paris-voies.js` (3 Mo, chargé à
+la première recherche) ; `outils/carte-communes.py` ne touche plus à `data/carte-75.js`.
+
 Présentation commune : les bureaux s'affichent dans l'ordre, séparés par « / » ; au survol, les dates de chaque
 bureau, son historique et les remarques des AD propres à la commune (relues : sans les renvois à l'aide en ligne ou à la
 salle de lecture des AD). Pour les municipalités de canton : le canton, avec au survol les cotes, le lieu de conservation

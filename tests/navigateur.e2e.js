@@ -415,6 +415,19 @@ fs.mkdirSync(OUT, { recursive: true });
   ok(/4 arrondissements/.test(await leg29()) && await page.$eval('.barrette', (e) => e.hidden), 'Communes : Ain, arrondissements actuels (sans barrette)');
   await page.click('input[value=commune]'); await page.waitForTimeout(200);
   ok(/39\d communes/.test(await leg29()), 'Communes : Ain, mode Communes');
+  // Paris : quartiers, arrondissements, avant 1860 et voies (actuelles et noms disparus)
+  await page.selectOption('[name=dep]', '75'); await page.waitForSelector('.carte-communes .commune[data-code="7510502"]');
+  ok(/80 quartiers/.test(await leg29()) && /Quartiers.*Arrondissements.*Avant 1860/.test(await page.$eval('.choix-mode', (e) => e.textContent)), 'Communes : carte de Paris, 80 quartiers');
+  await page.click('input[value=ancien]'); await page.waitForTimeout(200);
+  ok(/12 arrondissements \(48 quartiers\)/.test(await leg29()) && await page.$('.carte-communes .commune.hors'), 'Communes : Paris avant 1860, 12 arrondissements et communes annexées');
+  await page.fill('.voies-q', 'rue des Poteries'); await page.waitForSelector('.voies-res [data-c]', { timeout: 20000 });
+  await page.click('.voies-res [data-c]'); await page.waitForTimeout(300);
+  ok(/Lhomond/.test(await page.$eval('.voie-fiche', (e) => e.innerText)) && await page.$('.carte-communes .lisere.surligne') && await page.$('input[value=quartier]:checked'),
+    'Communes : voie disparue de Paris (rue des Poteries → rue Lhomond), quartier surligné');
+  await page.click('.voie-fiche .lien-voie'); await page.waitForTimeout(300);
+  ok(/Origine du nom/.test(await page.$eval('.voie-fiche', (e) => e.innerText)) && await page.$('.carte-communes .pt-voie'), 'Communes : fiche de la voie actuelle et sa position');
+  await page.dispatchEvent('.carte-communes .commune[data-code="7510502"]', 'click'); await page.waitForTimeout(300);
+  ok(/Quartier .*\n.*Voies actuelles \(\d+\)/s.test(await page.$eval('.voies-res', (e) => e.innerText)), 'Communes : clic sur un quartier de Paris → ses voies');
   await page.selectOption('[name=dep]', ''); await page.waitForTimeout(300);
   ok(await page.$eval('.panneau-carte-communes', (e) => e.hidden) && await page.$eval('.btn-carte-communes', (b) => b.hidden), 'Communes : pas de carte sans département choisi');
   await page.selectOption('[name=dep]', ''); await page.waitForTimeout(200);

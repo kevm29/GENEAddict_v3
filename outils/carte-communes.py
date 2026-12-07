@@ -108,6 +108,8 @@ NOMS = {d['code']: d['nom'] for d in NOMS}
 faits = []
 for dep, codes in sorted(groupes.items()):
     if choix and dep not in choix: continue
+    if dep == '75':  # Paris : carte des quartiers faite par outils/carte-paris.py
+        faits.append(dep); continue
     geoms = [(c, ACT[c][0], formes[c]) for c in codes]
     minx = min(g.bounds[0] for _, _, g in geoms); maxx = max(g.bounds[2] for _, _, g in geoms)
     miny = min(g.bounds[1] for _, _, g in geoms); maxy = max(g.bounds[3] for _, _, g in geoms)

@@ -496,6 +496,22 @@ details summary { cursor: pointer; color: var(--discret); }
 .carte-communes .etiq-commune { font-weight: 600; }
 .carte-communes .pt-chef { fill: #fffefb; stroke: rgba(8, 35, 46, .85); stroke-width: .6; vector-effect: non-scaling-stroke; }
 .legende-communes .leg-sans { background: #2a4652; }
+.carte-communes .commune.hors { fill: #2a4652; cursor: default; }
+.carte-communes .lisere.surligne { fill: none; stroke: #ffd166; stroke-width: 2.2; vector-effect: non-scaling-stroke; }
+.carte-communes .pt-voie { fill: #ffd166; stroke: rgba(8, 35, 46, .9); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.voies-paris { margin-top: 10px; border-top: 1px solid var(--bord, rgba(255,255,255,.12)); padding-top: 10px; }
+.voies-barre { display: flex; gap: 10px; align-items: center; }
+.voies-barre .voies-q { flex: 1; max-width: 560px; }
+.voie-fiche { margin: 10px 0; padding: 10px 14px; border-radius: 8px; background: rgba(255, 209, 102, .08); border-left: 3px solid #ffd166; }
+.voie-fiche h4 { margin: 0 0 4px; }
+.voie-fiche p { margin: 4px 0; line-height: 1.45; }
+.voie-lieu { opacity: .85; font-size: .9rem; }
+.voies-res h4 { margin: 12px 0 4px; font-size: .95rem; }
+.voies-liste { margin: 0; padding-left: 18px; columns: 2 320px; column-gap: 28px; }
+.voies-liste li { margin: 2px 0; break-inside: avoid; font-size: .9rem; }
+.badge-ancien { font-size: .72rem; padding: 1px 6px; border-radius: 8px; background: rgba(255, 255, 255, .1); white-space: nowrap; }
+.voie-actuelle { font-style: italic; }
+.voies-credit { font-size: .76rem; opacity: .7; margin-top: 8px; }
 .legende-communes .credit { margin-left: auto; font-size: .76rem; }
 .case-am { display: flex; gap: 6px; align-items: center; white-space: nowrap; font-size: .9rem; }
 .compte-communes { margin: 4px 2px 8px; font-size: .82rem; }
